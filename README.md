@@ -13,16 +13,29 @@ Ollama by default; adding your own API key is optional.
 
 Requirements: Python 3.10+ and Node.js 20+.
 
+**macOS / Linux**
+
 ```bash
 cd preptrack
 ./start.sh
 ```
 
+**Windows** (PowerShell or Command Prompt)
+
+```powershell
+cd preptrack
+.\start.cmd
+```
+
+You can also double-click `start.cmd` in File Explorer. When installing Python, tick
+"Add python.exe to PATH". The Windows script detects your time zone automatically; if it
+can't, set it once with `setx PREPTRACK_TIMEZONE Asia/Kolkata` and open a new terminal.
+
 The first run installs packages and downloads the FAANG company-tagged question dataset
 (a minute or two, needs internet). Later runs start in seconds and work offline; the
 dataset refreshes itself once a month when you're online. The script builds the UI,
 prepares the database, loads demo data if the database is empty, and opens
-<http://127.0.0.1:8000>. Press `Ctrl+C` to stop. Use another port with `PORT=8080 ./start.sh`.
+<http://127.0.0.1:8000>. Press `Ctrl+C` to stop. Use another port with `PORT=8080 ./start.sh` (Windows PowerShell: `$env:PORT=8080; .\start.cmd`).
 
 ### Your own plan
 
@@ -120,7 +133,8 @@ could read and change your plan and use your saved AI key.
 ## Development
 
 ```bash
-./dev.sh   # Django API on 127.0.0.1:8000 + Vite hot reload on http://127.0.0.1:5173
+./dev.sh     # macOS / Linux: Django API on 127.0.0.1:8000 + Vite hot reload on http://127.0.0.1:5173
+.\dev.cmd    # Windows (run .\start.cmd once first)
 ```
 
 ## Tests
@@ -141,7 +155,8 @@ your installed Google Chrome and save screenshots to `frontend/e2e/screenshots/`
 
 ```
 preptrack/
-├── start.sh / dev.sh                 one-command local start / dev mode
+├── start.sh / dev.sh                 one-command local start / dev mode (macOS, Linux)
+├── start.cmd / dev.cmd (+ .ps1)      the same for Windows
 ├── backend/
 │   ├── preptrack/settings.py         loopback-only, CSRF-enforced, SQLite (WAL)
 │   └── planner/
