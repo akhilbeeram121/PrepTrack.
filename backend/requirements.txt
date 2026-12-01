@@ -1,0 +1,4 @@
+Django>=5.2.8,<5.3
+djangorestframework>=3.16,<3.19
+whitenoise>=6.9,<7
+waitress>=3.0.2,<4

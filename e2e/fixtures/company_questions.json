@@ -1,0 +1,264 @@
+{
+ "format": 1,
+ "source": {
+  "name": "synthetic e2e fixture",
+  "url": "",
+  "note": "Invented frequencies for browser tests only."
+ },
+ "imported_at": "2026-11-30T10:00:00+05:30",
+ "premium_checked": true,
+ "problems": [
+  {
+   "slug": "two-sum",
+   "title": "Two Sum",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "30d": 100,
+     "all": 90
+    },
+    "Google": {
+     "3m": 70,
+     "all": 80
+    },
+    "Meta": {
+     "all": 40
+    }
+   }
+  },
+  {
+   "slug": "group-anagrams",
+   "title": "Group Anagrams",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "3m": 60,
+     "all": 55
+    },
+    "Apple": {
+     "all": 30
+    }
+   }
+  },
+  {
+   "slug": "longest-substring-without-repeating-characters",
+   "title": "Longest Substring Without Repeating Characters",
+   "difficulty": "Medium",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "30d": 80,
+     "all": 75
+    },
+    "Netflix": {
+     "all": 20
+    }
+   }
+  },
+  {
+   "slug": "valid-parentheses",
+   "title": "Valid Parentheses",
+   "difficulty": "Easy",
+   "tags": [
+    "String",
+    "Stack"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "30d": 70,
+     "all": 65
+    },
+    "Meta": {
+     "3m": 50,
+     "all": 45
+    }
+   }
+  },
+  {
+   "slug": "daily-temperatures",
+   "title": "Daily Temperatures",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+   ],
+   "premium": false,
+   "companies": {
+    "Google": {
+     "30d": 55,
+     "all": 50
+    }
+   }
+  },
+  {
+   "slug": "min-stack",
+   "title": "Min Stack",
+   "difficulty": "Medium",
+   "tags": [
+    "Stack",
+    "Design"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "6m": 35,
+     "all": 40
+    },
+    "Apple": {
+     "3m": 25
+    }
+   }
+  },
+  {
+   "slug": "combine-two-tables",
+   "title": "Combine Two Tables",
+   "difficulty": "Easy",
+   "tags": [
+    "Database"
+   ],
+   "premium": false,
+   "companies": {
+    "Meta": {
+     "all": 30
+    }
+   }
+  },
+  {
+   "slug": "department-highest-salary",
+   "title": "Department Highest Salary",
+   "difficulty": "Medium",
+   "tags": [
+    "Database"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "3m": 45,
+     "all": 40
+    },
+    "Apple": {
+     "all": 20
+    }
+   }
+  },
+  {
+   "slug": "search-in-rotated-sorted-array",
+   "title": "Search in Rotated Sorted Array",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "premium": false,
+   "companies": {
+    "Google": {
+     "3m": 60,
+     "all": 55
+    },
+    "Netflix": {
+     "all": 15
+    }
+   }
+  },
+  {
+   "slug": "number-of-islands",
+   "title": "Number of Islands",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union-Find",
+    "Matrix"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "30d": 90,
+     "all": 85
+    },
+    "Google": {
+     "all": 60
+    }
+   }
+  },
+  {
+   "slug": "merge-intervals",
+   "title": "Merge Intervals",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Sorting"
+   ],
+   "premium": false,
+   "companies": {
+    "Meta": {
+     "30d": 65,
+     "all": 60
+    },
+    "Google": {
+     "all": 50
+    }
+   }
+  },
+  {
+   "slug": "lru-cache",
+   "title": "LRU Cache",
+   "difficulty": "Medium",
+   "tags": [
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Doubly-Linked List"
+   ],
+   "premium": false,
+   "companies": {
+    "Amazon": {
+     "30d": 85,
+     "all": 80
+    },
+    "Netflix": {
+     "3m": 30
+    }
+   }
+  },
+  {
+   "slug": "meeting-rooms-ii",
+   "title": "Meeting Rooms II",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Prefix Sum"
+   ],
+   "premium": true,
+   "companies": {
+    "Google": {
+     "all": 45
+    }
+   }
+  }
+ ]
+}

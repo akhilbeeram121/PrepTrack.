@@ -1,0 +1,23 @@
+# Python
+backend/.venv/
+backend/staticfiles/
+backend/.secret_key
+backend/db.sqlite3
+backend/db.sqlite3-*
+__pycache__/
+*.pyc
+
+# Private local data: AI settings (may hold an API key) and the downloaded question dataset
+backend/.ai_settings.json
+backend/.ai_settings.*
+backend/.dataset/
+
+# Local tools and backups (portable Ollama, models, database snapshots)
+.local/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/e2e/screenshots/
+
+.DS_Store
