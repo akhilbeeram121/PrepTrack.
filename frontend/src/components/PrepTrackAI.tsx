@@ -280,7 +280,7 @@ export default function PrepTrackAI() {
       setLeft(dockLeft); setOpen(true); dialog.current?.showModal(); heading.current?.focus();
     }} />
     <dialog ref={dialog} id="prep-ai-panel" aria-labelledby="prep-ai-title" onClose={() => setOpen(false)}
-      className={`fixed inset-auto right-3 bottom-3 m-0 h-[min(680px,calc(100dvh-24px))] w-[min(448px,calc(100%-24px))] max-w-none flex-col overflow-hidden rounded-3xl border border-sand-200 bg-canvas p-0 text-ink-900 shadow-[var(--shadow-lift)] open:flex backdrop:bg-ink-900/25 ${left ? "sm:right-auto sm:left-4" : "sm:right-4"}`}>
+      className={`fixed inset-auto right-3 bottom-3 m-0 h-[min(680px,calc(100dvh-24px))] w-[min(448px,calc(100%-24px))] max-w-none flex-col overflow-hidden rounded-3xl border border-sand-200 bg-canvas p-0 text-ink-900 shadow-[var(--shadow-lift)] open:flex backdrop:bg-scrim/40 ${left ? "sm:right-auto sm:left-4" : "sm:right-4"}`}>
       <header className="flex shrink-0 items-center gap-3 border-b border-sand-200 bg-white px-4 py-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink-900 text-accent-soft"><Sparkles aria-hidden="true" className="size-5" /></span>
         <div className="min-w-0 flex-1">

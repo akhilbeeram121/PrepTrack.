@@ -9,8 +9,10 @@ import {
   LayoutDashboard,
   Map as MapIcon,
   Menu as MenuIcon,
+  Moon,
   Plus,
   Settings,
+  Sun,
   TrendingUp,
   X,
   Zap,
@@ -19,6 +21,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
 import { fmtDate, fmtMinutes, greeting } from "../lib/format";
+import { setTheme, useTheme } from "../lib/theme";
 import { useDashboard, useMeta } from "../lib/queries";
 import { OverlayRoot } from "./overlay";
 import { useTaskActions } from "./TaskActions";
@@ -36,12 +39,28 @@ const NAV = [
 ];
 const MOBILE_PRIMARY = ["/", "/planner", "/roadmap", "/progress", "/assessments"];
 
+function ThemeToggle() {
+  const theme = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl bg-white text-ink-700 ring-1 ring-sand-200 transition hover:text-ink-900 hover:ring-sand-400"
+    >
+      {theme === "dark" ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+    </button>
+  );
+}
+
 export function Logo({ className }: { className?: string }) {
   return (
     <Link to="/" className={clsx("group inline-flex items-center gap-2.5", className)} aria-label="PrepTrack home">
       <span className="relative grid size-9 place-items-center rounded-[11px] bg-ink-900 shadow-[0_6px_16px_-6px_rgb(31_27_22/0.55)]">
         <svg viewBox="0 0 64 64" className="size-6">
-          <path d="M22 44V20h11.5a8.5 8.5 0 0 1 0 17H28" fill="none" stroke="#F3ECE0" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M22 44V20h11.5a8.5 8.5 0 0 1 0 17H28" fill="none" stroke="var(--color-sand-100)" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="44" cy="44" r="4.5" fill="#C2693E" />
         </svg>
       </span>
@@ -59,7 +78,7 @@ function Sidebar() {
   const { data: meta } = useMeta();
   const plan = meta?.plan;
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-sand-200/80 bg-[#f7f2ea]/85 backdrop-blur-xl lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-sand-200/80 bg-sidebar/85 backdrop-blur-xl lg:flex">
       <div className="px-6 pt-6 pb-5">
         <Logo />
       </div>
@@ -136,6 +155,7 @@ function TopBar() {
             <Flame className="size-4" /> {dash.study.streak_days}-day streak
           </div>
         )}
+        <ThemeToggle />
         <Button size="md" variant="secondary" icon={<Plus className="size-4" />} onClick={() => actions.openAddTask()}>
           Add task
         </Button>
@@ -151,9 +171,12 @@ function MobileHeader({ onMenu }: { onMenu: () => void }) {
   return (
     <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-sand-200/60 bg-canvas/80 px-4 backdrop-blur-xl lg:hidden">
       <Logo />
-      <button onClick={onMenu} aria-label="Open menu" className="grid size-10 cursor-pointer place-items-center rounded-xl bg-white ring-1 ring-sand-200">
-        <MenuIcon className="size-5 text-ink-700" />
-      </button>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <button onClick={onMenu} aria-label="Open menu" className="grid size-10 cursor-pointer place-items-center rounded-xl bg-white ring-1 ring-sand-200">
+          <MenuIcon className="size-5 text-ink-700" />
+        </button>
+      </div>
     </header>
   );
 }
@@ -197,7 +220,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     <AnimatePresence>
       {open && (
         <OverlayRoot key="mobile-menu" className="fixed inset-0 z-50 lg:hidden">
-          <motion.div className="absolute inset-0 bg-ink-900/25 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-scrim/25 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             className="absolute inset-x-0 top-0 rounded-b-3xl bg-canvas p-4 pb-5 shadow-[var(--shadow-lift)]"
             initial={{ y: "-100%" }}

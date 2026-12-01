@@ -53,7 +53,7 @@ export function Checkbox({
         "relative grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-full border-[1.5px] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40",
         !checked && "hover:border-ink-600",
       )}
-      style={{ borderColor: checked ? color : "var(--color-sand-400)", background: checked ? color : "white" }}
+      style={{ borderColor: checked ? color : "var(--color-sand-400)", background: checked ? color : "var(--color-white)" }}
     >
       <AnimatePresence>
         {checked && (

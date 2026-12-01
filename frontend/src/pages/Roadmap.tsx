@@ -25,7 +25,7 @@ const WEEK_STATUS = {
 function StatusDot({ status }: { status: RoadmapWeek["status"] }) {
   if (status === "done")
     return (
-      <span className="grid size-6 place-items-center rounded-full bg-sage text-white ring-4 ring-canvas">
+      <span className="grid size-6 place-items-center rounded-full bg-sage text-[#fff] ring-4 ring-canvas">
         <Check className="size-3.5" strokeWidth={3} />
       </span>
     );
@@ -259,13 +259,13 @@ export default function Roadmap() {
               aria-pressed={filter === track.slug}
               className={clsx(
                 "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[12.5px] font-medium ring-1 transition",
-                filter === track.slug ? "text-white" : "bg-white text-ink-700 ring-sand-200",
+                filter === track.slug ? "text-[#fff]" : "bg-white text-ink-700 ring-sand-200",
                 optional && filter !== track.slug && "border border-dashed border-sand-400 !ring-transparent",
               )}
               style={filter === track.slug ? { background: track.color, boxShadow: `0 0 0 1px ${track.color}` } : undefined}
             >
               <TrackIcon track={track} className="size-3.5" /> {track.short_name}
-              {optional && <span className={clsx("text-[10.5px]", filter === track.slug ? "text-white/80" : "text-ink-500")}> optional</span>}
+              {optional && <span className={clsx("text-[10.5px]", filter === track.slug ? "text-[#fff]/80" : "text-ink-500")}> optional</span>}
             </button>
           );
         })}

@@ -33,6 +33,9 @@
   --color-slate-soft: #e2e9f3;
   --color-plum: #8a6fb0;
   --color-plum-soft: #ece6f4;
+  --color-sidebar: #f7f2ea;
+  /* Dimming behind dialogs; always dark, in both themes. */
+  --color-scrim: #1f1b16;
 
   --shadow-soft: 0 1px 2px rgb(31 27 22 / 0.04), 0 6px 20px -8px rgb(31 27 22 / 0.08);
   --shadow-lift: 0 2px 6px rgb(31 27 22 / 0.05), 0 18px 40px -14px rgb(31 27 22 / 0.18);
@@ -49,6 +52,68 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
   }
+}
+
+/* Chart-only colors (not Tailwind utilities). */
+:root {
+  --chart-cursor: rgb(239 231 218 / 0.45);
+  --heat-0: #f2ebdf;
+  --heat-1: #f1d9c5;
+  --heat-2: #e4b48d;
+  --heat-3: #d08a5c;
+  --heat-4: #af5f35;
+}
+
+/* Dark theme: the same tokens, re-mapped. Ink (text) and sand (surfaces) swap ends, so
+   "dark on light" elements such as primary buttons become "light on dark" automatically. */
+:root.dark {
+  color-scheme: dark;
+  --color-canvas: #14110e;
+  --color-surface: #1d1915;
+  --color-white: #1d1915; /* cards, inputs and chips use bg-white */
+  --color-sidebar: #181410;
+  --color-scrim: #000000;
+  --color-sand-50: #1a1612;
+  --color-sand-100: #26211b;
+  --color-sand-200: #332c24;
+  --color-sand-300: #463d32;
+  --color-sand-400: #5f5446;
+  --color-sand-500: #7d705f;
+  --color-ink-900: #f3ece0;
+  --color-ink-800: #e3d9ca;
+  --color-ink-700: #cec2b1;
+  --color-ink-600: #b2a694;
+  --color-ink-500: #978b7b;
+  --color-ink-400: #7b7063;
+  --color-accent: #d97c4e;
+  --color-accent-strong: #eb9869;
+  --color-accent-soft: #3a2419;
+  --color-sage: #82b386;
+  --color-sage-soft: #1e2d20;
+  --color-amber: #dba746;
+  --color-amber-soft: #33280f;
+  --color-brick: #e0705f;
+  --color-brick-soft: #3b1e19;
+  --color-slate: #86a7d3;
+  --color-slate-soft: #1b2634;
+  --color-plum: #ad94d6;
+  --color-plum-soft: #2a2236;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 20px -8px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.4), 0 18px 40px -14px rgb(0 0 0 / 0.7);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --chart-cursor: rgb(70 61 50 / 0.5);
+  --heat-0: #26211b;
+  --heat-1: #4a2f20;
+  --heat-2: #7a4529;
+  --heat-3: #b0623a;
+  --heat-4: #e08a57;
+}
+
+:root.dark .app-backdrop {
+  background:
+    radial-gradient(1100px 520px at 85% -12%, rgb(58 36 25 / 0.55), transparent 62%),
+    radial-gradient(900px 480px at -10% 110%, rgb(38 33 27 / 0.8), transparent 60%),
+    var(--color-canvas);
 }
 
 @layer base {

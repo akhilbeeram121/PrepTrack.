@@ -110,11 +110,11 @@ type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-ink-900 text-sand-50 hover:bg-ink-800 shadow-[0_1px_0_rgb(255_255_255/0.12)_inset,0_6px_16px_-6px_rgb(31_27_22/0.45)]",
-  accent: "bg-accent text-white hover:bg-accent-strong shadow-[0_6px_16px_-6px_rgb(194_105_62/0.6)]",
+  accent: "bg-accent text-[#fff] hover:bg-accent-strong shadow-[0_6px_16px_-6px_rgb(194_105_62/0.6)]",
   secondary: "bg-white text-ink-800 ring-1 ring-sand-300 hover:bg-sand-50 hover:ring-sand-400 shadow-[var(--shadow-soft)]",
   ghost: "text-ink-700 hover:bg-sand-100",
   subtle: "bg-sand-100 text-ink-800 hover:bg-sand-200",
-  danger: "bg-brick text-white hover:brightness-95",
+  danger: "bg-brick text-[#fff] hover:brightness-95",
 };
 
 const sizes: Record<ButtonSize, string> = {

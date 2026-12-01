@@ -61,7 +61,7 @@ export function Modal({
       {open && (
         <OverlayRoot key="modal" className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
           <motion.div
-            className="absolute inset-0 bg-ink-900/30 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-scrim/30 backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -127,7 +127,7 @@ export function Sheet({
       {open && (
         <OverlayRoot key="sheet" className="fixed inset-0 z-[55]" role="dialog" aria-modal="true">
           <motion.div
-            className="absolute inset-0 bg-ink-900/25 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-scrim/25 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
