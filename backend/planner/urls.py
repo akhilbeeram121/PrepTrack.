@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import account_views, billing_views, practice_views, tutor_views, views
+from . import account_views, billing_views, feedback_views, practice_views, tutor_views, views
 
 urlpatterns = [
     path("auth/config/", views.auth_config),
@@ -9,6 +9,7 @@ urlpatterns = [
     path("auth/recovery/question/", account_views.recovery_question),
     path("auth/recovery/reset/", account_views.recovery_reset),
     path("account/security/", account_views.security),
+    path("feedback/", feedback_views.submit),
     path("onboarding/", views.onboarding),
     path("billing/", billing_views.overview),
     path("billing/order/", billing_views.order),

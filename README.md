@@ -196,6 +196,13 @@ To end Pro early, set that row's `current_period_end` to a past time. **Table Ed
 schema `preptrack` → `learner_overview`** lists every learner with trial end, plan and
 whether Pro is active; `planner_subscription` can be edited there too.
 
+### Learner feedback
+
+Settings → **Feedback** takes one short note (up to 50 characters) about anything that isn't
+working and thanks the learner. Notes are stored in `planner_feedback` with the learner, the
+page they were on and the time: read them in the Supabase **Table Editor → schema
+`preptrack` → `planner_feedback`** (or Django admin) to decide what to fix next.
+
 How the Supabase project is set up (Mumbai, `ap-south-1`):
 
 - PrepTrack's tables live in a private `preptrack` schema owned by a dedicated
@@ -250,7 +257,7 @@ your plan and use your saved AI key. To serve other people, use multi-user mode 
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python manage.py test planner   # 104 backend tests (no network, no API key)
+cd backend && .venv/bin/python manage.py test planner   # 105 backend tests (no network, no API key)
 DATABASE_URL=postgresql://user@127.0.0.1:5432/db .venv/bin/python manage.py test planner   # same suite on Postgres
 PREPTRACK_BROWSER_TESTS=1 .venv/bin/python manage.py test planner.tests.test_tutor_browser   # PrepTrack AI in Chrome
 cd .. && ./e2e/run-e2e.sh                                # 24-step browser test in your Chrome

@@ -6,6 +6,7 @@ from .models import (
     AssessmentAttempt,
     DayCapacity,
     DaySnapshot,
+    Feedback,
     Payment,
     PlanSettings,
     PracticeRecord,
@@ -101,6 +102,14 @@ class PaymentAdmin(admin.ModelAdmin):
     list_filter = ("status", "plan_code")
     search_fields = ("order_id", "payment_id")
     raw_id_fields = ("user",)
+
+
+@admin.register(Feedback)
+class FeedbackAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "message", "page", "user")
+    list_filter = ("created_at",)
+    search_fields = ("message", "page")
+    readonly_fields = ("user", "message", "page", "created_at")
 
 
 @admin.register(Account)

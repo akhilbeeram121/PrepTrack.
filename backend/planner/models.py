@@ -445,3 +445,21 @@ class Account(models.Model):
 
     def __str__(self) -> str:
         return self.username
+
+
+class Feedback(models.Model):
+    """A short note from a learner about something that isn't working (Settings → Feedback)."""
+
+    MAX_LENGTH = 50
+
+    user = models.ForeignKey(django_settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="feedback")
+    message = models.CharField(max_length=MAX_LENGTH)
+    page = models.CharField(max_length=120, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        verbose_name_plural = "feedback"
+
+    def __str__(self) -> str:
+        return self.message

@@ -244,7 +244,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated", "planner.access.PaidFeature"],
     "UNAUTHENTICATED_USER": None,
     "EXCEPTION_HANDLER": "planner.exceptions.exception_handler",
-    "DEFAULT_THROTTLE_RATES": {"tutor": "20/min", "billing": "20/min", "onboarding": "10/min", "auth": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"tutor": "20/min", "billing": "20/min", "onboarding": "10/min", "auth": "10/min", "feedback": "5/min"},
 }
 
 # The Vite dev server (npm run dev) proxies /api to Django from these origins.

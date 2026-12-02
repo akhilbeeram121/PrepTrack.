@@ -10,6 +10,7 @@ import {
   HardDrive,
   Lock,
   LogOut,
+  MessageSquareText,
   Rocket,
   RotateCcw,
   Save,
@@ -24,7 +25,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { Modal } from "../components/overlay";
@@ -142,6 +143,53 @@ function TrialStatus() {
         : access.locked ? "Your free trial has ended. Choose a plan to unlock the planner, progress, assessments, interview questions and PrepTrack AI."
           : "Your free trial has ended. Everything stays unlocked until paid plans open.";
   return <p className="mt-3 text-[13px] font-medium text-ink-800" data-testid="trial-status">{text}</p>;
+}
+
+const FEEDBACK_MAX = 50;
+
+function FeedbackCard() {
+  const location = useLocation();
+  const [message, setMessage] = useState("");
+  const send = useMutation({
+    mutationFn: () => api.post<{ detail: string }>("/feedback/", { message: message.trim(), page: location.pathname }),
+    onSuccess: (reply) => {
+      setMessage("");
+      toast.success(reply.detail || "Thanks for your feedback, we'll look into it soon!");
+    },
+    onError: (e) => toast.error(errorMessage(e)),
+  });
+  const left = FEEDBACK_MAX - message.length;
+  return (
+    <Card className="p-5 sm:p-6" data-testid="feedback">
+      <CardHeader title="Feedback" subtitle="Is anything not working fine? Let us know here." icon={<MessageSquareText className="size-4" />} />
+      <form
+        className="mt-4 space-y-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (message.trim().length >= 3) send.mutate();
+        }}
+      >
+        <label htmlFor="feedback-message" className="sr-only">Your feedback</label>
+        <textarea
+          id="feedback-message"
+          className={`${inputClass} resize-none`}
+          rows={2}
+          maxLength={FEEDBACK_MAX}
+          placeholder="e.g. Quiz timer keeps running after submit"
+          value={message}
+          onChange={(e) => setMessage(e.target.value.slice(0, FEEDBACK_MAX))}
+        />
+        <div className="flex items-center justify-between gap-3">
+          <span className={clsx("text-[11.5px] tabular", left === 0 ? "text-brick" : "text-ink-500")} aria-live="polite">
+            {left} character{left === 1 ? "" : "s"} left
+          </span>
+          <Button type="submit" size="sm" variant="primary" disabled={message.trim().length < 3} loading={send.isPending}>
+            Send feedback
+          </Button>
+        </div>
+      </form>
+    </Card>
+  );
 }
 
 function ProPlans() {
@@ -438,6 +486,9 @@ export default function SettingsPage() {
                 </li>
               </ul>
             </Card>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <FeedbackCard />
           </FadeIn>
         </div>
       </div>
