@@ -1,4 +1,4 @@
-"""Builds the 26-week plan from the curriculum and creates realistic demo progress."""
+"""Builds a learner's 26-week plan for their chosen stack and creates realistic demo progress."""
 
 from __future__ import annotations
 
@@ -7,31 +7,29 @@ import random
 from collections import deque
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from zoneinfo import ZoneInfo
 
+from django.conf import settings as django_settings
+from django.contrib.auth import get_user_model
 from django.db import transaction
 
-from ..data.curriculum import JAVA_COMPANIONS, JAVA_TRACK, MONTHS, OPTIONAL_JAVA, TOPICS, TRACKS, WEEK_THEMES, month_of_week
-from ..data.questions import QUESTIONS
-from ..models import (
-    DEFAULT_DAILY_LIMIT,
-    PLAN_WEEKS,
-    Assessment,
-    AssessmentAttempt,
-    DayCapacity,
-    DaySnapshot,
-    PlanSettings,
-    Question,
-    Task,
-    TaskEvent,
-    Topic,
-    Track,
-)
-from . import scheduler
+from .. import tenancy
+from ..data.curriculum import COMPANIONS, STACK_MONTHS, STACK_TOPICS, STACK_WEEK_THEMES, TRACK_ORDER, stack_of, stack_slug
+from ..models import DEFAULT_DAILY_LIMIT, PLAN_WEEKS, PlanSettings, Question, Task, Track
+from . import curriculum_sync, scheduler
 from .clock import at_local
 
 STUDY_DAYS_PER_WEEK = 6
 REVIEW_MINUTES = 60
 ASSESSMENT_MINUTES = 45
+LOCAL_USERNAME = "local"
+
+
+class OnboardingRequired(scheduler.SchedulerError):
+    status_code = 409
+
+    def __init__(self):
+        super().__init__("Choose your full-stack track to start your 6-month plan.", code="onboarding_required")
 
 
 @dataclass
@@ -48,6 +46,8 @@ class _Spec:
 
 
 def default_display_name() -> str:
+    if django_settings.PREPTRACK_AUTH != "local":
+        return "Future FAANG Engineer"
     try:
         name = getpass.getuser().strip()
     except Exception:  # noqa: BLE001
@@ -55,55 +55,46 @@ def default_display_name() -> str:
     return name.capitalize()[:60] if name else "Future FAANG Engineer"
 
 
-def _wipe() -> None:
-    TaskEvent.objects.all().delete()
-    Task.all_objects.all().delete()
-    AssessmentAttempt.objects.all().delete()
-    Assessment.objects.all().delete()
-    DaySnapshot.objects.all().delete()
-    DayCapacity.objects.all().delete()
-    Question.objects.all().delete()
-    Topic.objects.all().delete()
-    Track.objects.all().delete()
-    PlanSettings.objects.all().delete()
+def valid_timezone(name: str | None) -> str | None:
+    if not name or len(name) > 64:
+        return None
+    try:
+        ZoneInfo(name)
+    except Exception:  # noqa: BLE001
+        return None
+    return name
 
 
-def _load_catalog() -> dict[str, Topic]:
-    tracks = {}
-    for order, spec in enumerate([*TRACKS, JAVA_TRACK]):
-        tracks[spec["slug"]] = Track.objects.create(order=order, **spec)
-    topics: dict[str, Topic] = {}
-    for order, spec in enumerate([*TOPICS, *OPTIONAL_JAVA]):
-        topic = Topic.objects.create(
-            track=tracks[spec["track"]],
-            slug=spec["slug"],
-            name=spec["name"],
-            summary=spec["summary"],
-            week=spec["week"],
-            month=month_of_week(spec["week"]),
-            order=order,
-            importance=spec["importance"],
-            resources=spec["resources"],
-            practice_links=spec["practice"],
-        )
-        topics[topic.slug] = topic
-    questions = []
-    for slug, items in QUESTIONS.items():
-        topic = topics.get(slug)
-        if topic is None:
-            continue
-        for prompt, options, answer, explanation in items:
-            difficulty = Question.Difficulty.EASY if topic.week <= 4 else Question.Difficulty.MEDIUM
-            questions.append(
-                Question(topic=topic, prompt=prompt, options=options, answer_index=answer, explanation=explanation, difficulty=difficulty)
-            )
-    Question.objects.bulk_create(questions)
-    return topics
+def local_user():
+    user, created = get_user_model().objects.get_or_create(username=LOCAL_USERNAME)
+    if created:
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+    return user
 
 
-def _week_specs(week: int) -> dict[str, deque[_Spec]]:
+def _owner(user):
+    if user is not None:
+        return user
+    current = tenancy.user_id()
+    if current is not None:
+        return get_user_model().objects.get(pk=current)
+    return local_user()
+
+
+def current_plan() -> PlanSettings:
+    plan = PlanSettings.load()
+    if plan is None:
+        raise OnboardingRequired()
+    curriculum_sync.ensure_current()
+    if not tenancy.has_plan() or tenancy.plan_id() != plan.id:
+        tenancy.use_plan(plan)
+    return plan
+
+
+def _week_specs(week: int, stack: str) -> dict[str, deque[_Spec]]:
     queues: dict[str, deque[_Spec]] = {}
-    for spec in TOPICS:
+    for spec in STACK_TOPICS[stack]:
         if spec["week"] != week:
             continue
         queue = queues.setdefault(spec["track"], deque())
@@ -113,8 +104,7 @@ def _week_specs(week: int) -> dict[str, deque[_Spec]]:
             if problems:
                 description = "Solve: " + "; ".join(f"{p['title']} ({p['difficulty']})" for p in problems)
             queue.append(_Spec(spec["track"], spec["slug"], kind, title, minutes, priority, list(links), description))
-    order = {t["slug"]: i for i, t in enumerate(TRACKS)}
-    return dict(sorted(queues.items(), key=lambda kv: order[kv[0]]))
+    return dict(sorted(queues.items(), key=lambda kv: TRACK_ORDER[kv[0]]))
 
 
 def _fill_days(queues: dict[str, deque[_Spec]], n_days: int, limit: int) -> list[list[_Spec]]:
@@ -163,44 +153,59 @@ def _weekly_specs(week: int) -> list[_Spec]:
 
 
 @transaction.atomic
-def build_plan(start_date: date, *, daily_limit: int = DEFAULT_DAILY_LIMIT, display_name: str | None = None, is_demo: bool = False) -> PlanSettings:
-    """Erase everything and lay out a fresh 26-week plan starting on ``start_date``."""
-    _wipe()
-    topics = _load_catalog()
+def build_plan(
+    start_date: date,
+    *,
+    user=None,
+    stack: str = "python",
+    daily_limit: int = DEFAULT_DAILY_LIMIT,
+    display_name: str | None = None,
+    is_demo: bool = False,
+    timezone: str | None = None,
+) -> PlanSettings:
+    """Replace the learner's plan with a fresh 26-week plan starting on ``start_date``."""
+    owner = _owner(user)
+    stack = stack_of(stack)
+    topics = curriculum_sync.ensure_catalog()
+    PlanSettings.unscoped.filter(user=owner).delete()
     deadline = start_date + timedelta(days=PLAN_WEEKS * 7 - 1)
-    settings = PlanSettings.objects.create(
+    plan = PlanSettings.unscoped.create(
+        user=owner,
+        stack=stack,
+        timezone=valid_timezone(timezone) or django_settings.TIME_ZONE,
         display_name=display_name or default_display_name(),
         start_date=start_date,
         deadline=deadline,
         daily_limit_minutes=daily_limit,
         is_demo=is_demo,
     )
+    tenancy.use_plan(plan)
     tracks = {t.slug: t for t in Track.objects.all()}
-    rows: list[Task] = []
+    rows: list[tuple[Task, str | None]] = []
     carry: dict[str, deque[_Spec]] = {}
 
     def add(spec: _Spec, day: date) -> None:
         topic = topics.get(spec.topic_slug) if spec.topic_slug else None
-        rows.append(
-            Task(
-                topic=topic,
-                track=tracks.get(spec.track) if spec.track else None,
-                title=spec.title,
-                description=spec.description,
-                kind=spec.kind,
-                estimated_minutes=spec.minutes,
-                priority=spec.priority,
-                planned_date=day,
-                scheduled_date=day,
-                links=spec.links,
-                assessment_week=spec.assessment_week,
-                sequence=len(rows) + 1,
-            )
+        task = Task(
+            plan=plan,
+            topic=topic,
+            track=tracks.get(spec.track) if spec.track else None,
+            title=spec.title,
+            description=spec.description,
+            kind=spec.kind,
+            estimated_minutes=spec.minutes,
+            priority=spec.priority,
+            planned_date=day,
+            scheduled_date=day,
+            links=spec.links,
+            assessment_week=spec.assessment_week,
+            sequence=len(rows) + 1,
         )
+        rows.append((task, spec.topic_slug))
 
     for week in range(1, PLAN_WEEKS + 1):
         week_start = start_date + timedelta(days=7 * (week - 1))
-        queues = _week_specs(week)
+        queues = _week_specs(week, stack)
         for key, leftover in carry.items():
             queues.setdefault(key, deque()).extendleft(reversed(leftover))
         carry = {}
@@ -222,33 +227,42 @@ def build_plan(start_date: date, *, daily_limit: int = DEFAULT_DAILY_LIMIT, disp
     for queue in carry.values():
         for spec in queue:
             add(spec, deadline)
+    # The other stack's matching lesson is an optional companion on the same day.
+    companions = COMPANIONS[stack]
+    optional_track = tracks[plan.optional_stack]
     optional = []
-    for row in rows:
-        if row.title in JAVA_COMPANIONS:
-            slug, (kind, title, minutes, priority, links) = JAVA_COMPANIONS[row.title]
-            optional.append(Task(topic=topics[slug], track=tracks["java"], is_optional=True, kind=kind,
+    for row, slug in rows:
+        match = companions.get((slug, row.title))
+        if match:
+            target, (kind, title, minutes, priority, links) = match
+            optional.append(Task(plan=plan, topic=topics[target], track=optional_track, is_optional=True, kind=kind,
                                  title=title, estimated_minutes=minutes, priority=priority, links=links,
                                  sequence=row.sequence, planned_date=row.planned_date, scheduled_date=row.planned_date))
-    Task.all_objects.bulk_create([*rows, *optional], batch_size=200)
-    return settings
+    Task.unscoped.bulk_create([row for row, _ in rows] + optional, batch_size=200)
+    return plan
 
 
-def ensure_plan(today: date) -> PlanSettings:
-    settings = PlanSettings.load()
-    if settings is None:
-        settings = build_plan(today)
-    return settings
-
-
-def start_fresh(today: date, *, daily_limit: int | None = None, display_name: str | None = None) -> PlanSettings:
-    previous = PlanSettings.load()
-    settings = build_plan(
+def start_fresh(
+    today: date,
+    *,
+    user=None,
+    stack: str | None = None,
+    daily_limit: int | None = None,
+    display_name: str | None = None,
+    timezone: str | None = None,
+) -> PlanSettings:
+    owner = _owner(user)
+    previous = PlanSettings.unscoped.filter(user=owner).first()
+    plan = build_plan(
         today,
+        user=owner,
+        stack=stack or (previous.stack if previous else "python"),
         daily_limit=daily_limit or (previous.daily_limit_minutes if previous else DEFAULT_DAILY_LIMIT),
         display_name=display_name or (previous.display_name if previous else None),
+        timezone=timezone or (previous.timezone if previous else None),
     )
     scheduler.sync(today, force=True)
-    return settings
+    return plan
 
 
 # --------------------------------------------------------------------------- demo data
@@ -277,14 +291,15 @@ def _demo_minutes(rng: random.Random, estimate: int) -> int:
     return max(10, estimate + rng.choice([-15, -10, -5, 0, 0, 5, 10, 15, 20]))
 
 
-def seed_demo(today: date, *, days_in: int = 21, seed: int = 7) -> PlanSettings:
+def seed_demo(today: date, *, days_in: int = 21, seed: int = 7, user=None, stack: str = "python",
+              timezone: str | None = None, display_name: str | None = None) -> PlanSettings:
     """A plan that started on a Monday about three weeks ago, with realistic history up to today."""
     from . import assessments  # local import avoids a cycle
 
     rng = random.Random(seed)
     start = today - timedelta(days=days_in + today.weekday())
     days_in = (today - start).days
-    settings = build_plan(start, is_demo=True)
+    settings = build_plan(start, is_demo=True, user=user, stack=stack, timezone=timezone, display_name=display_name)
     for offset in range(days_in):
         day = start + timedelta(days=offset)
         scheduler.sync(day, force=True)
@@ -309,6 +324,7 @@ def seed_demo(today: date, *, days_in: int = 21, seed: int = 7) -> PlanSettings:
         _, week_end = settings.week_range(week)
         if day == week_end and week in _DEMO_QUIZ:
             base, profile = _DEMO_QUIZ[week]
+            profile = {stack_slug(slug, settings.stack): accuracy for slug, accuracy in profile.items()}
             assessment = assessments.get_or_generate(settings, week)
             questions = {q.id: q for q in Question.objects.filter(id__in=assessment.question_ids).select_related("topic")}
             answers = {}
@@ -338,9 +354,9 @@ def seed_demo(today: date, *, days_in: int = 21, seed: int = 7) -> PlanSettings:
     return PlanSettings.load()
 
 
-def month_titles() -> dict[int, tuple[str, str]]:
-    return MONTHS
+def month_titles(stack: str = "python") -> dict[int, tuple[str, str]]:
+    return STACK_MONTHS[stack_of(stack)]
 
 
-def week_theme(week: int) -> str:
-    return WEEK_THEMES.get(week, "")
+def week_theme(week: int, stack: str = "python") -> str:
+    return STACK_WEEK_THEMES[stack_of(stack)].get(week, "")

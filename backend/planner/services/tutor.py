@@ -1,29 +1,40 @@
-"""PrepTrack AI: a read-only interview tutor backed by local Ollama or the learner's own API key.
+"""PrepTrack AI: a read-only interview tutor that answers through the learner's own API key.
 
-No agent tools, URL fetching or shell. Ollama is always reached on loopback. API mode
-only talks to the fixed provider endpoints in ``ai_config.PROVIDERS`` over verified
-HTTPS, and only the question, a few recent chat turns and roadmap topic summaries
-are sent; the learner's plan and progress never are.
+Providers: FreeLLMAPI (a self-hosted router behind one unified key, with automatic model
+routing) or a direct key for Gemini, Groq, OpenRouter, OpenAI or Anthropic. There are no
+agent tools, URL fetching or shell. Only the question, a few recent chat turns and
+roadmap topic summaries are sent; the learner's plan and progress never are.
+
+Built-in providers are fixed HTTPS hosts. A FreeLLMAPI URL is chosen by the learner, so
+every call resolves it again, rejects addresses it may not reach (any non-public address
+when PrepTrack serves many learners), connects only to the vetted address and never
+follows redirects.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
+import socket
+from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
+from urllib.parse import urlsplit
 
 from . import ai_config, https
 from .tutor_resources import library
 
-OLLAMA_PORT = 11434
 _MAX_BODY = 1024 * 1024
 _MAX_LIST = 4 * 1024 * 1024
-# Waitress also serves the planner: slow model calls must never occupy all its threads.
-_LOCAL = BoundedSemaphore(1)
-_REMOTE = BoundedSemaphore(2)
+# Model calls are slow: each learner gets one at a time and the server a few in total,
+# so tutor requests can never occupy every web server thread.
+_GLOBAL = BoundedSemaphore(6)
+_ACTIVE: set[int] = set()
+_ACTIVE_LOCK = Lock()
 _THINK = re.compile(r"<think>.*?(?:</think>|\Z)\s*", re.S | re.I)
-_SECRETISH = re.compile(r"\b(?:sk|gsk|sk-or|sk-ant|AIza)[\w-]{6,}")
-_NOT_CHAT = re.compile(r"embed|tts|whisper|transcri|audio|realtime|dall-e|imagen|image-|moderation|guard|veo|lyria|aqa|computer-use", re.I)
+_SECRETISH = re.compile(r"\b(?:sk|gsk|sk-or|sk-ant|AIza|freellmapi)[\w-]{6,}")
+_ROUTED = re.compile(r"[\w.:/@+-]{1,120}")
+_NOT_CHAT = re.compile(r"embed|tts|whisper|transcri|audio|realtime|dall-e|imagen|image-|moderation|guard|veo|lyria|aqa|computer-use|video|speech", re.I)
 _SYSTEM = (
     "You are PrepTrack AI, a study tutor for software engineering interviews. Answer the learner's actual question "
     "in their language. Explain the intuition, then give a concrete worked example. For coding questions, trace a "
@@ -39,6 +50,15 @@ class TutorIssue(Exception):
     def __init__(self, state: str, message: str):
         super().__init__(message)
         self.state = state
+
+
+@dataclass(frozen=True)
+class _Target:
+    scheme: str
+    host: str
+    port: int
+    path: str
+    custom: bool
 
 
 def _read_json(response, limit: int) -> dict:
@@ -67,83 +87,71 @@ def _merge(messages: list[dict]) -> list[dict]:
     return merged
 
 
-# --------------------------------------------------------------------------- Ollama (loopback)
+# --------------------------------------------------------------------------- where a request goes
 
 
-def _ollama(method: str, path: str, body: dict | None, timeout: int, limit: int = _MAX_BODY) -> dict:
-    # A literal loopback socket ignores HTTP_PROXY/OLLAMA_HOST and never follows redirects.
-    conn = HTTPConnection("127.0.0.1", OLLAMA_PORT, timeout=timeout)
+def _target(provider: str, data: dict) -> _Target:
+    spec = ai_config.PROVIDERS[provider]
+    if not spec.get("custom_url"):
+        return _Target("https", spec["host"], 443, "", False)
+    parts = urlsplit(ai_config.normalize_base_url(ai_config.base_url(data)))
+    return _Target(parts.scheme, parts.hostname, parts.port or (443 if parts.scheme == "https" else 80), parts.path, True)
+
+
+def _allowed(ip) -> bool:
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    if ai_config.multi_user():
+        # A shared server must never be steered at its own network or cloud metadata.
+        return ip.is_global and not ip.is_multicast
+    # On your own computer FreeLLMAPI usually runs on localhost or your home network.
+    return not (ip.is_link_local or ip.is_multicast or ip.is_unspecified or ip.is_reserved)
+
+
+def _addresses(target: _Target) -> list[str]:
+    label = f"{target.host}:{target.port}"
     try:
-        payload = None if body is None else json.dumps(body).encode()
-        conn.request(method, path, payload, {"Content-Type": "application/json"} if payload else {})
-        response = conn.getresponse()
-        if response.status == 404:
-            raise TutorIssue("missing_model", "The selected model is not installed. Pull it with Ollama or choose an installed model in PrepTrack AI settings.")
-        if response.status != 200:
-            raise TutorIssue("unavailable", f"Ollama returned HTTP {response.status}. Check its local server and available memory.")
-        data = _read_json(response, limit)
-        if data.get("error"):
-            raise ValueError("error payload")
-        return data
-    except TimeoutError as exc:
-        raise TutorIssue("timeout", "Ollama timed out. Try a shorter question or a smaller local model.") from exc
-    except (OSError, HTTPException) as exc:
-        raise TutorIssue("offline", "Cannot reach Ollama on this computer. Start Ollama, or switch PrepTrack AI to API-key mode in its settings.") from exc
-    except (ValueError, RecursionError) as exc:
-        raise TutorIssue("unavailable", "Ollama returned an unreadable response. Check the local server.") from exc
-    finally:
-        conn.close()
-
-
-def _post(path: str, body: dict, timeout: int) -> dict:
-    return _ollama("POST", path, body, timeout)
-
-
-def _get(path: str, timeout: int) -> dict:
-    return _ollama("GET", path, None, timeout, _MAX_LIST)
-
-
-def _verify_local(model: str) -> None:
-    if not ai_config.valid_ollama_model(model):
-        raise TutorIssue("not_local", "Choose an installed local chat model, not a URL or cloud model.")
-    # Check the manifest before each prompt, not just the name: a cloud alias can be
-    # listed in a local Ollama installation under an ordinary-looking name.
-    info = _post("/api/show", {"model": model}, timeout=4)
-    metadata = info.get("model_info")
-    if (info.get("remote_model") or info.get("remote_host") or not isinstance(metadata, dict)
-            or not metadata.get("general.architecture")):
-        raise TutorIssue("not_local", "Could not verify local model weights. Choose a downloaded local chat model.")
-    capabilities = info.get("capabilities")
-    if capabilities is not None and (not isinstance(capabilities, list) or "completion" not in capabilities):
-        raise TutorIssue("unsupported", "This model cannot generate text. Choose a local chat model instead.")
-
-
-def ollama_models() -> list[str]:
-    """Installed local models; cloud and remote entries are left out."""
-    data = _get("/api/tags", timeout=4)
-    names = set()
-    for item in data.get("models") if isinstance(data.get("models"), list) else []:
-        if not isinstance(item, dict) or item.get("remote_host") or item.get("remote_model"):
+        infos = socket.getaddrinfo(target.host, target.port, type=socket.SOCK_STREAM)
+    except (socket.gaierror, UnicodeError) as exc:
+        raise TutorIssue("offline", f"Cannot find {target.host}. Check the FreeLLMAPI URL in PrepTrack AI settings.") from exc
+    vetted = []
+    for *_, sockaddr in infos:
+        try:
+            ip = ipaddress.ip_address(str(sockaddr[0]).split("%", 1)[0])
+        except ValueError:
             continue
-        name = item.get("name") or item.get("model")
-        if ai_config.valid_ollama_model(name):
-            names.add(name)
-    return sorted(names)
+        if not _allowed(ip):
+            raise TutorIssue("blocked_url", f"PrepTrack is not allowed to connect to {label}. "
+                             + ("Use FreeLLMAPI's public https:// address." if ai_config.multi_user() else "Use localhost or your network address."))
+        vetted.append(str(sockaddr[0]))
+    if not vetted:
+        raise TutorIssue("offline", f"Cannot find {target.host}. Check the FreeLLMAPI URL in PrepTrack AI settings.")
+    return list(dict.fromkeys(vetted))
 
 
-def _ollama_chat(model: str, messages: list[dict]) -> tuple[str, bool]:
-    data = _post("/api/chat", {
-        "model": model, "stream": False, "messages": messages,
-        "options": {"num_ctx": 8192, "num_predict": 1200, "temperature": 0.35},
-    }, timeout=150)
-    message = data.get("message")
-    text = message.get("content") if isinstance(message, dict) else None
-    if not isinstance(text, str) or not data.get("done"):
-        raise TutorIssue("unavailable", "Ollama did not return a completed answer. Please try again.")
-    return _clean(text), data.get("done_reason") == "length"
+def _connection(target: _Target, timeout: int):
+    if target.scheme == "https":
+        conn = HTTPSConnection(target.host, target.port, timeout=timeout, context=https.context())
+    else:
+        conn = HTTPConnection(target.host, target.port, timeout=timeout)
+    if target.custom:
+        vetted = _addresses(target)
+
+        def pinned(address, timeout=None, source_address=None):
+            # TLS and the Host header still use the name; the socket only goes to vetted IPs.
+            last: OSError | None = None
+            for ip in vetted:
+                try:
+                    return socket.create_connection((ip, address[1]), timeout, source_address)
+                except OSError as exc:
+                    last = exc
+            raise last or OSError("no address")
+
+        conn._create_connection = pinned
+    return conn
 
 
-# --------------------------------------------------------------------------- API providers (HTTPS)
+# --------------------------------------------------------------------------- API providers
 
 
 def _provider_message(raw: bytes, key: str) -> str:
@@ -176,64 +184,76 @@ def _http_issue(label: str, status: int, detail: str) -> TutorIssue:
     if status == 429:
         return TutorIssue("rate_limited", f"{label} rate limit or free quota reached. Wait a minute and try again.{suffix}")
     if status >= 500:
-        return TutorIssue("unavailable", f"{label} is having problems (HTTP {status}). Try again shortly.")
+        return TutorIssue("unavailable", f"{label} is having problems (HTTP {status}). Try again shortly.{suffix}")
     return TutorIssue("rejected", f"{label} rejected the request (HTTP {status}).{suffix}")
 
 
-def _provider_request(provider: str, method: str, path: str, key: str, body: dict | None = None, *,
-                      timeout: int = 90, limit: int = _MAX_BODY) -> dict:
+def _provider_request(provider: str, method: str, path: str, key: str, data: dict, body: dict | None = None, *,
+                      timeout: int = 90, limit: int = _MAX_BODY) -> tuple[dict, str]:
+    """JSON response plus the model FreeLLMAPI routed to (its X-Routed-Via header)."""
     spec = ai_config.PROVIDERS[provider]
     label = spec["label"]
-    headers = {"Accept": "application/json", "User-Agent": "PrepTrack/1.0 (local interview study planner)"}
+    headers = {"Accept": "application/json", "User-Agent": "PrepTrack/1.0 (interview study planner)"}
     if spec["style"] == "anthropic":
         headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
     else:
         headers["Authorization"] = f"Bearer {key}"
     if provider == "openrouter":
-        headers.update({"HTTP-Referer": "http://127.0.0.1", "X-Title": "PrepTrack"})
+        headers.update({"HTTP-Referer": "https://preptrack.local", "X-Title": "PrepTrack"})
     payload = None
     if body is not None:
         payload = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    # Fixed host from the allowlist; http.client never follows redirects.
-    conn = HTTPSConnection(spec["host"], 443, timeout=timeout, context=https.context())
     try:
-        conn.request(method, path, payload, headers)
+        target = _target(provider, data)
+    except ValueError as exc:
+        raise TutorIssue("blocked_url", f"{exc} Fix the FreeLLMAPI URL in PrepTrack AI settings.") from exc
+    conn = None
+    try:
+        conn = _connection(target, timeout)
+        # http.client never follows redirects, so a reply can't bounce the key elsewhere.
+        conn.request(method, target.path + path, payload, headers)
         response = conn.getresponse()
         if response.status != 200:
             raise _http_issue(label, response.status, _provider_message(response.read(65536), key))
-        return _read_json(response, limit)
+        routed = response.getheader("X-Routed-Via", "") or ""
+        return _read_json(response, limit), routed if _ROUTED.fullmatch(routed) else ""
     except TutorIssue:
         raise
     except TimeoutError as exc:
         raise TutorIssue("timeout", f"{label} took too long to answer. Try again or choose a faster model.") from exc
     except (OSError, HTTPException) as exc:
+        if target.custom:
+            where = f"{target.scheme}://{target.host}:{target.port}{target.path}"
+            raise TutorIssue("offline", f"Cannot reach FreeLLMAPI at {where}. Start it (Docker or the desktop app) "
+                             "or fix the URL in PrepTrack AI settings.") from exc
         raise TutorIssue("offline", f"Cannot reach {label}. Check your internet connection.") from exc
     except (ValueError, RecursionError) as exc:
         raise TutorIssue("unavailable", f"{label} returned an unreadable response.") from exc
     finally:
-        conn.close()
+        if conn is not None:
+            conn.close()
 
 
-def _api_chat(provider: str, key: str, model: str, messages: list[dict]) -> tuple[str, bool]:
+def _api_chat(provider: str, key: str, model: str, messages: list[dict], data: dict) -> tuple[str, bool, str]:
     spec = ai_config.PROVIDERS[provider]
     if spec["style"] == "anthropic":
         body = {"model": model, "max_tokens": spec["max_tokens"], "system": messages[0]["content"], "messages": messages[1:]}
-        data = _provider_request(provider, "POST", spec["chat"], key, body)
-        blocks = data.get("content")
+        reply, routed = _provider_request(provider, "POST", spec["chat"], key, data, body)
+        blocks = reply.get("content")
         text = "".join(b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("type") == "text") if isinstance(blocks, list) else ""
-        return _clean(text), data.get("stop_reason") == "max_tokens"
+        return _clean(text), reply.get("stop_reason") == "max_tokens", routed
     body = {"model": model, "messages": messages, spec["tokens"]: spec["max_tokens"]}
     if spec["temperature"]:
         body["temperature"] = 0.35
-    data = _provider_request(provider, "POST", spec["chat"], key, body)
-    choices = data.get("choices")
+    reply, routed = _provider_request(provider, "POST", spec["chat"], key, data, body)
+    choices = reply.get("choices")
     first = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
     message = first.get("message") if isinstance(first.get("message"), dict) else {}
     content = message.get("content")
     if isinstance(content, list):
         content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
-    return _clean(content if isinstance(content, str) else ""), first.get("finish_reason") == "length"
+    return _clean(content if isinstance(content, str) else ""), first.get("finish_reason") == "length", routed
 
 
 def _free(item: dict) -> bool:
@@ -261,15 +281,15 @@ def pick_model(provider: str, models: list[str]) -> str:
     return models[0] if models else spec["fallback"]
 
 
-def list_models(provider: str, key: str) -> list[str]:
+def list_models(provider: str, key: str, data: dict) -> list[str]:
     spec = ai_config.PROVIDERS[provider]
     if spec.get("auth_check"):
         # OpenRouter's model list is public, so validate the key separately.
-        _provider_request(provider, "GET", spec["auth_check"], key, timeout=15)
+        _provider_request(provider, "GET", spec["auth_check"], key, data, timeout=15)
     path = spec["models"] + ("?limit=100" if spec["style"] == "anthropic" else "")
-    data = _provider_request(provider, "GET", path, key, timeout=20, limit=_MAX_LIST)
-    models = []
-    for item in data.get("data") if isinstance(data.get("data"), list) else []:
+    reply, _ = _provider_request(provider, "GET", path, key, data, timeout=20, limit=_MAX_LIST)
+    models = [m["id"] for m in ai_config.AUTO_MODELS] if spec.get("custom_url") else []
+    for item in reply.get("data") if isinstance(reply.get("data"), list) else []:
         if not isinstance(item, dict) or item.get("active") is False or not isinstance(item.get("id"), str):
             continue
         model = item["id"].removeprefix("models/")
@@ -279,66 +299,74 @@ def list_models(provider: str, key: str) -> list[str]:
             continue
         models.append(model)
     models = list(dict.fromkeys(models))
-    return models if spec.get("ordered") else sorted(models)
+    if spec.get("ordered") or spec.get("custom_url"):
+        return models
+    return sorted(models)
 
 
 # --------------------------------------------------------------------------- public API
 
 
 def _base(data: dict) -> dict:
-    if data["mode"] == "api":
-        provider = data["provider"]
-        label = ai_config.PROVIDERS[provider]["label"]
-        model = ai_config.api_model(data, provider)
-        return {"mode": "api", "provider": provider, "provider_label": label, "model": model, "label": f"{label} · {model}"}
-    model = data["ollama_model"]
-    return {"mode": "ollama", "provider": None, "provider_label": "Ollama", "model": model, "label": f"Local · {model}"}
+    provider = data["provider"]
+    label = ai_config.PROVIDERS[provider]["label"]
+    model = ai_config.api_model(data, provider)
+    return {"provider": provider, "provider_label": label, "model": model, "label": f"{label} · {model}"}
 
 
-def model_status(data: dict | None = None) -> dict:
-    """What would answer the next question. API mode never calls the provider here."""
-    data = data or ai_config.load()
+def model_status(user, data: dict | None = None) -> dict:
+    """What would answer the next question. Never calls the provider."""
+    data = data or ai_config.load(user)
     base = _base(data)
-    if data["mode"] == "api":
-        if not ai_config.api_key(data, data["provider"]):
-            return {**base, "state": "needs_key", "detail": f"Add your {base['provider_label']} API key in PrepTrack AI settings, or switch back to Ollama."}
-        return {**base, "state": "ready", "detail": f"Answers come from {base['provider_label']} using your key."}
-    try:
-        _verify_local(base["model"])
-        return {**base, "state": "ready", "detail": "Local model ready"}
-    except TutorIssue as exc:
-        return {**base, "state": exc.state, "detail": str(exc)}
+    if not ai_config.api_key(data, data["provider"]):
+        if data["provider"] == ai_config.FREELLMAPI:
+            detail = "Install FreeLLMAPI, then paste its unified key (freellmapi-…) in PrepTrack AI settings."
+        else:
+            detail = f"Add your {base['provider_label']} API key in PrepTrack AI settings."
+        return {**base, "state": "needs_key", "detail": detail}
+    return {**base, "state": "ready", "detail": f"Answers come from {base['provider_label']} using your key."}
 
 
-def probe() -> dict:
-    """The Test connection button: checks the configured backend for real and lists its models."""
-    data = ai_config.load()
+def probe(user) -> dict:
+    """The Test connection button: checks the configured provider for real and lists its models."""
+    data = ai_config.load(user)
+    provider = data["provider"]
+    spec = ai_config.PROVIDERS[provider]
     try:
-        if data["mode"] == "ollama":
-            models = ollama_models()
-            status = model_status(data)
-            if status["state"] == "missing_model" and models:
-                status = {**status, "detail": f"{data['ollama_model']} is not installed. Installed models: {', '.join(models[:6])}."}
-            return {"ok": status["state"] == "ready", "status": status, "models": models, "config": ai_config.public(data)}
-        provider = data["provider"]
-        spec = ai_config.PROVIDERS[provider]
         key = ai_config.api_key(data, provider)
         if not key:
-            return {"ok": False, "status": model_status(data), "models": [], "config": ai_config.public(data)}
-        models = list_models(provider, key)
-        if not data["models"].get(provider) and models:
-            data = ai_config.update({"model": pick_model(provider, models)})
-        status = model_status(data)
+            return {"ok": False, "status": model_status(user, data), "models": [], "config": ai_config.public(user, data)}
+        models = list_models(provider, key, data)
+        if not data["models"].get(provider) and models and not spec.get("custom_url"):
+            data = ai_config.update(user, {"model": pick_model(provider, models)})
+        status = model_status(user, data)
         if models and not spec.get("free_only") and status["model"] not in models:
-            status = {**status, "state": "missing_model", "detail": f"Your key works, but {status['model']} is not in your {spec['label']} model list. Pick another model."}
+            status = {**status, "state": "missing_model",
+                      "detail": f"Your key works, but {status['model']} is not available from {spec['label']} right now. Pick another model"
+                                + (" or Auto." if spec.get("custom_url") else ".")}
         else:
             status = {**status, "detail": f"Connected to {spec['label']}. Your key works."}
-        return {"ok": status["state"] == "ready", "status": status, "models": models, "config": ai_config.public(data)}
+        return {"ok": status["state"] == "ready", "status": status, "models": models, "config": ai_config.public(user, data)}
     except TutorIssue as exc:
-        return {"ok": False, "status": {**_base(data), "state": exc.state, "detail": str(exc)}, "models": [], "config": ai_config.public(data)}
+        return {"ok": False, "status": {**_base(data), "state": exc.state, "detail": str(exc)}, "models": [],
+                "config": ai_config.public(user, data)}
 
 
-def ask(question: str, history: list[dict]) -> dict:
+def _acquire(user_id: int) -> bool:
+    with _ACTIVE_LOCK:
+        if user_id in _ACTIVE or not _GLOBAL.acquire(blocking=False):
+            return False
+        _ACTIVE.add(user_id)
+        return True
+
+
+def _release(user_id: int) -> None:
+    with _ACTIVE_LOCK:
+        _ACTIVE.discard(user_id)
+        _GLOBAL.release()
+
+
+def ask(user, question: str, history: list[dict]) -> dict:
     reading = library(question, limit=5)
     if not reading["topics"] and history and re.search(r"\b(it|this|that|more|another|example|complexity|why)\b", question, re.I):
         # Resolve short follow-ups such as 'another example?' using previous user turns.
@@ -347,40 +375,38 @@ def ask(question: str, history: list[dict]) -> dict:
                 reading = library(turn["content"], limit=5)
                 if reading["topics"]:
                     break
-    data = ai_config.load()
-    status = model_status(data)
+    data = ai_config.load(user)
+    status = model_status(user, data)
     result = {**reading, "status": status, "answer": None}
     if status["state"] != "ready":
         return result
-    gate = _LOCAL if data["mode"] == "ollama" else _REMOTE
-    if not gate.acquire(blocking=False):
+    if not _acquire(user.pk):
         result["status"] = {**status, "state": "busy", "detail": "PrepTrack AI is answering another question. Try again when it finishes."}
         return result
     try:
         notes = "\n".join(f"{t['name']}: {t['summary']}" for t in reading["topics"])
         messages = _merge([{"role": "system", "content": _SYSTEM + ("\n\nRoadmap topics:\n" + notes if notes else "")},
                            *history, {"role": "user", "content": question}])
-        if data["mode"] == "ollama":
-            text, truncated = _ollama_chat(status["model"], messages)
-        else:
-            provider = data["provider"]
-            key = ai_config.api_key(data, provider)
-            if not data["models"].get(provider):
-                # First question without a chosen model: pick a current one instead of a
-                # possibly retired built-in default, and remember it.
-                try:
-                    models = list_models(provider, key)
-                    if models:
-                        data = ai_config.update({"model": pick_model(provider, models)})
-                        status = result["status"] = model_status(data)
-                except TutorIssue:
-                    pass
-            text, truncated = _api_chat(provider, key, status["model"], messages)
+        provider = data["provider"]
+        key = ai_config.api_key(data, provider)
+        if not data["models"].get(provider) and not ai_config.PROVIDERS[provider].get("custom_url"):
+            # First question without a chosen model: pick a current one instead of a
+            # possibly retired built-in default, and remember it.
+            try:
+                models = list_models(provider, key, data)
+                if models:
+                    data = ai_config.update(user, {"model": pick_model(provider, models)})
+                    status = result["status"] = model_status(user, data)
+            except TutorIssue:
+                pass
+        text, truncated, routed = _api_chat(provider, key, status["model"], messages, data)
         if not text:
             raise TutorIssue("unavailable", f"{status['provider_label']} did not return an answer. Please try again.")
         result["answer"] = text + ("\n\n[Response limit reached. Ask me to continue.]" if truncated else "")
+        if routed:
+            result["status"] = {**result["status"], "routed_via": routed}
     except TutorIssue as exc:
         result["status"] = {**status, "state": exc.state, "detail": str(exc)}
     finally:
-        gate.release()
+        _release(user.pk)
     return result

@@ -8,7 +8,7 @@ from functools import lru_cache
 from itertools import zip_longest
 from math import log
 
-from ..data.curriculum import TOPICS, link
+from ..data.curriculum import ALL_TOPICS, link
 
 # More in-depth readings than a roadmap card can reasonably show.
 FURTHER_READING = {
@@ -61,7 +61,8 @@ class Entry:
 @lru_cache(maxsize=1)
 def _index():
     entries, counts = [], Counter()
-    for topic in TOPICS:
+    # Both stacks: a Java question finds Java topics, a Django question finds Django topics.
+    for topic in ALL_TOPICS:
         title = _words(topic["name"] + " " + topic["slug"])
         links = [{**item, "kind": kind} for kind, items in (
             ("Further reading", FURTHER_READING.get(topic["slug"], [])),

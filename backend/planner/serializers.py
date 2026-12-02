@@ -7,6 +7,7 @@ from .models import (
     MAX_EXTENDED_DAY_MINUTES,
     MIN_DAILY_LIMIT,
     AssessmentAttempt,
+    PlanSettings,
     Task,
     TaskEvent,
     Topic,
@@ -33,8 +34,9 @@ def topic_brief(topic: Topic | None) -> dict | None:
     if topic is None:
         return None
     from .data.topic_reading import BY_TOPIC
+    from .data.videos import for_topic
     return {"id": topic.id, "slug": topic.slug, "name": topic.name, "week": topic.week, "month": topic.month,
-            "gfg_url": BY_TOPIC.get(topic.slug)}
+            "gfg_url": BY_TOPIC.get(topic.slug), "videos": for_topic(topic.slug)}
 
 
 def task_dict(task: Task) -> dict:
@@ -58,6 +60,7 @@ def task_dict(task: Task) -> dict:
         "missed_count": task.missed_count,
         "reschedule_count": task.reschedule_count,
         "is_custom": task.is_custom,
+        "optional": task.is_optional,
         "is_revision": task.source_attempt_id is not None,
         "assessment_week": task.assessment_week,
         "links": task.links or [],
@@ -93,6 +96,7 @@ def attempt_summary(attempt: AssessmentAttempt) -> dict:
     return {
         "id": attempt.id,
         "week": attempt.assessment.week,
+        "kind": attempt.assessment.kind,
         "score_percent": attempt.score_percent,
         "correct_count": attempt.correct_count,
         "total_count": attempt.total_count,
@@ -113,8 +117,14 @@ class TaskCreateSerializer(serializers.Serializer):
     estimated_minutes = serializers.IntegerField(min_value=5, max_value=180)
     priority = serializers.ChoiceField(choices=Task.Priority.choices, default=Task.Priority.MEDIUM)
     planned_date = serializers.DateField(required=False)
-    track = serializers.SlugRelatedField(slug_field="slug", queryset=Track.objects.exclude(slug="java"), required=False, allow_null=True)
-    topic = serializers.PrimaryKeyRelatedField(queryset=Topic.objects.exclude(track__slug="java"), required=False, allow_null=True)
+    track = serializers.SlugRelatedField(slug_field="slug", queryset=Track.objects.all(), required=False, allow_null=True)
+    topic = serializers.PrimaryKeyRelatedField(queryset=Topic.objects.all(), required=False, allow_null=True)
+
+    def __init__(self, *args, optional_stack: str = "java", **kwargs):
+        super().__init__(*args, **kwargs)
+        # Custom tasks belong to the learner's own tracks; the other stack stays optional.
+        self.fields["track"].queryset = Track.objects.exclude(slug=optional_stack)
+        self.fields["topic"].queryset = Topic.objects.exclude(track__slug=optional_stack)
 
 
 class TaskUpdateSerializer(serializers.Serializer):
@@ -148,16 +158,33 @@ class SettingsUpdateSerializer(serializers.Serializer):
     display_name = serializers.CharField(max_length=60, required=False, trim_whitespace=True)
     daily_limit_minutes = serializers.IntegerField(min_value=MIN_DAILY_LIMIT, max_value=MAX_DAILY_LIMIT, required=False)
     deadline = serializers.DateField(required=False)
+    timezone = serializers.CharField(max_length=64, required=False)
+
+    def validate_timezone(self, value: str) -> str:
+        from .services.planning import valid_timezone
+
+        if not valid_timezone(value):
+            raise serializers.ValidationError("Pick a time zone from the list.")
+        return value
 
 
 class ResetSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=["fresh", "demo"])
     confirm = serializers.CharField()
+    stack = serializers.ChoiceField(choices=PlanSettings.Stack.choices, required=False)
 
     def validate_confirm(self, value: str) -> str:
         if value.strip().upper() != "RESET":
             raise serializers.ValidationError('Type "RESET" to confirm.')
         return value
+
+
+class OnboardingSerializer(serializers.Serializer):
+    stack = serializers.ChoiceField(choices=PlanSettings.Stack.choices)
+    daily_limit_minutes = serializers.IntegerField(min_value=MIN_DAILY_LIMIT, max_value=MAX_DAILY_LIMIT, required=False)
+    display_name = serializers.CharField(max_length=60, required=False, trim_whitespace=True, allow_blank=True)
+    timezone = serializers.CharField(max_length=64, required=False, allow_blank=True)
+    demo = serializers.BooleanField(required=False, default=False)
 
 
 class SubmitSerializer(serializers.Serializer):

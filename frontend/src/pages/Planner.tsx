@@ -11,6 +11,7 @@ import {
   Coffee,
   History,
   Info,
+  Layers,
   ListChecks,
   Plus,
   RotateCcw,
@@ -21,7 +22,7 @@ import {
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 
-import { AssignmentGroups, OptionalLessonRow } from "../components/questions";
+import { AssignmentGroups } from "../components/questions";
 import { useTaskActions } from "../components/TaskActions";
 import { BudgetMeter, TaskItem } from "../components/tasks";
 import { TrackChip } from "../components/TrackIcon";
@@ -209,6 +210,39 @@ export default function Planner() {
             </FadeIn>
           )}
 
+          {day.optional_lessons.length > 0 && (
+            <FadeIn delay={0.055}>
+              <Card className="border border-dashed border-sand-300 p-5 sm:p-6" data-testid="optional-track">
+                <CardHeader
+                  title={`Optional · ${day.optional_label}`}
+                  subtitle={`${day.optional_reason}. Do them any day; they never count toward your budget or progress.`}
+                  icon={day.optional_stack === "java" ? <Coffee className="size-4" /> : <Layers className="size-4" />}
+                  action={
+                    <Badge tone={day.optional_lessons.every((t) => t.status === "completed") ? "sage" : "neutral"}>
+                      {day.optional_lessons.filter((t) => t.status === "completed").length}/{day.optional_lessons.length} done
+                    </Badge>
+                  }
+                />
+                <div className="-mx-2 mt-3 space-y-0.5">
+                  {day.optional_lessons.map((task) => (
+                    <TaskItem key={task.id} task={task} today={today} variant="today" />
+                  ))}
+                </div>
+                {day.optional_assignments.length > 0 && (
+                  <div className="mt-5" data-testid="optional-assignment">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="label-caps">Optional daily assignment</span>
+                      <Badge tone={day.optional_assignment_stats.solved === day.optional_assignment_stats.total ? "sage" : "neutral"}>
+                        {day.optional_assignment_stats.solved}/{day.optional_assignment_stats.total} solved
+                      </Badge>
+                    </div>
+                    <AssignmentGroups groups={day.optional_assignments} />
+                  </div>
+                )}
+              </Card>
+            </FadeIn>
+          )}
+
           {day.is_past && day.missed.length > 0 && (
             <FadeIn delay={0.06}>
               <Card className="p-5 sm:p-6">
@@ -296,23 +330,6 @@ export default function Planner() {
               )}
             </Card>
           </FadeIn>
-
-          {day.optional_java.length > 0 && (
-            <FadeIn delay={0.09}>
-              <Card className="p-5 sm:p-6" data-testid="optional-java">
-                <CardHeader
-                  title="Optional · Java & Spring Boot"
-                  subtitle={`${day.java_reason}. Recommended, never counted in your daily budget or progress.`}
-                  icon={<Coffee className="size-4" />}
-                />
-                <ul className="-mx-1 mt-3 space-y-0.5">
-                  {day.optional_java.map((lesson) => (
-                    <OptionalLessonRow key={lesson.id} lesson={lesson} />
-                  ))}
-                </ul>
-              </Card>
-            </FadeIn>
-          )}
 
           {day.is_today && day.next_up.length > 0 && (
             <FadeIn delay={0.1}>

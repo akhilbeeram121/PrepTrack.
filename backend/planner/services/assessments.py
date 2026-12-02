@@ -1,4 +1,8 @@
-"""Weekly assessments built locally from the question bank (no paid AI APIs)."""
+"""Weekly assessments built locally from the question bank (no paid AI APIs).
+
+Each week has a main quiz (the plan's own tracks) and an optional quiz for the other
+full-stack track. Optional results never change the schedule, budget or main stats.
+"""
 
 from __future__ import annotations
 
@@ -8,14 +12,26 @@ from datetime import date, datetime, timedelta
 
 from django.db import transaction
 
-from ..data.curriculum import WEEKLY_MOCK_LINKS, WEEK_THEMES
+from ..data.curriculum import WEEKLY_MOCK_LINKS
 from ..models import PLAN_WEEKS, Assessment, AssessmentAttempt, PlanSettings, Question, Task, Topic
-from . import scheduler
+from . import planning, scheduler
 from .clock import now as clock_now
 
+MAIN = Assessment.Kind.MAIN
+OPTIONAL = Assessment.Kind.OPTIONAL
 QUIZ_SIZE = 10
+OPTIONAL_QUIZ_SIZE = 6
 WEAK_THRESHOLD = 60  # percent; below this a topic is "weak"
 REVIEW_THRESHOLD = 80  # percent; below this a topic "needs review"
+
+
+def quiz_size(kind: str) -> int:
+    return OPTIONAL_QUIZ_SIZE if kind == OPTIONAL else QUIZ_SIZE
+
+
+def optional_title(settings: PlanSettings, week: int) -> str:
+    label = "Java & Spring Boot" if settings.optional_stack == "java" else "Python & Django"
+    return f"Week {week}: optional {label} quiz"
 
 
 def week_status(settings: PlanSettings, week: int, today: date, attempted: bool) -> str:
@@ -25,25 +41,37 @@ def week_status(settings: PlanSettings, week: int, today: date, attempted: bool)
     return "completed" if attempted else "open"
 
 
-def covered_topics(settings: PlanSettings, week: int) -> list[Topic]:
+def covered_topics(settings: PlanSettings, week: int, kind: str = MAIN) -> list[Topic]:
     start, end = settings.week_range(week)
+    if kind == OPTIONAL:
+        ids = set(Task.all_objects.filter(is_optional=True, planned_date__range=(start, end), topic__isnull=False).values_list("topic_id", flat=True))
+        return list(Topic.objects.filter(id__in=ids, track__slug=settings.optional_stack).select_related("track").order_by("order"))
     planned = Task.objects.filter(planned_date__range=(start, end), topic__isnull=False).values_list("topic_id", flat=True)
     studied = Task.objects.filter(completed_on__range=(start, end), topic__isnull=False).values_list("topic_id", flat=True)
     ids = set(planned) | set(studied)
-    return list(Topic.objects.filter(id__in=ids).exclude(track__slug="java").select_related("track").order_by("order"))
+    return list(Topic.objects.filter(id__in=ids).exclude(track__slug=settings.optional_stack).select_related("track").order_by("order"))
 
 
-def generate(settings: PlanSettings, week: int) -> Assessment:
+def _allowed(settings: PlanSettings, kind: str):
+    """Questions a quiz of this kind may contain."""
+    if kind == OPTIONAL:
+        return Question.objects.filter(topic__track__slug=settings.optional_stack)
+    return Question.objects.exclude(topic__track__slug=settings.optional_stack)
+
+
+def generate(settings: PlanSettings, week: int, kind: str = MAIN) -> Assessment:
     """(Re)generate the quiz for ``week``: questions are spread across the week's topics,
     topped up with earlier topics of the same tracks for spaced repetition."""
-    existing = Assessment.objects.filter(week=week).first()
+    existing = Assessment.objects.filter(week=week, kind=kind).first()
     generation = existing.generation + 1 if existing else 1
-    rng = random.Random(f"preptrack-week{week}-gen{generation}")
-    topics = covered_topics(settings, week)
+    rng = random.Random(f"preptrack-{kind}-week{week}-gen{generation}")
+    size = quiz_size(kind)
+    topics = covered_topics(settings, week, kind)
     topic_ids = [t.id for t in topics]
+    allowed = _allowed(settings, kind)
 
     bank: dict[int, list[Question]] = defaultdict(list)
-    for question in Question.objects.filter(topic_id__in=topic_ids):
+    for question in allowed.filter(topic_id__in=topic_ids):
         bank[question.topic_id].append(question)
     for questions in bank.values():
         rng.shuffle(questions)
@@ -51,37 +79,44 @@ def generate(settings: PlanSettings, week: int) -> Assessment:
     picks: list[Question] = []
     active = [tid for tid in topic_ids if bank.get(tid)]
     rng.shuffle(active)
-    while len(picks) < QUIZ_SIZE and active:
+    while len(picks) < size and active:
         for tid in list(active):
-            if len(picks) >= QUIZ_SIZE:
+            if len(picks) >= size:
                 break
             picks.append(bank[tid].pop())
             if not bank[tid]:
                 active.remove(tid)
 
-    if len(picks) < QUIZ_SIZE:
+    if len(picks) < size:
         track_ids = {t.track_id for t in topics}
         max_order = max((t.order for t in topics), default=10**6)
         earlier = list(
-            Question.objects.filter(topic__order__lt=max_order, **({"topic__track_id__in": track_ids} if track_ids else {}))
+            allowed.filter(topic__order__lt=max_order, **({"topic__track_id__in": track_ids} if track_ids else {}), topic__week__lte=week)
             .exclude(id__in=[q.id for q in picks])
             .select_related("topic")
         )
         recent_topics = sorted({q.topic.order for q in earlier}, reverse=True)[:8]
         earlier = [q for q in earlier if q.topic.order in recent_topics]
         rng.shuffle(earlier)
-        picks.extend(earlier[: QUIZ_SIZE - len(picks)])
-    if len(picks) < QUIZ_SIZE:
-        rest = list(Question.objects.exclude(topic__track__slug="java").exclude(id__in=[q.id for q in picks]))
+        picks.extend(earlier[: size - len(picks)])
+    if len(picks) < size:
+        rest = list(allowed.exclude(id__in=[q.id for q in picks]).select_related("topic"))
         rng.shuffle(rest)
-        picks.extend(rest[: QUIZ_SIZE - len(picks)])
+        # Prefer topics already studied, then the nearest upcoming weeks (stable sort keeps the shuffle).
+        rest.sort(key=lambda q: (q.topic.week > week, abs(q.topic.week - week)))
+        picks.extend(rest[: size - len(picks)])
     rng.shuffle(picks)
 
     start, end = settings.week_range(week)
+    if kind == OPTIONAL:
+        title = optional_title(settings, week)
+    else:
+        title = f"Week {week}: {planning.week_theme(week, settings.stack) or 'Weekly assessment'}"
     assessment, _ = Assessment.objects.update_or_create(
         week=week,
+        kind=kind,
         defaults={
-            "title": f"Week {week}: {WEEK_THEMES.get(week, 'Weekly assessment')}",
+            "title": title,
             "start_date": start,
             "end_date": end,
             "question_ids": [q.id for q in picks],
@@ -93,14 +128,16 @@ def generate(settings: PlanSettings, week: int) -> Assessment:
     return assessment
 
 
-def get_or_generate(settings: PlanSettings, week: int) -> Assessment:
+def get_or_generate(settings: PlanSettings, week: int, kind: str = MAIN) -> Assessment:
     if not 1 <= week <= PLAN_WEEKS:
         raise scheduler.SchedulerError("There is no such week in your plan.")
-    existing = Assessment.objects.filter(week=week).first()
-    # A saved pre-upgrade quiz may still contain Java. Attempts retain their own question IDs.
-    if existing and not Question.objects.filter(id__in=existing.question_ids, topic__track__slug="java").exists():
-        return existing
-    return generate(settings, week)
+    existing = Assessment.objects.filter(week=week, kind=kind).first()
+    # A saved quiz must only hold questions this kind may ask (e.g. after a catalog upgrade).
+    if existing and existing.question_ids:
+        allowed = set(_allowed(settings, kind).filter(id__in=existing.question_ids).values_list("id", flat=True))
+        if allowed == set(existing.question_ids):
+            return existing
+    return generate(settings, week, kind)
 
 
 def mock_links(topics: list[Topic]) -> list[dict]:
@@ -122,12 +159,15 @@ def mock_links(topics: list[Topic]) -> list[dict]:
 
 def _revision_tasks(settings: PlanSettings, attempt: AssessmentAttempt, weak_ids: list[int], missed: dict[int, list[str]], today: date) -> list[Task]:
     created: list[Task] = []
+    optional = attempt.assessment.kind == OPTIONAL
     week = attempt.assessment.week
     planned = min(today + timedelta(days=1), settings.deadline)
     percent_by_topic = {b["topic_id"]: b["percent"] for b in attempt.topic_breakdown}
-    for topic in Topic.objects.filter(id__in=weak_ids).exclude(track__slug="java").select_related("track").order_by("order"):
-        already = Task.objects.filter(topic=topic, source_attempt__isnull=False, status=Task.Status.PENDING).exists()
-        if already:
+    topics = Topic.objects.filter(id__in=weak_ids).select_related("track").order_by("order")
+    topics = topics.filter(track__slug=settings.optional_stack) if optional else topics.exclude(track__slug=settings.optional_stack)
+    for topic in topics:
+        source = Task.all_objects.filter(is_optional=optional) if optional else Task.objects
+        if source.filter(topic=topic, source_attempt__isnull=False, status=Task.Status.PENDING).exists():
             continue
         concepts = "\n".join(f"• {prompt}" for prompt in missed.get(topic.id, [])[:4])
         description = (
@@ -135,6 +175,16 @@ def _revision_tasks(settings: PlanSettings, attempt: AssessmentAttempt, weak_ids
             f"Revisit these concepts, then explain each one out loud:\n{concepts}"
         )
         links = list(topic.resources or [])[:2] + list(topic.practice_links or [])[:2]
+        if optional:
+            # Optional revision is a recommendation: it never enters the budget or schedule.
+            sequence = Task.all_objects.order_by("-sequence").values_list("sequence", flat=True).first() or 0
+            created.append(Task.all_objects.create(
+                title=f"Optional revision · {topic.name}: weak spots from the Week {week} quiz", is_optional=True,
+                description=description, estimated_minutes=45, priority=Task.Priority.MEDIUM, planned_date=planned,
+                scheduled_date=planned, topic=topic, track=topic.track, kind=Task.Kind.REVISE, links=links,
+                source_attempt=attempt, is_custom=False, sequence=sequence,
+            ))
+            continue
         created.append(
             scheduler.create_task(
                 today,
@@ -175,7 +225,7 @@ def _revision_tasks(settings: PlanSettings, attempt: AssessmentAttempt, weak_ids
                         run_replan=False,
                     )
                 )
-    if created:
+    if created and not optional:
         scheduler.replan(today, settings, note="Revision tasks from your quiz")
     return created
 
@@ -188,12 +238,13 @@ def submit(
     duration_seconds: int,
     today: date,
     when: datetime | None = None,
+    kind: str = MAIN,
 ) -> AssessmentAttempt:
     with scheduler.lock(), transaction.atomic():
         start, _ = settings.week_range(week)
         if start > today:
             raise scheduler.SchedulerError(f"This assessment unlocks on {start:%b %d}.")
-        assessment = get_or_generate(settings, week)
+        assessment = get_or_generate(settings, week, kind)
         questions = {
             q.id: q for q in Question.objects.filter(id__in=assessment.question_ids).select_related("topic__track")
         }
@@ -241,10 +292,11 @@ def submit(
             submitted_at=when or clock_now(),
             submitted_on=today,
         )
-        task = Task.objects.filter(kind=Task.Kind.ASSESSMENT, assessment_week=week, status=Task.Status.PENDING).first()
-        if task is not None:
-            minutes = round(duration_seconds / 60) if duration_seconds else None
-            scheduler.complete_task(today, task, actual_minutes=max(5, minutes) if minutes else None, when=attempt.submitted_at)
+        if kind == MAIN:
+            task = Task.objects.filter(kind=Task.Kind.ASSESSMENT, assessment_week=week, status=Task.Status.PENDING).first()
+            if task is not None:
+                minutes = round(duration_seconds / 60) if duration_seconds else None
+                scheduler.complete_task(today, task, actual_minutes=max(5, minutes) if minutes else None, when=attempt.submitted_at)
         _revision_tasks(settings, attempt, weak, missed, today)
         return attempt
 
@@ -276,10 +328,13 @@ def attempt_results(attempt: AssessmentAttempt) -> list[dict]:
     return results
 
 
-def topic_accuracy() -> dict[int, dict]:
+def topic_accuracy(kind: str | None = None) -> dict[int, dict]:
     """Accuracy per topic using the latest attempt of each weekly assessment."""
     latest: dict[int, AssessmentAttempt] = {}
-    for attempt in AssessmentAttempt.objects.select_related("assessment").order_by("submitted_at", "id"):
+    attempts = AssessmentAttempt.objects.select_related("assessment").order_by("submitted_at", "id")
+    if kind:
+        attempts = attempts.filter(assessment__kind=kind)
+    for attempt in attempts:
         latest[attempt.assessment_id] = attempt
     totals: dict[int, list[int]] = defaultdict(lambda: [0, 0])
     for attempt in latest.values():

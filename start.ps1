@@ -83,7 +83,6 @@ Push-Location $Backend
 try {
     Say "Preparing the database"
     Run $Py @("manage.py", "migrate", "--noinput") | Out-Null
-    Run $Py @("manage.py", "seed_demo", "--if-empty")
     Run $Py @("manage.py", "collectstatic", "--noinput", "--clear") | Out-Null
     & $Py manage.py import_question_dataset --if-older-than 30
     if ($LASTEXITCODE -ne 0) { Say "Couldn't download the company-tagged questions (offline?). Curated questions still work; it retries next start." }

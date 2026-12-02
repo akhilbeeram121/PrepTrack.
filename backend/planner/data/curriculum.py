@@ -6,7 +6,8 @@ week's study days stay under the 180-minute daily limit.
 
 from __future__ import annotations
 
-from .python_path_v1 import CROSSOVER, PYTHON_TRACK, replacement
+from .java_path import lesson_ref
+from .python_path_v1 import CROSSOVER, PYTHON_TRACK, SLOTS, replacement
 from .topic_reading import reading
 
 TRACKS = [
@@ -1221,30 +1222,70 @@ TOPICS = [
     ),
 ]
 
-# Compile both paths from the same slot layout. Only TOPICS enters the scheduler.
+# Compile both full-stack paths from the same weekly slot layout. A plan schedules the
+# topics of its chosen stack; the other stack's lessons become optional companions.
 JAVA_TRACK = next(t for t in TRACKS if t["slug"] == "java")
 TRACKS = [PYTHON_TRACK if t is JAVA_TRACK else t for t in TRACKS]
-OPTIONAL_JAVA = [t for t in TOPICS if t["track"] == "java"]
-JAVA_COMPANIONS = {}
+ALL_TRACKS = [*TRACKS, JAVA_TRACK]
+TRACK_ORDER = {t["slug"]: i for i, t in enumerate(TRACKS)} | {"java": TRACKS.index(PYTHON_TRACK)}
+STACK_TRACKS = {"python": PYTHON_TRACK, "java": JAVA_TRACK}
+JAVA_MONTHS = dict(MONTHS)
+JAVA_WEEK_THEMES = dict(WEEK_THEMES)
+_TEMPLATES = TOPICS
 
 
-def _primary(template):
-    if template["track"] == "java":
-        topic = replacement(template)
-        for required, optional in zip(topic["tasks"], template["tasks"], strict=True):
-            JAVA_COMPANIONS[required[1]] = (template["slug"], optional)
-    else:
-        topic = {**template, "tasks": [(kind, CROSSOVER.get(title, title), minutes, priority,
-                 [] if title in CROSSOVER and 'Spring AI' in title else links)
-                 for kind, title, minutes, priority, links in template["tasks"]]}
+def _with_guide(topic):
     guide = reading(topic["slug"], topic["name"])
-    topic["resources"] = [guide, *(r for r in topic["resources"] if r["url"] != guide["url"])]
-    return topic
+    return {**topic, "resources": [guide, *(r for r in topic["resources"] if r["url"] != guide["url"])]}
 
 
-TOPICS = [_primary(topic) for topic in TOPICS]
-JAVA_COMPANIONS[CROSSOVER["Rapid fire: Java & Spring Boot"]] = (
-    "java-spring-revision", ("revise", "Rapid fire: Java & Spring Boot", 60, 2, [BAELDUNG_BOOT]))
+def _java_topic(template):
+    """A Java lesson keeps its own links and gains a direct official reference."""
+    tasks = []
+    for index, (kind, title, minutes, priority, links) in enumerate(template["tasks"]):
+        extra = lesson_ref(template["slug"], index)
+        tasks.append((kind, title, minutes, priority, [*([extra] if extra and all(l["url"] != extra["url"] for l in links) else []), *links]))
+    return _with_guide({**template, "tasks": tasks})
+
+
+PY_TO_JAVA: dict[str, str] = {}
+STACK_TOPICS: dict[str, list[dict]] = {"python": [], "java": []}
+OPTIONAL_TOPICS: dict[str, list[dict]] = {"python": [], "java": []}
+# (required topic slug, required task title) -> (optional topic slug, optional task)
+COMPANIONS: dict[str, dict[tuple[str, str], tuple[str, tuple]]] = {"python": {}, "java": {}}
+for _template in _TEMPLATES:
+    if _template["track"] == "java":
+        java, python = _java_topic(_template), _with_guide(replacement(_template))
+        PY_TO_JAVA[python["slug"]] = java["slug"]
+        STACK_TOPICS["python"].append(python)
+        STACK_TOPICS["java"].append(java)
+        OPTIONAL_TOPICS["python"].append(java)
+        OPTIONAL_TOPICS["java"].append(python)
+        for py_task, java_task in zip(python["tasks"], java["tasks"], strict=True):
+            COMPANIONS["python"][(python["slug"], py_task[1])] = (java["slug"], java_task)
+            COMPANIONS["java"][(java["slug"], java_task[1])] = (python["slug"], py_task)
+    else:
+        STACK_TOPICS["java"].append(_with_guide(_template))
+        STACK_TOPICS["python"].append(_with_guide({**_template, "tasks": [
+            (kind, CROSSOVER.get(title, title), minutes, priority, [] if title in CROSSOVER and "Spring AI" in title else links)
+            for kind, title, minutes, priority, links in _template["tasks"]]}))
+JAVA_TO_PY = {java: python for python, java in PY_TO_JAVA.items()}
+_RAPID_JAVA, _RAPID_PY = "Rapid fire: Java & Spring Boot", CROSSOVER["Rapid fire: Java & Spring Boot"]
+COMPANIONS["python"][("final-revision", _RAPID_PY)] = ("java-spring-revision", ("revise", _RAPID_JAVA, 60, 2, [BAELDUNG_BOOT]))
+COMPANIONS["java"][("final-revision", _RAPID_JAVA)] = ("django-revision", ("revise", _RAPID_PY, 60, 2, [
+    {"title": "Python & Django Interview Revision · reference", "url": SLOTS["java-spring-revision"][2], "site": "Official documentation"}]))
+
+TOPICS = STACK_TOPICS["python"]
+OPTIONAL_JAVA = OPTIONAL_TOPICS["python"]
+JAVA_COMPANIONS = {title: target for (_, title), target in COMPANIONS["python"].items()}
+# Every distinct topic of both stacks, in a stable interleaved order for the shared catalog.
+ALL_TOPICS: list[dict] = []
+for _python, _java in zip(STACK_TOPICS["python"], STACK_TOPICS["java"], strict=True):
+    ALL_TOPICS.append(_python)
+    if _java["slug"] != _python["slug"]:
+        ALL_TOPICS.append(_java)
+TOPIC_BY_SLUG = {t["slug"]: t for t in ALL_TOPICS}
+
 MONTHS.update({1: ("Foundations", "Arrays to stacks, object-oriented design, Python and SQL."),
                2: ("Core Patterns & Databases", "Binary search to heaps, DBMS, Python concurrency and OS basics."),
                3: ("Trees, Graphs & Systems", "Trees, graphs, OS, networking and Django REST APIs."),
@@ -1253,6 +1294,22 @@ WEEK_THEMES.update({2: "Two pointers, prefix sums, Python collections & SOLID", 
                     4: "Stacks, advanced SQL & Python exceptions", 6: "Linked lists, transactions & async Python",
                     7: "Backtracking, NoSQL, Python memory & your resume", 9: "Binary trees, synchronization & Django views",
                     11: "Graph traversal, file systems & the Django ORM", 14: "1-D DP, creational patterns & your Django project"})
+STACK_MONTHS = {"python": MONTHS, "java": JAVA_MONTHS}
+STACK_WEEK_THEMES = {"python": WEEK_THEMES, "java": JAVA_WEEK_THEMES}
+
+
+def stack_of(stack: str | None) -> str:
+    return stack if stack in STACK_TOPICS else "python"
+
+
+def canonical_slug(slug: str) -> str:
+    """Java topics share the Python topic's interview questions (the questions are language-neutral)."""
+    return JAVA_TO_PY.get(slug, slug)
+
+
+def stack_slug(slug: str, stack: str) -> str:
+    return PY_TO_JAVA.get(slug, slug) if stack == "java" else slug
+
 
 WEEKLY_MOCK_LINKS = [
     LC_CONTEST,

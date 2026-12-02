@@ -6,8 +6,9 @@ import math
 from collections import defaultdict
 from datetime import date, timedelta
 
-from ..data.curriculum import MONTHS, WEEK_THEMES, month_of_week
+from ..data.curriculum import STACK_MONTHS, STACK_WEEK_THEMES, month_of_week
 from ..data.topic_reading import BY_TOPIC, reading
+from ..data.videos import for_topic as videos_for
 from ..models import PLAN_WEEKS, AssessmentAttempt, DaySnapshot, PlanSettings, Task, TaskEvent, Topic, Track
 from ..serializers import event_dict, task_dict, topic_brief, track_dict
 from . import assessments
@@ -54,8 +55,10 @@ def plan_info(settings: PlanSettings, today: date) -> dict:
         "current_week": week,
         "total_weeks": PLAN_WEEKS,
         "current_month": month_of_week(week),
-        "month_title": MONTHS[month_of_week(week)][0],
-        "week_theme": WEEK_THEMES.get(week, ""),
+        "month_title": STACK_MONTHS[settings.stack][month_of_week(week)][0],
+        "week_theme": STACK_WEEK_THEMES[settings.stack].get(week, ""),
+        "stack": settings.stack,
+        "optional_stack": settings.optional_stack,
         "days_left": max((settings.deadline - today).days, 0),
         "time_elapsed_percent": round(100 * day_number / total, 1) if total else 0,
         "is_demo": settings.is_demo,
@@ -206,9 +209,9 @@ def projection(settings: PlanSettings, today: date, tasks: list[Task]) -> dict:
     }
 
 
-def track_progress(tasks: list[Task], today: date, accuracy: dict[int, dict]) -> list[dict]:
+def track_progress(settings: PlanSettings, tasks: list[Task], today: date, accuracy: dict[int, dict]) -> list[dict]:
     rows = []
-    for track in Track.objects.exclude(slug="java"):
+    for track in Track.objects.exclude(slug=settings.optional_stack):
         mine = [t for t in _active(tasks) if t.track_id == track.id]
         total = sum(t.estimated_minutes for t in mine)
         done = sum(t.estimated_minutes for t in mine if t.status == DONE)
@@ -384,7 +387,7 @@ def weekly_stats(settings: PlanSettings, tasks: list[Task], today: date, attempt
                 "label": f"W{week}",
                 "start": start,
                 "end": end,
-                "theme": WEEK_THEMES.get(week, ""),
+                "theme": STACK_WEEK_THEMES[settings.stack].get(week, ""),
                 "baseline_minutes": baseline_minutes,
                 "covered_minutes": covered,
                 "coverage_percent": round(100 * covered / baseline_minutes) if baseline_minutes else 0,
@@ -400,7 +403,7 @@ def weekly_stats(settings: PlanSettings, tasks: list[Task], today: date, attempt
     return rows
 
 
-def monthly_stats(weeks: list[dict]) -> list[dict]:
+def monthly_stats(weeks: list[dict], stack: str = "python") -> list[dict]:
     months: dict[int, dict] = {}
     for row in weeks:
         month = month_of_week(row["week"])
@@ -409,7 +412,7 @@ def monthly_stats(weeks: list[dict]) -> list[dict]:
             {
                 "month": month,
                 "label": f"M{month}",
-                "title": MONTHS[month][0],
+                "title": STACK_MONTHS[stack][month][0],
                 "baseline_minutes": 0,
                 "covered_minutes": 0,
                 "studied_minutes": 0,
@@ -623,8 +626,8 @@ def insights(settings: PlanSettings, today: date, tasks: list[Task], proj: dict,
 
 def dashboard(settings: PlanSettings, today: date) -> dict:
     tasks = _tasks()
-    attempts = list(AssessmentAttempt.objects.select_related("assessment"))
-    accuracy = assessments.topic_accuracy()
+    attempts = list(AssessmentAttempt.objects.filter(assessment__kind=assessments.MAIN).select_related("assessment"))
+    accuracy = assessments.topic_accuracy(assessments.MAIN)
     week = clamp_week(settings, today)
     week_start, week_end = settings.week_range(week)
     this_week = day_series(settings, week_start, week_end, today, tasks)
@@ -632,7 +635,7 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
     today_row = next((d for d in this_week if d["is_today"]), None) or day_series(settings, today, today, today, tasks)[0]
     current_streak, best_streak = streaks(tasks, today)
     proj = projection(settings, today, tasks)
-    tracks = track_progress(tasks, today, accuracy)
+    tracks = track_progress(settings, tasks, today, accuracy)
     topics = topic_progress(tasks, today, accuracy)
     weeks = weekly_stats(settings, tasks, today, attempts)
     today_tasks = [t for t in tasks if (t.status == PENDING and t.scheduled_date == today) or (t.status == DONE and t.completed_on == today)]
@@ -693,10 +696,10 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
 
 def progress(settings: PlanSettings, today: date) -> dict:
     tasks = _tasks()
-    attempts = list(AssessmentAttempt.objects.select_related("assessment"))
-    accuracy = assessments.topic_accuracy()
+    attempts = list(AssessmentAttempt.objects.filter(assessment__kind=assessments.MAIN).select_related("assessment"))
+    accuracy = assessments.topic_accuracy(assessments.MAIN)
     proj = projection(settings, today, tasks)
-    tracks = track_progress(tasks, today, accuracy)
+    tracks = track_progress(settings, tasks, today, accuracy)
     topics = topic_progress(tasks, today, accuracy)
     weeks = weekly_stats(settings, tasks, today, attempts)
     weekdays = weekday_pattern(today)
@@ -712,7 +715,7 @@ def progress(settings: PlanSettings, today: date) -> dict:
         "counts": status_counts(tasks, today),
         "projection": proj,
         "weekly": weeks,
-        "monthly": monthly_stats(weeks),
+        "monthly": monthly_stats(weeks, settings.stack),
         "heatmap": heatmap(settings, today, tasks),
         "tracks": tracks,
         "topics": topics,
@@ -808,7 +811,7 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
         "today": today,
         "weekday": WEEKDAYS[day.weekday()],
         "week": week,
-        "week_theme": WEEK_THEMES.get(week, ""),
+        "week_theme": STACK_WEEK_THEMES[settings.stack].get(week, ""),
         "is_today": day == today,
         "is_past": day < today,
         "is_future": day > today,
@@ -845,7 +848,7 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
 
 def roadmap(settings: PlanSettings, today: date) -> dict:
     tasks = _tasks()
-    accuracy = assessments.topic_accuracy()
+    accuracy = assessments.topic_accuracy(assessments.MAIN)
     topics = {row["id"]: row for row in topic_progress(tasks, today, accuracy)}
     by_week: dict[int, list[dict]] = defaultdict(list)
     for topic in Topic.objects.select_related("track").order_by("order"):
@@ -857,9 +860,9 @@ def roadmap(settings: PlanSettings, today: date) -> dict:
     weekly_tasks = defaultdict(list)
     for task in _active(tasks):
         weekly_tasks[min(max(settings.week_of(task.planned_date), 1), PLAN_WEEKS)].append(task)
-    optional_by_week = optional_topics(today)
+    optional_by_week = optional_topics(settings, today)
     months = []
-    for month, (title, subtitle) in MONTHS.items():
+    for month, (title, subtitle) in STACK_MONTHS[settings.stack].items():
         weeks = []
         for week in range(1, PLAN_WEEKS + 1):
             if month_of_week(week) != month:
@@ -880,7 +883,7 @@ def roadmap(settings: PlanSettings, today: date) -> dict:
             weeks.append(
                 {
                     "week": week,
-                    "theme": WEEK_THEMES.get(week, ""),
+                    "theme": STACK_WEEK_THEMES[settings.stack].get(week, ""),
                     "start": start,
                     "end": end,
                     "status": state,
@@ -908,19 +911,20 @@ def roadmap(settings: PlanSettings, today: date) -> dict:
     return {
         "today": today,
         "plan": plan_info(settings, today),
-        "tracks": [track_dict(t) for t in Track.objects.exclude(slug="java")],
-        "optional_tracks": [track_dict(t) for t in Track.objects.filter(slug="java")],
+        "tracks": [track_dict(t) for t in Track.objects.exclude(slug=settings.optional_stack)],
+        "optional_tracks": [track_dict(t) for t in Track.objects.filter(slug=settings.optional_stack)],
         "months": months,
     }
 
 
-def optional_topics(today: date) -> dict[int, list[dict]]:
-    """Java & Spring Boot lessons by week. They never count toward plan progress."""
+def optional_topics(settings: PlanSettings, today: date) -> dict[int, list[dict]]:
+    """The other stack's lessons by week. They never count toward plan progress."""
     grouped: dict[int, list[Task]] = defaultdict(list)
-    for task in Task.all_objects.filter(is_optional=True, topic__isnull=False):
+    for task in Task.all_objects.filter(is_optional=True, topic__isnull=False).exclude(status=SKIPPED):
         grouped[task.topic_id].append(task)
+    accuracy = assessments.topic_accuracy(assessments.OPTIONAL)
     by_week: dict[int, list[dict]] = defaultdict(list)
-    for topic in Topic.objects.filter(track__slug="java").select_related("track").order_by("order"):
+    for topic in Topic.objects.filter(track__slug=settings.optional_stack).select_related("track").order_by("order"):
         mine = grouped.get(topic.id)
         if not mine:
             continue
@@ -933,21 +937,22 @@ def optional_topics(today: date) -> dict[int, list[dict]]:
             "total_tasks": len(mine), "completed_tasks": sum(1 for t in mine if t.status == DONE),
             "pending_tasks": sum(1 for t in mine if t.status != DONE), "total_minutes": total, "completed_minutes": done,
             "percent": round(100 * done / total, 1) if total else 0.0, "lag_minutes": 0, "missed_events": 0,
-            "open_missed": 0, "postponed_by_you": 0, "overflow_minutes": 0, "quiz_accuracy": None, "quiz_questions": 0,
+            "open_missed": 0, "postponed_by_you": 0, "overflow_minutes": 0,
+            "quiz_accuracy": accuracy.get(topic.id, {}).get("percent"), "quiz_questions": accuracy.get(topic.id, {}).get("total", 0),
             "status": "done" if done >= total else "in_progress" if done or first <= today else "upcoming",
             "first_planned": first, "next_scheduled": None,
         })
     return by_week
 
 
-def topic_detail(topic: Topic, today: date) -> dict:
-    # Java & Spring Boot topics hold optional lessons, which the default manager hides.
-    optional = topic.track.slug == "java"
+def topic_detail(settings: PlanSettings, topic: Topic, today: date) -> dict:
+    # The other stack's topics hold optional lessons, which the default manager hides.
+    optional = topic.track.slug == settings.optional_stack
     source = Task.all_objects.filter(is_optional=True) if optional else Task.objects
     related = source.filter(topic=topic).select_related("topic", "track")
     tasks = list(related.exclude(status=SKIPPED).order_by("sequence", "id"))
     skipped = list(related.filter(status=SKIPPED))
-    acc = assessments.topic_accuracy().get(topic.id)
+    acc = assessments.topic_accuracy(assessments.OPTIONAL if optional else assessments.MAIN).get(topic.id)
     total = sum(t.estimated_minutes for t in tasks)
     done = sum(t.estimated_minutes for t in tasks if t.status == DONE)
     resources = list(topic.resources or [])
@@ -961,12 +966,13 @@ def topic_detail(topic: Topic, today: date) -> dict:
         "importance": topic.importance,
         "optional": optional,
         "resources": resources,
+        "videos": videos_for(topic.slug),
         "practice_links": topic.practice_links,
         "percent": round(100 * done / total, 1) if total else 0.0,
         "total_minutes": total,
         "completed_minutes": done,
         "quiz_accuracy": acc["percent"] if acc else None,
-        "question_count": 0 if optional else topic.questions.count(),
+        "question_count": topic.questions.count(),
         "tasks": [task_dict(t) for t in tasks + skipped],
         "today": today,
     }

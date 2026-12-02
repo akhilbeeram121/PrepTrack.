@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ArrowRight, Award, ClipboardCheck, Lock, Sparkles, Target, TrendingDown } from "lucide-react";
+import { ArrowRight, Award, ClipboardCheck, Layers, Lock, Sparkles, Target, TrendingDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
@@ -7,6 +7,9 @@ import { trackColor } from "../components/TrackIcon";
 import { Badge, Card, ErrorState, FadeIn, PageHeader, PageSkeleton, ProgressRing, Segmented, Stat } from "../components/ui";
 import { fmtDate } from "../lib/format";
 import { useAssessments, useMeta } from "../lib/queries";
+import type { Stack } from "../lib/types";
+
+const STACK_LABEL: Record<Stack, string> = { python: "Python & Django", java: "Java & Spring Boot" };
 
 type Filter = "all" | "open" | "completed" | "locked";
 
@@ -29,7 +32,7 @@ export default function Assessments() {
           </>
         }
         title="Test yourself every week"
-        subtitle="Two assignments every week. Type 1 is a concept quiz generated from the topics you covered; weak topics get revision tasks automatically. Type 2 is an interview set of previously asked and highly expected FAANG questions for the week's topics."
+        subtitle={`Two assignments every week. Type 1 is a concept quiz generated from the topics you covered; weak topics get revision tasks automatically. Type 2 is an interview set of previously asked and highly expected FAANG questions for the week's topics. Your optional ${STACK_LABEL[data.optional_stack]} track has its own weekly quiz and interview set.`}
       />
 
       <FadeIn>
@@ -39,6 +42,17 @@ export default function Assessments() {
           <Stat label="Best score" tone="sage" icon={<Award className="size-4" />} value={data.stats.best !== null ? `${Math.round(data.stats.best)}%` : "—"} hint="keep raising the bar" />
           <Stat label="Weak topics" tone="brick" icon={<TrendingDown className="size-4" />} value={data.stats.weak_topics.length} hint="below 60% accuracy" />
         </div>
+      </FadeIn>
+
+      <FadeIn delay={0.02}>
+        <p className="flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-sand-300 px-4 py-3 text-[12.5px] text-ink-600" data-testid="optional-quiz-stats">
+          <Layers className="size-4 text-ink-500" />
+          <span className="font-medium text-ink-900">Optional · {STACK_LABEL[data.optional_stack]}:</span>
+          {data.optional_stats.taken} quiz{data.optional_stats.taken === 1 ? "" : "zes"} taken
+          {data.optional_stats.average !== null && ` · average ${Math.round(data.optional_stats.average)}%`}
+          {data.optional_stats.weak_topics.length > 0 && ` · weak: ${data.optional_stats.weak_topics.map((t) => t.name).join(", ")}`}
+          <span className="text-ink-500">· never counted in your progress</span>
+        </p>
       </FadeIn>
 
       {data.stats.weak_topics.length > 0 && (
@@ -77,16 +91,17 @@ export default function Assessments() {
         {items.map((item, index) => {
           const current = item.week === data.current_week;
           const locked = item.status === "locked";
+          const optional = item.optional;
           return (
             <FadeIn key={item.week} delay={Math.min(index * 0.02, 0.3)}>
-              <Link
-                to={`/assessments/${item.week}`}
+              <div
                 className={clsx(
-                  "group card relative flex h-full flex-col p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
+                  "card relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
                   current && "ring-2 ring-accent/45",
                   locked && "bg-sand-50/70",
                 )}
               >
+              <Link to={`/assessments/${item.week}`} className="group flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -147,6 +162,22 @@ export default function Assessments() {
                   </span>
                 </div>
               </Link>
+              <Link
+                to={`/assessments/${item.week}?track=optional`}
+                aria-label={`Week ${item.week} optional ${STACK_LABEL[data.optional_stack]} quiz`}
+                className="group flex items-center justify-between gap-2 border-t border-dashed border-sand-200 px-5 py-2.5 text-[12px] text-ink-600 transition hover:bg-sand-50"
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <Layers className="size-3.5 shrink-0 text-ink-400" />
+                  <span className="truncate">Optional · {STACK_LABEL[data.optional_stack]}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1 font-medium text-ink-700">
+                  {optional.status === "completed" ? `Best ${Math.round(optional.best_score ?? 0)}%` : optional.status === "locked" ? "Locked" : `${optional.question_count} questions`}
+                  {optional.interview_set.total > 0 && ` · ${optional.interview_set.solved}/${optional.interview_set.total} solved`}
+                  <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+              </div>
             </FadeIn>
           );
         })}

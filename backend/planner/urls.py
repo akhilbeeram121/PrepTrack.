@@ -1,11 +1,16 @@
 from django.urls import path
 
-from . import practice_views, tutor_views, views
+from . import billing_views, practice_views, tutor_views, views
 
 urlpatterns = [
+    path("auth/config/", views.auth_config),
+    path("onboarding/", views.onboarding),
+    path("billing/", billing_views.overview),
+    path("billing/order/", billing_views.order),
+    path("billing/verify/", billing_views.verify),
+    path("billing/webhook/", billing_views.webhook),
     path("practice/", practice_views.bank),
     path("practice/<slug:key>/", practice_views.solution),
-    path("optional-java/<int:task_id>/", practice_views.optional_lesson),
     path("tutor/status/", tutor_views.status),
     path("tutor/config/", tutor_views.config),
     path("tutor/models/", tutor_views.models),
@@ -35,6 +40,9 @@ urlpatterns = [
     path("assessments/<int:week>/", views.assessment_detail),
     path("assessments/<int:week>/submit/", views.assessment_submit),
     path("assessments/<int:week>/regenerate/", views.assessment_regenerate),
+    path("assessments/<int:week>/optional/", views.assessment_detail, {"kind": "optional"}),
+    path("assessments/<int:week>/optional/submit/", views.assessment_submit, {"kind": "optional"}),
+    path("assessments/<int:week>/optional/regenerate/", views.assessment_regenerate, {"kind": "optional"}),
     path("attempts/<int:attempt_id>/", views.attempt_detail),
     path("settings/", views.plan_settings),
     path("settings/reset/", views.plan_reset),

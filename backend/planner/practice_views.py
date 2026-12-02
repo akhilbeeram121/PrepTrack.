@@ -1,13 +1,10 @@
-from django.db import transaction
-from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 
 from .data.interview_bank import COMPANIES, TOPIC_INFO, TRACK_LABELS
-from .models import Task
-from .services import clock, planning, practice
+from .services import planning, practice
 from .services import question_catalog as catalog
 
 
@@ -30,10 +27,6 @@ class SolutionInput(serializers.Serializer):
     solution = serializers.CharField(required=False, allow_blank=True, trim_whitespace=False, max_length=16000)
 
 
-class OptionalInput(serializers.Serializer):
-    done = serializers.BooleanField()
-
-
 def _private(data):
     return Response(data, headers={"Cache-Control": "no-store"})
 
@@ -42,7 +35,7 @@ def _private(data):
 def bank(request):
     params = BankQuery(data=request.query_params)
     params.is_valid(raise_exception=True)
-    return _private(practice.bank(planning.ensure_plan(clock.today()), params.validated_data))
+    return _private(practice.bank(planning.current_plan(), params.validated_data))
 
 
 @api_view(['PATCH'])
@@ -53,22 +46,4 @@ def solution(request, key):
     payload.is_valid(raise_exception=True)
     if not payload.validated_data:
         raise ValidationError('Send a solution or a solved state.')
-    plan = planning.ensure_plan(clock.today())
-    return _private(practice.save_solution(plan, key, payload.validated_data))
-
-
-@api_view(['PATCH'])
-@transaction.atomic
-def optional_lesson(request, task_id):
-    payload = OptionalInput(data=request.data)
-    payload.is_valid(raise_exception=True)
-    task = get_object_or_404(Task.all_objects, id=task_id, is_optional=True)
-    done = payload.validated_data['done']
-    if done != (task.status == Task.Status.COMPLETED):
-        # Never call the required-work scheduler or emit a required-work event here.
-        task.status = Task.Status.COMPLETED if done else Task.Status.PENDING
-        task.completed_on = clock.today() if done else None
-        task.completed_at = clock.now() if done else None
-        task.actual_minutes = task.estimated_minutes if done else None
-        task.save(update_fields=['status', 'completed_on', 'completed_at', 'actual_minutes', 'updated_at'])
-    return Response({'id': task.id, 'done': done})
+    return _private(practice.save_solution(planning.current_plan(), key, payload.validated_data))

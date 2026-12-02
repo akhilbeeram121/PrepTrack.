@@ -1,11 +1,17 @@
 """Django settings for PrepTrack.
 
-PrepTrack is a local, single-user, zero-cost application:
-- SQLite database stored next to this file (``db.sqlite3``).
-- The server is only ever bound to the loopback interface (127.0.0.1).
-- There is no login; instead every state-changing API call must pass Django's
-  CSRF check, ``ALLOWED_HOSTS`` blocks DNS-rebinding, and the API only accepts
-  JSON bodies, so other websites open in your browser cannot drive the API.
+Two ways to run it:
+
+* Local mode (default): one learner on this computer, SQLite next to this file, the
+  server bound to 127.0.0.1 only. There is no login; every state-changing API call
+  must pass Django's CSRF check, ``ALLOWED_HOSTS`` blocks DNS rebinding and the API
+  only accepts JSON bodies, so other websites open in your browser cannot drive it.
+* Multi-user mode: set ``SUPABASE_URL`` (+ ``SUPABASE_ANON_KEY``). Every API call must
+  carry a Supabase Auth access token, which is verified on each request, and every
+  learner only ever sees their own plan. ``DATABASE_URL`` points at Postgres
+  (for example Supabase's managed, backed-up Postgres).
+
+Secrets come from the environment only. See ``.env.example`` in the project root.
 """
 
 from __future__ import annotations
@@ -14,16 +20,14 @@ import os
 import re
 import secrets
 from pathlib import Path
+from urllib.parse import parse_qsl, unquote, urlsplit
 from zoneinfo import ZoneInfo
+
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BASE_DIR.parent
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
-# Default local model. The tutor's Ollama socket always stays on loopback.
-PREPTRACK_OLLAMA_MODEL = os.environ.get("PREPTRACK_OLLAMA_MODEL", "qwen2.5:3b").strip()
-# PrepTrack AI mode, models and optional API keys: an owner-only file outside the
-# database, never returned to the browser and never committed (see .gitignore).
-PREPTRACK_AI_SETTINGS_PATH = Path(os.environ.get("PREPTRACK_AI_SETTINGS_PATH") or BASE_DIR / ".ai_settings.json")
 # Company-tagged problems downloaded by `manage.py import_question_dataset`.
 PREPTRACK_DATASET_PATH = Path(os.environ.get("PREPTRACK_DATASET_PATH") or BASE_DIR / ".dataset" / "company_questions.json")
 
@@ -33,6 +37,28 @@ def _env_flag(name: str, default: bool = False) -> bool:
     if value is None:
         return default
     return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _env_list(name: str) -> list[str]:
+    return [item.strip() for item in os.environ.get(name, "").split(",") if item.strip()]
+
+
+# --------------------------------------------------------------------------- sign-in mode
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+# Only for projects that still sign tokens with the legacy shared secret (HS256).
+# Projects with asymmetric signing keys are verified through their public JWKS.
+SUPABASE_JWT_SECRET = os.environ.get("SUPABASE_JWT_SECRET", "").strip()
+PREPTRACK_AUTH = "supabase" if SUPABASE_URL else "local"
+if PREPTRACK_AUTH == "supabase":
+    _parts = urlsplit(SUPABASE_URL)
+    if _parts.scheme != "https" or not _parts.hostname or _parts.path or _parts.query or _parts.username:
+        raise ImproperlyConfigured("SUPABASE_URL must look like https://<project-ref>.supabase.co")
+    if not SUPABASE_ANON_KEY:
+        raise ImproperlyConfigured("Set SUPABASE_ANON_KEY (the public anon/publishable key) together with SUPABASE_URL.")
+    if not os.environ.get("DJANGO_SECRET_KEY"):
+        raise ImproperlyConfigured("Multi-user mode needs DJANGO_SECRET_KEY in the environment (the same value on every server).")
 
 
 def _load_secret_key() -> str:
@@ -73,8 +99,12 @@ def _local_timezone_name() -> str:
 SECRET_KEY = _load_secret_key()
 DEBUG = _env_flag("PREPTRACK_DEBUG")
 
-# Loopback only. ALLOWED_HOSTS also defeats DNS-rebinding attacks.
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+# Loopback only by default. ALLOWED_HOSTS also defeats DNS-rebinding attacks.
+LOOPBACK_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = _env_list("PREPTRACK_ALLOWED_HOSTS") or LOOPBACK_HOSTS
+if PREPTRACK_AUTH == "local" and any(host not in LOOPBACK_HOSTS for host in ALLOWED_HOSTS):
+    # Local mode has no sign-in, so it must never answer for another host name.
+    raise ImproperlyConfigured("Local mode only serves 127.0.0.1/localhost. Set SUPABASE_URL to enable sign-in first.")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -91,6 +121,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "planner.middleware.SecurityHeadersMiddleware",
+    "planner.auth.MemberMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -118,17 +149,49 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "preptrack.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": Path(os.environ.get("PREPTRACK_DB_PATH", BASE_DIR / "db.sqlite3")),
-        "OPTIONS": {
-            "timeout": 20,
-            "transaction_mode": "IMMEDIATE",
-            "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
-        },
+LOCAL_DB_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def _database() -> dict:
+    """SQLite by default; Postgres (e.g. Supabase) when DATABASE_URL is set."""
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if not url:
+        return {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": Path(os.environ.get("PREPTRACK_DB_PATH", BASE_DIR / "db.sqlite3")),
+            "OPTIONS": {
+                "timeout": 20,
+                "transaction_mode": "IMMEDIATE",
+                "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
+            },
+        }
+    parts = urlsplit(url)
+    if parts.scheme not in ("postgres", "postgresql") or not parts.hostname:
+        raise ImproperlyConfigured("DATABASE_URL must look like postgresql://user:password@host:port/dbname")
+    query = dict(parse_qsl(parts.query))
+    # Managed databases are reached over TLS; only a database on this computer may skip it.
+    sslmode = query.pop("sslmode", "") or ("prefer" if parts.hostname in LOCAL_DB_HOSTS else "require")
+    if parts.hostname not in LOCAL_DB_HOSTS and sslmode not in ("require", "verify-ca", "verify-full"):
+        raise ImproperlyConfigured("A remote DATABASE_URL must use sslmode=require (or verify-ca / verify-full).")
+    options = {"sslmode": sslmode, "connect_timeout": 10}
+    if query.get("sslrootcert"):
+        options["sslrootcert"] = query["sslrootcert"]
+    return {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": unquote(parts.path.lstrip("/")) or "postgres",
+        "USER": unquote(parts.username or ""),
+        "PASSWORD": unquote(parts.password or ""),
+        "HOST": parts.hostname,
+        "PORT": str(parts.port or 5432),
+        # Works with Supabase's connection pooler (transaction mode): no server-side
+        # cursors and no persistent connections. Django binds parameters client-side.
+        "CONN_MAX_AGE": 0,
+        "DISABLE_SERVER_SIDE_CURSORS": True,
+        "OPTIONS": options,
     }
-}
+
+
+DATABASES = {"default": _database()}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -168,18 +231,29 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     # JSON only: cross-site HTML forms cannot post JSON without a CORS preflight.
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
-    "DEFAULT_AUTHENTICATION_CLASSES": ["planner.auth.LocalCsrfAuthentication"],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["planner.auth.MemberAuthentication"],
+    # Fail closed: every endpoint needs a verified learner unless it opts out explicitly.
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "UNAUTHENTICATED_USER": None,
     "EXCEPTION_HANDLER": "planner.exceptions.exception_handler",
+    "DEFAULT_THROTTLE_RATES": {"tutor": "20/min", "billing": "20/min", "onboarding": "10/min"},
 }
 
 # The Vite dev server (npm run dev) proxies /api to Django from these origins.
-CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
+CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", *_env_list("PREPTRACK_TRUSTED_ORIGINS")]
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SAMESITE = "Lax"
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
+
+# --------------------------------------------------------------------------- secrets for features
+
+# Encrypts saved PrepTrack AI API keys (a Fernet key). Derived from SECRET_KEY when unset.
+PREPTRACK_ENCRYPTION_KEY = os.environ.get("PREPTRACK_ENCRYPTION_KEY", "").strip()
+# Razorpay (paid plans). Without keys the plans are shown but checkout is disabled.
+RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "").strip()
+RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "").strip()
+RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "").strip()
 
 LOGGING = {
     "version": 1,

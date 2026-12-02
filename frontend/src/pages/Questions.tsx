@@ -53,6 +53,17 @@ export default function Questions() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
+  useEffect(() => {
+    // A link from the optional track names its own topic; show the matching topic of your track.
+    const applied = data?.applied;
+    if (!applied) return;
+    const changes: Record<string, string | null> = {};
+    if (params.get("topic") && applied.topic && applied.topic !== params.get("topic")) changes.topic = applied.topic;
+    if (params.get("category") && applied.category && applied.category !== params.get("category")) changes.category = applied.category;
+    if (Object.keys(changes).length) update(changes, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data?.applied]);
+
   if (isLoading) return <PageSkeleton />;
   if (error || !data) return <ErrorState error={error} onRetry={() => refetch()} />;
 
@@ -101,7 +112,7 @@ export default function Questions() {
           <div className="min-w-0 flex-1 text-[13px] text-ink-700">
             <p className="font-semibold text-ink-900">Company-tagged problems aren't downloaded yet</p>
             <p className="mt-1">
-              The 54 curated interview reports below work offline. To add thousands of FAANG company-tagged problems with frequency data, run this once from the
+              The 54 curated interview reports below work without it. To add thousands of FAANG company-tagged problems with frequency data, run this once from the
               project folder (start.sh and dev.sh also try it automatically):
             </p>
             <pre className="mt-2 overflow-x-auto rounded-lg bg-ink-900 p-2.5 text-[12px] text-sand-50">
@@ -245,7 +256,7 @@ export default function Questions() {
         <a href={data.dataset.source_url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent-strong hover:underline">
           {data.dataset.source_name}
         </a>
-        , downloaded to this computer{data.dataset.imported_at ? ` on ${fmtDate(data.dataset.imported_at, "MMM d, yyyy")}` : ""}. {SCORE_HELP}
+        , downloaded to this PrepTrack server{data.dataset.imported_at ? ` on ${fmtDate(data.dataset.imported_at, "MMM d, yyyy")}` : ""}. {SCORE_HELP}
         {data.dataset.premium_checked ? " Premium marks LeetCode problems that need a paid account." : ""}
       </p>
     </div>

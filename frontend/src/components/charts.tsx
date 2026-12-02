@@ -23,15 +23,24 @@ import {
 } from "recharts";
 
 import { fmtDate, fmtMinutes } from "../lib/format";
+import { useTheme } from "../lib/theme";
 import type { BurnPoint, DaySeries, HeatCell, MonthStat, Track, TrackProgress, WeekStat, WeekdayStat } from "../lib/types";
 import { WEEKLY_COLOR } from "./TrackIcon";
 
-const INK = "#1F1B16";
-const ACCENT = "#C2693E";
-const SAND = "#E4D8C5";
-const SAGE = "#5E8C61";
-const BRICK = "#B5483C";
-const AMBER = "#C08A1E";
+// SVG chart colors for each theme (matching the CSS tokens in index.css).
+const LIGHT = {
+  ink: "#1F1B16", accent: "#C2693E", sand: "#E4D8C5", sage: "#5E8C61", brick: "#B5483C", amber: "#C08A1E",
+  tick: "#8C8276", label: "#6B6257", cursor: "rgba(239,231,218,0.45)",
+};
+const DARK: typeof LIGHT = {
+  ink: "#F3ECE0", accent: "#D97C4E", sand: "#5F5446", sage: "#82B386", brick: "#E0705F", amber: "#DBA746",
+  tick: "#978B7B", label: "#B2A694", cursor: "rgba(70,61,50,0.5)",
+};
+type Palette = typeof LIGHT;
+
+export function useChartColors(): Palette {
+  return useTheme() === "dark" ? DARK : LIGHT;
+}
 
 interface TooltipEntry {
   name?: string | number;
@@ -79,7 +88,7 @@ export function ChartTooltip({
   );
 }
 
-const axisProps = { tickLine: false, axisLine: false, tick: { fill: "#8C8276", fontSize: 11 } } as const;
+const axisProps = (c: Palette) => ({ tickLine: false, axisLine: false, tick: { fill: c.tick, fontSize: 11 } }) as const;
 
 /** Whole-hour ticks (in minutes) so axis labels never repeat, e.g. 0h 1h 2h 3h 4h. */
 function hourTicks(maxMinutes: number, maxTicks = 6): number[] {
@@ -93,6 +102,7 @@ const hourLabel = (v: number) => `${Math.round(v / 60)}h`;
 
 /** Planned vs completed minutes per day, with the daily limit as a reference line. */
 export function DayBarsChart({ days, limit, height = 240 }: { days: DaySeries[]; limit: number; height?: number }) {
+  const c = useChartColors();
   const data = days.map((d) => ({
     ...d,
     label: d.is_today ? "Today" : d.weekday,
@@ -103,20 +113,20 @@ export function DayBarsChart({ days, limit, height = 240 }: { days: DaySeries[];
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} barGap={3} margin={{ top: 12, right: 4, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="label" {...axisProps} />
-        <YAxis {...axisProps} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
+        <XAxis dataKey="label" {...axisProps(c)} />
+        <YAxis {...axisProps(c)} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
         <Tooltip
-          cursor={{ fill: "rgba(239,231,218,0.45)", radius: 8 }}
+          cursor={{ fill: c.cursor, radius: 8 }}
           content={<ChartTooltip formatLabel={(_, row) => fmtDate(String(row?.date ?? ""), "EEEE, MMM d")} />}
         />
-        <ReferenceLine y={limit} stroke={ACCENT} strokeDasharray="4 4" strokeOpacity={0.7} label={{ value: `${limit / 60}h limit`, position: "insideTopRight", fill: ACCENT, fontSize: 10 }} />
-        <Bar dataKey="planned" name="Planned" fill={SAND} radius={[7, 7, 3, 3]} maxBarSize={30} />
+        <ReferenceLine y={limit} stroke={c.accent} strokeDasharray="4 4" strokeOpacity={0.7} label={{ value: `${limit / 60}h limit`, position: "insideTopRight", fill: c.accent, fontSize: 10 }} />
+        <Bar dataKey="planned" name="Planned" fill={c.sand} radius={[7, 7, 3, 3]} maxBarSize={30} />
         <Bar dataKey="completed" name="Studied" radius={[7, 7, 3, 3]} maxBarSize={30}>
           {data.map((d) => (
-            <Cell key={d.date} fill={d.is_today ? ACCENT : INK} />
+            <Cell key={d.date} fill={d.is_today ? c.accent : c.ink} />
           ))}
         </Bar>
-        <Bar dataKey="missed" name="Missed" fill={BRICK} radius={[7, 7, 3, 3]} maxBarSize={12} />
+        <Bar dataKey="missed" name="Missed" fill={c.brick} radius={[7, 7, 3, 3]} maxBarSize={12} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -124,16 +134,17 @@ export function DayBarsChart({ days, limit, height = 240 }: { days: DaySeries[];
 
 /** Weekly study minutes vs the week's plan, with coverage % as a line. */
 export function WeeklyTrendChart({ weeks, height = 260, showQuiz = true }: { weeks: WeekStat[]; height?: number; showQuiz?: boolean }) {
+  const c = useChartColors();
   const ticks = hourTicks(Math.max(60, ...weeks.map((w) => Math.max(w.baseline_minutes, w.studied_minutes))));
   return (
     <ResponsiveContainer width="100%" height={height}>
       <ComposedChart data={weeks} margin={{ top: 12, right: 0, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="label" {...axisProps} />
-        <YAxis yAxisId="m" {...axisProps} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
-        <YAxis yAxisId="p" orientation="right" {...axisProps} width={34} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
+        <XAxis dataKey="label" {...axisProps(c)} />
+        <YAxis yAxisId="m" {...axisProps(c)} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
+        <YAxis yAxisId="p" orientation="right" {...axisProps(c)} width={34} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
         <Tooltip
-          cursor={{ fill: "rgba(239,231,218,0.45)" }}
+          cursor={{ fill: c.cursor }}
           content={
             <ChartTooltip
               formatValue={(v, name) => (name.includes("%") || name === "Quiz score" ? `${Math.round(v)}%` : fmtMinutes(v))}
@@ -142,27 +153,28 @@ export function WeeklyTrendChart({ weeks, height = 260, showQuiz = true }: { wee
           }
         />
         <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
-        <Bar yAxisId="m" dataKey="baseline_minutes" name="Planned" fill={SAND} radius={[7, 7, 3, 3]} maxBarSize={26} />
-        <Bar yAxisId="m" dataKey="studied_minutes" name="Studied" fill={INK} radius={[7, 7, 3, 3]} maxBarSize={26} />
-        <Line yAxisId="p" type="monotone" dataKey="coverage_percent" name="Coverage %" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 3, fill: ACCENT }} />
-        {showQuiz && <Line yAxisId="p" type="monotone" dataKey="quiz_score" name="Quiz score" stroke={SAGE} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3, fill: SAGE }} connectNulls />}
+        <Bar yAxisId="m" dataKey="baseline_minutes" name="Planned" fill={c.sand} radius={[7, 7, 3, 3]} maxBarSize={26} />
+        <Bar yAxisId="m" dataKey="studied_minutes" name="Studied" fill={c.ink} radius={[7, 7, 3, 3]} maxBarSize={26} />
+        <Line yAxisId="p" type="monotone" dataKey="coverage_percent" name="Coverage %" stroke={c.accent} strokeWidth={2.5} dot={{ r: 3, fill: c.accent }} />
+        {showQuiz && <Line yAxisId="p" type="monotone" dataKey="quiz_score" name="Quiz score" stroke={c.sage} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3, fill: c.sage }} connectNulls />}
       </ComposedChart>
     </ResponsiveContainer>
   );
 }
 
 export function MonthlyChart({ months, tracks, height = 260 }: { months: MonthStat[]; tracks: Track[]; height?: number }) {
+  const c = useChartColors();
   const data = months.map((m) => ({ ...m, ...m.by_track }));
   const ticks = hourTicks(Math.max(60, ...months.map((m) => m.studied_minutes)));
   return (
     <ResponsiveContainer width="100%" height={height}>
       <ComposedChart data={data} margin={{ top: 12, right: 0, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="title" {...axisProps} tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 13)}…` : v)} />
-        <YAxis yAxisId="m" {...axisProps} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
-        <YAxis yAxisId="p" orientation="right" {...axisProps} width={34} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
+        <XAxis dataKey="title" {...axisProps(c)} tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 13)}…` : v)} />
+        <YAxis yAxisId="m" {...axisProps(c)} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
+        <YAxis yAxisId="p" orientation="right" {...axisProps(c)} width={34} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
         <Tooltip
-          cursor={{ fill: "rgba(239,231,218,0.45)" }}
+          cursor={{ fill: c.cursor }}
           content={<ChartTooltip hideZero formatValue={(v, name) => (name.includes("%") ? `${Math.round(v)}%` : fmtMinutes(v))} />}
         />
         <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
@@ -170,7 +182,7 @@ export function MonthlyChart({ months, tracks, height = 260 }: { months: MonthSt
           <Bar key={t.slug} yAxisId="m" stackId="s" dataKey={t.slug} name={t.short_name} fill={t.color} radius={i === tracks.length - 1 ? [7, 7, 0, 0] : 0} maxBarSize={54} />
         ))}
         <Bar yAxisId="m" stackId="s" dataKey="weekly" name="Weekly" fill={WEEKLY_COLOR} maxBarSize={54} />
-        <Line yAxisId="p" type="monotone" dataKey="coverage_percent" name="Coverage %" stroke={INK} strokeWidth={2.5} dot={{ r: 3.5, fill: INK }} />
+        <Line yAxisId="p" type="monotone" dataKey="coverage_percent" name="Coverage %" stroke={c.ink} strokeWidth={2.5} dot={{ r: 3.5, fill: c.ink }} />
       </ComposedChart>
     </ResponsiveContainer>
   );
@@ -178,6 +190,7 @@ export function MonthlyChart({ months, tracks, height = 260 }: { months: MonthSt
 
 /** Next N days: scheduled minutes stacked by track against each day's budget. */
 export function LoadChart({ days, tracks, limit, height = 280 }: { days: DaySeries[]; tracks: Track[]; limit: number; height?: number }) {
+  const c = useChartColors();
   const data = days.map((d) => ({ ...d, ...d.by_track, label: d.is_today ? "Today" : format(parseISO(d.date), "EEE d") }));
   const keys = [...tracks.map((t) => ({ key: t.slug, name: t.short_name, color: t.color })), { key: "weekly", name: "Weekly", color: WEEKLY_COLOR }];
   const ticks = hourTicks(Math.max(limit + 30, ...days.map((d) => Math.max(d.planned, d.capacity))));
@@ -185,23 +198,24 @@ export function LoadChart({ days, tracks, limit, height = 280 }: { days: DaySeri
     <ResponsiveContainer width="100%" height={height}>
       <ComposedChart data={data} margin={{ top: 12, right: 4, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="label" {...axisProps} interval={days.length > 14 ? 1 : 0} angle={days.length > 10 ? -40 : 0} textAnchor={days.length > 10 ? "end" : "middle"} height={days.length > 10 ? 46 : 24} />
-        <YAxis {...axisProps} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
+        <XAxis dataKey="label" {...axisProps(c)} interval={days.length > 14 ? 1 : 0} angle={days.length > 10 ? -40 : 0} textAnchor={days.length > 10 ? "end" : "middle"} height={days.length > 10 ? 46 : 24} />
+        <YAxis {...axisProps(c)} width={44} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
         <Tooltip
-          cursor={{ fill: "rgba(239,231,218,0.45)" }}
+          cursor={{ fill: c.cursor }}
           content={<ChartTooltip hideZero formatLabel={(_, row) => `${fmtDate(String(row?.date ?? ""), "EEEE, MMM d")} · budget ${fmtMinutes(Number(row?.capacity ?? 0))}`} />}
         />
-        <ReferenceLine y={limit} stroke={ACCENT} strokeDasharray="4 4" label={{ value: "3h daily limit", position: "insideTopRight", fill: ACCENT, fontSize: 10 }} />
+        <ReferenceLine y={limit} stroke={c.accent} strokeDasharray="4 4" label={{ value: "3h daily limit", position: "insideTopRight", fill: c.accent, fontSize: 10 }} />
         {keys.map((k, i) => (
           <Bar key={k.key} dataKey={k.key} name={k.name} stackId="load" fill={k.color} maxBarSize={28} radius={i === keys.length - 1 ? [6, 6, 0, 0] : 0} />
         ))}
-        <Line type="stepAfter" dataKey="capacity" name="Budget" stroke={INK} strokeWidth={1.5} strokeDasharray="2 3" dot={false} />
+        <Line type="stepAfter" dataKey="capacity" name="Budget" stroke={c.ink} strokeWidth={1.5} strokeDasharray="2 3" dot={false} />
       </ComposedChart>
     </ResponsiveContainer>
   );
 }
 
 export function BurndownChart({ points, deadline, height = 260 }: { points: BurnPoint[]; deadline: string; height?: number }) {
+  const c = useChartColors();
   const data = points.map((p) => ({ ...p, label: format(parseISO(p.date), "MMM d") }));
   const ticks = hourTicks(Math.max(60, ...points.map((p) => Math.max(p.ideal, p.actual ?? 0, p.projected ?? 0))));
   return (
@@ -209,37 +223,38 @@ export function BurndownChart({ points, deadline, height = 260 }: { points: Burn
       <ComposedChart data={data} margin={{ top: 12, right: 8, left: -10, bottom: 0 }}>
         <defs>
           <linearGradient id="burnFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={ACCENT} stopOpacity={0.25} />
-            <stop offset="100%" stopColor={ACCENT} stopOpacity={0} />
+            <stop offset="0%" stopColor={c.accent} stopOpacity={0.25} />
+            <stop offset="100%" stopColor={c.accent} stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="label" {...axisProps} minTickGap={36} />
-        <YAxis {...axisProps} width={50} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
+        <XAxis dataKey="label" {...axisProps(c)} minTickGap={36} />
+        <YAxis {...axisProps(c)} width={50} ticks={ticks} domain={[0, ticks[ticks.length - 1]]} tickFormatter={hourLabel} />
         <Tooltip content={<ChartTooltip formatLabel={(_, row) => fmtDate(String(row?.date ?? ""), "EEE, MMM d")} />} />
         <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
-        <Line type="linear" dataKey="ideal" name="Ideal pace" stroke={SAND} strokeWidth={2} dot={false} strokeDasharray="6 5" />
-        <Area type="monotone" dataKey="actual" name="Remaining work" stroke={ACCENT} strokeWidth={2.5} fill="url(#burnFill)" dot={false} connectNulls={false} />
-        <Line type="monotone" dataKey="projected" name="Your projection" stroke={INK} strokeWidth={2} strokeDasharray="3 4" dot={false} connectNulls />
-        <ReferenceLine x={format(parseISO(deadline), "MMM d")} stroke={BRICK} strokeDasharray="3 3" label={{ value: "Deadline", position: "insideTopRight", fill: BRICK, fontSize: 10 }} />
+        <Line type="linear" dataKey="ideal" name="Ideal pace" stroke={c.sand} strokeWidth={2} dot={false} strokeDasharray="6 5" />
+        <Area type="monotone" dataKey="actual" name="Remaining work" stroke={c.accent} strokeWidth={2.5} fill="url(#burnFill)" dot={false} connectNulls={false} />
+        <Line type="monotone" dataKey="projected" name="Your projection" stroke={c.ink} strokeWidth={2} strokeDasharray="3 4" dot={false} connectNulls />
+        <ReferenceLine x={format(parseISO(deadline), "MMM d")} stroke={c.brick} strokeDasharray="3 3" label={{ value: "Deadline", position: "insideTopRight", fill: c.brick, fontSize: 10 }} />
       </ComposedChart>
     </ResponsiveContainer>
   );
 }
 
 export function TrackRadar({ tracks, height = 280 }: { tracks: TrackProgress[]; height?: number }) {
+  const c = useChartColors();
   const data = tracks.map((t) => ({ ...t, label: t.short_name }));
   const max = Math.max(10, ...tracks.map((t) => Math.max(t.percent, t.expected_percent)));
   const domainMax = Math.min(100, Math.ceil((max * 1.15) / 5) * 5);
   return (
     <ResponsiveContainer width="100%" height={height}>
       <RadarChart data={data} outerRadius="72%">
-        <PolarGrid stroke={SAND} />
-        <PolarAngleAxis dataKey="label" tick={{ fill: "#6B6257", fontSize: 11.5, fontWeight: 500 }} />
+        <PolarGrid stroke={c.sand} />
+        <PolarAngleAxis dataKey="label" tick={{ fill: c.label, fontSize: 11.5, fontWeight: 500 }} />
         <PolarRadiusAxis domain={[0, domainMax]} tick={false} axisLine={false} />
         <Tooltip content={<ChartTooltip formatValue={(v) => `${v.toFixed(1)}%`} />} />
-        <Radar dataKey="expected_percent" name="Expected by today" stroke={SAND} fill={SAND} fillOpacity={0.35} strokeWidth={1.5} />
-        <Radar dataKey="percent" name="Completed" stroke={ACCENT} fill={ACCENT} fillOpacity={0.22} strokeWidth={2.5} />
+        <Radar dataKey="expected_percent" name="Expected by today" stroke={c.sand} fill={c.sand} fillOpacity={0.35} strokeWidth={1.5} />
+        <Radar dataKey="percent" name="Completed" stroke={c.accent} fill={c.accent} fillOpacity={0.22} strokeWidth={2.5} />
         <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
       </RadarChart>
     </ResponsiveContainer>
@@ -247,20 +262,21 @@ export function TrackRadar({ tracks, height = 280 }: { tracks: TrackProgress[]; 
 }
 
 export function WeekdayChart({ rows, height = 220 }: { rows: WeekdayStat[]; height?: number }) {
+  const c = useChartColors();
   const data = rows.map((r) => ({ ...r, value: r.adherence_percent ?? 0 }));
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 12, right: 4, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 5" />
-        <XAxis dataKey="weekday" {...axisProps} />
-        <YAxis {...axisProps} width={44} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
+        <XAxis dataKey="weekday" {...axisProps(c)} />
+        <YAxis {...axisProps(c)} width={44} domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} />
         <Tooltip
-          cursor={{ fill: "rgba(239,231,218,0.45)" }}
+          cursor={{ fill: c.cursor }}
           content={<ChartTooltip formatValue={(v) => `${Math.round(v)}% on time`} formatLabel={(label, row) => `${String(label)} · ${Number(row?.missed_count ?? 0)} missed`} />}
         />
         <Bar dataKey="value" name="Done on time" radius={[7, 7, 3, 3]} maxBarSize={34}>
           {data.map((d) => (
-            <Cell key={d.weekday} fill={d.adherence_percent === null ? SAND : d.value >= 85 ? SAGE : d.value >= 65 ? AMBER : BRICK} />
+            <Cell key={d.weekday} fill={d.adherence_percent === null ? c.sand : d.value >= 85 ? c.sage : d.value >= 65 ? c.amber : c.brick} />
           ))}
         </Bar>
       </BarChart>
@@ -268,7 +284,7 @@ export function WeekdayChart({ rows, height = 220 }: { rows: WeekdayStat[]; heig
   );
 }
 
-const HEAT = ["#F2EBDF", "#F1D9C5", "#E4B48D", "#D08A5C", "#AF5F35"];
+const HEAT = ["var(--heat-0)", "var(--heat-1)", "var(--heat-2)", "var(--heat-3)", "var(--heat-4)"];
 
 export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) {
   const [hover, setHover] = useState<HeatCell | null>(null);
@@ -340,7 +356,7 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
                         cell.missed_count > 0 && cell.level >= 0 && "ring-[1.5px] ring-brick/70 ring-inset",
                         cell.date === today && "outline-2 outline-offset-1 outline-ink-900",
                       )}
-                      style={{ background: cell.level < 0 ? (cell.planned > 0 ? "#FBF8F3" : "#ffffff") : HEAT[cell.level] }}
+                      style={{ background: cell.level < 0 ? (cell.planned > 0 ? "var(--color-sand-50)" : "var(--color-white)") : HEAT[cell.level] }}
                     />
                   ) : (
                     <span key={r} className="aspect-square w-full" />

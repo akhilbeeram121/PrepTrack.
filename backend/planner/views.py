@@ -2,14 +2,17 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date, timedelta
+from zoneinfo import ZoneInfo
 
 from django.conf import settings as django_settings
 from django.http import HttpResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import get_object_or_404
+from django.utils import timezone as dj_timezone
 from rest_framework import status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, authentication_classes, permission_classes, throttle_classes
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from .models import (
@@ -20,6 +23,7 @@ from .models import (
     Assessment,
     AssessmentAttempt,
     PlanSettings,
+    Question,
     Task,
     Topic,
     Track,
@@ -29,6 +33,7 @@ from .serializers import (
     CompleteSerializer,
     ExtendSerializer,
     MoveSerializer,
+    OnboardingSerializer,
     ResetSerializer,
     SettingsUpdateSerializer,
     SubmitSerializer,
@@ -38,13 +43,20 @@ from .serializers import (
     task_dict,
     track_dict,
 )
-from .services import analytics, assessments, clock, planning, practice, scheduler
+from . import tenancy
+from .services import analytics, assessments, billing, clock, planning, practice, scheduler
+from .throttles import OnboardingThrottle
+
+MAIN = assessments.MAIN
+OPTIONAL = assessments.OPTIONAL
+STACKS = [{"id": value, "label": label} for value, label in PlanSettings.Stack.choices]
+OPTIONAL_ONLY = "Optional lessons stay on their plan day and never change your schedule. Mark them done whenever you like."
 
 
 def _context() -> tuple[PlanSettings, date]:
-    """Make sure a plan exists and today's auto-reschedule has run."""
+    """The learner's plan (409 until they choose a stack) with today's auto-reschedule done."""
+    planning.current_plan()
     today = clock.today()
-    planning.ensure_plan(today)
     scheduler.sync(today)
     return PlanSettings.load(), today
 
@@ -62,12 +74,15 @@ def _validated(serializer_class, data, **kwargs):
     return serializer.validated_data
 
 
-def _task(task_id: int) -> Task:
-    return get_object_or_404(Task.objects.select_related("topic", "track"), id=task_id)
+def _task(task_id: int, *, required: bool = False) -> Task:
+    task = get_object_or_404(Task.all_objects.select_related("topic", "track"), id=task_id)
+    if required and task.is_optional:
+        raise scheduler.SchedulerError(OPTIONAL_ONLY, code="optional_task")
+    return task
 
 
 def _fresh(task: Task) -> dict:
-    return task_dict(Task.objects.select_related("topic", "track").get(id=task.id))
+    return task_dict(Task.all_objects.select_related("topic", "track").get(id=task.id))
 
 
 # --------------------------------------------------------------------------- app shell
@@ -85,23 +100,78 @@ def spa_index(request):
     return response
 
 
+def _account(request) -> dict:
+    user = request.user
+    return {
+        "mode": django_settings.PREPTRACK_AUTH,
+        "email": user.email or None,
+        "pro": billing.is_pro(user),
+    }
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def auth_config(request):
+    """Public: how the web app signs in. The anon key is Supabase's public browser key."""
+    supabase = django_settings.PREPTRACK_AUTH == "supabase"
+    return Response({
+        "mode": django_settings.PREPTRACK_AUTH,
+        "supabase_url": django_settings.SUPABASE_URL if supabase else None,
+        "supabase_anon_key": django_settings.SUPABASE_ANON_KEY if supabase else None,
+    })
+
+
 @api_view(["GET"])
 def meta(request):
+    base = {
+        "app": {"name": "PrepTrack.", "tagline": "FAANG-targeted SDE interview preparation planner"},
+        "account": _account(request),
+        "stacks": STACKS,
+        "limits": {
+            "min_daily": MIN_DAILY_LIMIT,
+            "max_daily": MAX_DAILY_LIMIT,
+            "max_extended_day": MAX_EXTENDED_DAY_MINUTES,
+        },
+    }
+    if django_settings.PREPTRACK_AUTH == "local":
+        base["csrf_token"] = get_token(request._request)
+    if PlanSettings.load() is None:
+        return Response({**base, "needs_onboarding": True, "today": clock.today(), "plan": None,
+                         "tracks": [], "optional_tracks": []})
     settings, today = _context()
     return Response(
         {
-            "app": {"name": "PrepTrack.", "tagline": "FAANG-targeted SDE interview preparation planner"},
+            **base,
+            "needs_onboarding": False,
             "today": today,
-            "csrf_token": get_token(request._request),
             "plan": analytics.plan_info(settings, today),
-            "tracks": [track_dict(t) for t in Track.objects.exclude(slug="java")],
-            "limits": {
-                "min_daily": MIN_DAILY_LIMIT,
-                "max_daily": MAX_DAILY_LIMIT,
-                "max_extended_day": MAX_EXTENDED_DAY_MINUTES,
-            },
+            "tracks": [track_dict(t) for t in Track.objects.exclude(slug=settings.optional_stack)],
+            "optional_tracks": [track_dict(t) for t in Track.objects.filter(slug=settings.optional_stack)],
         }
     )
+
+
+@api_view(["POST"])
+@throttle_classes([OnboardingThrottle])
+def onboarding(request):
+    """Start the journey: the chosen stack is fixed until the learner starts fresh."""
+    data = _validated(OnboardingSerializer, request.data)
+    if PlanSettings.load() is not None:
+        return Response({"detail": "Your plan is already running. To switch stacks, use Settings → Start fresh."},
+                        status=status.HTTP_409_CONFLICT)
+    zone = planning.valid_timezone(data.get("timezone")) or django_settings.TIME_ZONE
+    today = dj_timezone.localdate(timezone=ZoneInfo(zone))
+    with scheduler.lock():
+        if data["demo"]:
+            plan = planning.seed_demo(today, user=request.user, stack=data["stack"], timezone=zone,
+                                      display_name=data.get("display_name") or None)
+        else:
+            plan = planning.start_fresh(today, user=request.user, stack=data["stack"], timezone=zone,
+                                        daily_limit=data.get("daily_limit_minutes"),
+                                        display_name=data.get("display_name") or None)
+    return Response(_settings_payload(plan, clock.today()), status=status.HTTP_201_CREATED)
+
 
 
 @api_view(["GET"])
@@ -123,7 +193,7 @@ def day(request, day: str):
 def tasks(request):
     settings, today = _context()
     if request.method == "POST":
-        data = _validated(TaskCreateSerializer, request.data)
+        data = _validated(TaskCreateSerializer, request.data, optional_stack=settings.optional_stack)
         task = scheduler.create_task(
             today,
             title=data["title"],
@@ -173,10 +243,21 @@ def task_detail(request, task_id: int):
             )
         with scheduler.lock():
             task.delete()
-            scheduler.replan(today, settings, note="Task deleted")
+            if not task.is_optional:
+                scheduler.replan(today, settings, note="Task deleted")
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     data = _validated(TaskUpdateSerializer, request.data)
+    if task.is_optional:
+        if set(data) - {"notes", "actual_minutes"}:
+            return Response({"detail": "Optional lessons keep their plan details. You can add notes."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if "actual_minutes" in data and task.status != Task.Status.COMPLETED:
+            return Response({"detail": "Only completed tasks have actual minutes."}, status=status.HTTP_400_BAD_REQUEST)
+        for field, value in data.items():
+            setattr(task, field, value)
+        task.save(update_fields=[*data, "updated_at"])
+        return Response(_fresh(task))
     replan_needed = False
     for field in ("title", "description", "notes"):
         if field in data:
@@ -205,33 +286,40 @@ def task_detail(request, task_id: int):
 def task_complete(request, task_id: int):
     _, today = _context()
     data = _validated(CompleteSerializer, request.data or {})
-    task = scheduler.complete_task(today, _task(task_id), actual_minutes=data.get("actual_minutes"))
+    task = _task(task_id)
+    if task.is_optional:
+        # Optional work can be done on any day and never touches the budget or schedule.
+        return Response(_fresh(practice.set_optional_done(task, True, actual_minutes=data.get("actual_minutes"))))
+    task = scheduler.complete_task(today, task, actual_minutes=data.get("actual_minutes"))
     return Response(_fresh(task))
 
 
 @api_view(["POST"])
 def task_reopen(request, task_id: int):
     _, today = _context()
-    return Response(_fresh(scheduler.reopen_task(today, _task(task_id))))
+    task = _task(task_id)
+    if task.is_optional:
+        return Response(_fresh(practice.set_optional_done(task, False)))
+    return Response(_fresh(scheduler.reopen_task(today, task)))
 
 
 @api_view(["POST"])
 def task_skip(request, task_id: int):
     _, today = _context()
-    return Response(_fresh(scheduler.skip_task(today, _task(task_id))))
+    return Response(_fresh(scheduler.skip_task(today, _task(task_id, required=True))))
 
 
 @api_view(["POST"])
 def task_unskip(request, task_id: int):
     _, today = _context()
-    return Response(_fresh(scheduler.unskip_task(today, _task(task_id))))
+    return Response(_fresh(scheduler.unskip_task(today, _task(task_id, required=True))))
 
 
 @api_view(["POST"])
 def task_move(request, task_id: int):
     _, today = _context()
     data = _validated(MoveSerializer, request.data)
-    task = scheduler.move_task(today, _task(task_id), data["date"], extend=data["extend"])
+    task = scheduler.move_task(today, _task(task_id, required=True), data["date"], extend=data["extend"])
     return Response(_fresh(task))
 
 
@@ -315,35 +403,43 @@ def roadmap(request):
 
 @api_view(["GET"])
 def topic_detail(request, topic_id: int):
-    _, today = _context()
+    settings, today = _context()
     topic = get_object_or_404(Topic.objects.select_related("track"), id=topic_id)
-    return Response(analytics.topic_detail(topic, today))
+    return Response(analytics.topic_detail(settings, topic, today))
 
 
 # --------------------------------------------------------------------------- assessments
 
 
-@api_view(["GET"])
-def assessment_list(request):
-    settings, today = _context()
+def _kind(kind: str) -> str:
+    return OPTIONAL if kind == OPTIONAL else MAIN
+
+
+def _quiz_summaries(settings: PlanSettings, today: date, kind: str) -> tuple[list[dict], list[float]]:
     attempts_by_week: dict[int, list[AssessmentAttempt]] = defaultdict(list)
-    for attempt in AssessmentAttempt.objects.select_related("assessment").order_by("-submitted_at"):
+    for attempt in AssessmentAttempt.objects.filter(assessment__kind=kind).select_related("assessment").order_by("-submitted_at"):
         attempts_by_week[attempt.assessment.week].append(attempt)
-    generated = {a.week: a for a in Assessment.objects.all()}
+    generated = {a.week: a for a in Assessment.objects.filter(kind=kind)}
     topics_by_week: dict[int, list[dict]] = defaultdict(list)
-    for topic in Topic.objects.exclude(track__slug="java").select_related("track").order_by("order"):
+    topics = Topic.objects.select_related("track").order_by("order")
+    topics = topics.filter(track__slug=settings.optional_stack) if kind == OPTIONAL else topics.exclude(track__slug=settings.optional_stack)
+    for topic in topics:
         topics_by_week[topic.week].append({"id": topic.id, "name": topic.name, "track": topic.track.slug})
-    interview_sets = practice.week_summaries(settings)
+    interview_sets = practice.week_summaries(settings, kind)
+    theme = planning.week_theme
     items = []
     for week in range(1, PLAN_WEEKS + 1):
         start, end = settings.week_range(week)
         mine = attempts_by_week.get(week, [])
         assessment = generated.get(week)
+        default_title = (assessments.optional_title(settings, week) if kind == OPTIONAL
+                         else f"Week {week}: {theme(week, settings.stack)}")
         items.append(
             {
                 "week": week,
-                "title": assessment.title if assessment else f"Week {week}: {planning.week_theme(week)}",
-                "theme": planning.week_theme(week),
+                "kind": kind,
+                "title": assessment.title if assessment else default_title,
+                "theme": theme(week, settings.stack),
                 "start": start,
                 "end": end,
                 "status": assessments.week_status(settings, week, today, bool(mine)),
@@ -351,56 +447,81 @@ def assessment_list(request):
                 "best_score": max((a.score_percent for a in mine), default=None),
                 "last_score": mine[0].score_percent if mine else None,
                 "last_attempt_id": mine[0].id if mine else None,
-                "question_count": len(assessment.question_ids) if assessment else assessments.QUIZ_SIZE,
+                "question_count": len(assessment.question_ids) if assessment else assessments.quiz_size(kind),
                 "topics": topics_by_week.get(week, []),
                 "weak_topics": [e["topic_name"] for e in mine[0].topic_breakdown if e["topic_id"] in mine[0].weak_topic_ids] if mine else [],
                 "interview_set": interview_sets[week],
             }
         )
-    scored = [i["best_score"] for i in items if i["best_score"] is not None]
-    accuracy = assessments.topic_accuracy()
+    return items, [i["best_score"] for i in items if i["best_score"] is not None]
+
+
+def _quiz_stats(scored: list[float], kind: str) -> dict:
+    accuracy = assessments.topic_accuracy(kind)
+    names = dict(Topic.objects.filter(id__in=list(accuracy)).values_list("id", "name"))
     weak_topics = sorted(
         (
-            {"topic_id": tid, "name": Topic.objects.get(id=tid).name, **acc}
+            {"topic_id": tid, "name": names.get(tid, "Topic"), **acc}
             for tid, acc in accuracy.items()
             if acc["percent"] is not None and acc["percent"] < assessments.WEAK_THRESHOLD
         ),
         key=lambda r: r["percent"],
     )
+    return {
+        "taken": len(scored),
+        "average": round(sum(scored) / len(scored), 1) if scored else None,
+        "best": max(scored) if scored else None,
+        "weak_topics": weak_topics[:8],
+    }
+
+
+@api_view(["GET"])
+def assessment_list(request):
+    settings, today = _context()
+    items, scored = _quiz_summaries(settings, today, MAIN)
+    optional_items, optional_scored = _quiz_summaries(settings, today, OPTIONAL)
+    for item, optional in zip(items, optional_items, strict=True):
+        item["optional"] = optional
     return Response(
         {
             "today": today,
             "current_week": analytics.clamp_week(settings, today),
+            "stack": settings.stack,
+            "optional_stack": settings.optional_stack,
             "items": items,
-            "stats": {
-                "taken": len(scored),
-                "average": round(sum(scored) / len(scored), 1) if scored else None,
-                "best": max(scored) if scored else None,
-                "weak_topics": weak_topics[:8],
-            },
+            "stats": _quiz_stats(scored, MAIN),
+            "optional_stats": _quiz_stats(optional_scored, OPTIONAL),
         }
     )
 
 
-def _assessment_payload(settings: PlanSettings, week: int, today: date) -> dict:
+def _assessment_payload(settings: PlanSettings, week: int, today: date, kind: str = MAIN) -> dict:
     start, end = settings.week_range(week)
-    attempts = list(AssessmentAttempt.objects.filter(assessment__week=week).select_related("assessment").order_by("-submitted_at"))
+    attempts = list(
+        AssessmentAttempt.objects.filter(assessment__week=week, assessment__kind=kind)
+        .select_related("assessment").order_by("-submitted_at")
+    )
     state = assessments.week_status(settings, week, today, bool(attempts))
+    optional = kind == OPTIONAL
     base = {
         "week": week,
-        "theme": planning.week_theme(week),
+        "kind": kind,
+        "stack": settings.stack,
+        "optional_stack": settings.optional_stack,
+        "theme": planning.week_theme(week, settings.stack),
         "start": start,
         "end": end,
         "status": state,
         "today": today,
         # Assignment type 2 is practice, so it is available before the quiz unlocks.
-        "interview_set": practice.week_set(settings, week),
+        "interview_set": practice.week_set(settings, week, kind),
     }
     if state == "locked":
-        topics = list(Topic.objects.filter(week=week).exclude(track__slug="java").select_related("track"))
+        topics = Topic.objects.filter(week=week).select_related("track")
+        topics = list(topics.filter(track__slug=settings.optional_stack) if optional else topics.exclude(track__slug=settings.optional_stack))
         return {
             **base,
-            "title": f"Week {week}: {planning.week_theme(week)}",
+            "title": assessments.optional_title(settings, week) if optional else f"Week {week}: {planning.week_theme(week, settings.stack)}",
             "unlocks_on": start,
             "topics": [{"id": t.id, "name": t.name, "track": track_dict(t.track)} for t in topics],
             "questions": [],
@@ -408,12 +529,10 @@ def _assessment_payload(settings: PlanSettings, week: int, today: date) -> dict:
             "attempts": [],
             "revision_tasks": [],
         }
-    assessment = assessments.get_or_generate(settings, week)
-    from .models import Question
-
+    assessment = assessments.get_or_generate(settings, week, kind)
     questions = {q.id: q for q in Question.objects.filter(id__in=assessment.question_ids).select_related("topic__track")}
     covered = list(assessment.topics.select_related("track").order_by("order"))
-    revision = Task.objects.filter(source_attempt__assessment__week=week).select_related("topic", "track")
+    revision = Task.all_objects.filter(source_attempt__assessment__week=week, source_attempt__assessment__kind=kind).select_related("topic", "track")
     return {
         **base,
         "title": assessment.title,
@@ -440,39 +559,40 @@ def _assessment_payload(settings: PlanSettings, week: int, today: date) -> dict:
 
 
 def _attempt_payload(attempt: AssessmentAttempt) -> dict:
+    revision = Task.all_objects.filter(source_attempt=attempt).select_related("topic", "track")
     return {
         **attempt_summary(attempt),
         "title": attempt.assessment.title,
         "results": assessments.attempt_results(attempt),
-        "revision_tasks": [task_dict(t) for t in attempt.revision_tasks.select_related("topic", "track")],
+        "revision_tasks": [task_dict(t) for t in revision],
     }
 
 
 @api_view(["GET"])
-def assessment_detail(request, week: int):
+def assessment_detail(request, week: int, kind: str = MAIN):
     settings, today = _context()
     if not 1 <= week <= PLAN_WEEKS:
         return Response({"detail": "There is no such week in your plan."}, status=status.HTTP_404_NOT_FOUND)
-    return Response(_assessment_payload(settings, week, today))
+    return Response(_assessment_payload(settings, week, today, _kind(kind)))
 
 
 @api_view(["POST"])
-def assessment_submit(request, week: int):
+def assessment_submit(request, week: int, kind: str = MAIN):
     settings, today = _context()
     data = _validated(SubmitSerializer, request.data)
-    attempt = assessments.submit(settings, week, data["answers"], duration_seconds=data["duration_seconds"], today=today)
+    attempt = assessments.submit(settings, week, data["answers"], duration_seconds=data["duration_seconds"],
+                                 today=today, kind=_kind(kind))
     attempt = AssessmentAttempt.objects.select_related("assessment").get(id=attempt.id)
     return Response(_attempt_payload(attempt), status=status.HTTP_201_CREATED)
 
 
 @api_view(["POST"])
-def assessment_regenerate(request, week: int):
+def assessment_regenerate(request, week: int, kind: str = MAIN):
     settings, today = _context()
-    start, _ = settings.week_range(week)
-    if not 1 <= week <= PLAN_WEEKS or start > today:
+    if not 1 <= week <= PLAN_WEEKS or settings.week_range(week)[0] > today:
         return Response({"detail": "This assessment isn't available yet."}, status=status.HTTP_400_BAD_REQUEST)
-    assessments.generate(settings, week)
-    return Response(_assessment_payload(settings, week, today))
+    assessments.generate(settings, week, _kind(kind))
+    return Response(_assessment_payload(settings, week, today, _kind(kind)))
 
 
 @api_view(["GET"])
@@ -488,13 +608,16 @@ def attempt_detail(request, attempt_id: int):
 def _settings_payload(settings: PlanSettings, today: date) -> dict:
     return {
         "display_name": settings.display_name,
+        "stack": settings.stack,
+        "optional_stack": settings.optional_stack,
+        "stacks": STACKS,
         "start_date": settings.start_date,
         "deadline": settings.deadline,
         "daily_limit_minutes": settings.daily_limit_minutes,
         "min_daily_limit": MIN_DAILY_LIMIT,
         "max_daily_limit": MAX_DAILY_LIMIT,
         "is_demo": settings.is_demo,
-        "timezone": django_settings.TIME_ZONE,
+        "timezone": settings.timezone,
         "today": today,
         "min_deadline": max(today + timedelta(days=7), settings.start_date + timedelta(days=28)),
         "max_deadline": settings.start_date + timedelta(days=730),
@@ -505,6 +628,9 @@ def _settings_payload(settings: PlanSettings, today: date) -> dict:
 def plan_settings(request):
     settings, today = _context()
     if request.method == "PATCH":
+        if "stack" in request.data:
+            return Response({"detail": "Your stack is fixed for this plan. To switch, use Start fresh and pick the other stack."},
+                            status=status.HTTP_400_BAD_REQUEST)
         data = _validated(SettingsUpdateSerializer, request.data, partial=True)
         payload = _settings_payload(settings, today)
         if "deadline" in data and not payload["min_deadline"] <= data["deadline"] <= payload["max_deadline"]:
@@ -518,16 +644,23 @@ def plan_settings(request):
             settings.save()
             if "daily_limit_minutes" in data or "deadline" in data:
                 scheduler.replan(today, settings, note="Plan settings changed")
+        if "timezone" in data:
+            tenancy.use_plan(settings)
+            today = clock.today()
     return Response(_settings_payload(settings, today))
 
 
 @api_view(["POST"])
 def plan_reset(request):
+    """Start the journey again. This is the only way to switch stacks."""
     today = clock.today()
     data = _validated(ResetSerializer, request.data)
+    previous = PlanSettings.load()
+    stack = data.get("stack") or (previous.stack if previous else "python")
     with scheduler.lock():
         if data["mode"] == "demo":
-            settings = planning.seed_demo(today)
+            settings = planning.seed_demo(today, user=request.user, stack=stack,
+                                          timezone=previous.timezone if previous else None)
         else:
-            settings = planning.start_fresh(today)
-    return Response(_settings_payload(settings, today))
+            settings = planning.start_fresh(today, user=request.user, stack=stack)
+    return Response(_settings_payload(settings, clock.today()))

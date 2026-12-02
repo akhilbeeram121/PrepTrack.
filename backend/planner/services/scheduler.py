@@ -36,8 +36,8 @@ from ..models import (
 from .clock import daterange
 from .clock import now as clock_now
 
-# One process serves this local app; the lock keeps concurrent requests from
-# running two reschedules at once (SQLite also serializes the writes).
+# The lock keeps a process from running two reschedules at once; sync() also locks the
+# plan row so separate processes (and SQLite's serialized writes) stay consistent.
 _LOCK = threading.RLock()
 MIN_USEFUL_SLOT = 5
 
@@ -310,6 +310,8 @@ def sync(today: date, *, force: bool = False) -> SyncResult:
     """Close finished days, reschedule missed work and refresh the plan (idempotent per day)."""
     with _LOCK, transaction.atomic():
         settings = get_settings()
+        # Several app servers may serve one learner: the row lock makes the daily close run once.
+        settings = PlanSettings.unscoped.select_for_update().get(pk=settings.pk)
         if not force and settings.last_synced_on == today:
             return SyncResult(ran=False)
         result = SyncResult(ran=True)

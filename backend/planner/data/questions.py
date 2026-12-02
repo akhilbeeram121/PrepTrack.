@@ -427,4 +427,20 @@ QUESTIONS: dict[str, list[Q]] = {
         ("Google interviews assess general cognitive ability, role-related knowledge, leadership and:", ["'Googleyness'", "Salary expectations", "Typing speed", "Certifications"], 0, "Googleyness covers collaboration and comfort with ambiguity."),
         ("A common expectation in Meta coding rounds is:", ["One problem in 2 hours", "Solving about two problems in roughly 45 minutes", "No coding", "Only system design"], 1, "Speed and clarity both matter."),
     ],
+    # Java full stack topics that had no weekly quiz questions yet.
+    "java-revision-1": [
+        ("Which map keeps O(1) average lookups and remembers insertion order?", ["TreeMap", "LinkedHashMap", "HashMap", "PriorityQueue"], 1, "LinkedHashMap threads a linked list through its entries, preserving insertion (or access) order."),
+        ("Why are immutable value objects convenient in concurrent Java code?", ["The JVM stores them off-heap", "They are never garbage collected", "They can be shared between threads without locking", "They are always faster to allocate"], 2, "State that never changes can't be seen half-updated, so safe publication is enough."),
+        ("Keeping methods small and single-purpose mainly improves:", ["Readability and testability", "JIT compilation speed", "Garbage collection pauses", "Thread priority"], 0, "A method with one reason to change is easier to name, test and reuse."),
+    ],
+    "spring-project": [
+        ("Where should the rule 'an interview date must be in the future' be enforced?", ["Only in the browser form", "In application.yml", "In the JDBC driver", "In a validated request DTO and the service layer"], 3, "Validate at the API boundary with Bean Validation and keep the invariant in the service; clients can be bypassed."),
+        ("Which annotation runs a service method's reads and writes in one database transaction?", ["@Transactional", "@Autowired", "@RestController", "@Value"], 0, "Spring wraps the public method call in a transaction through a proxy."),
+        ("Why use a multi-stage Dockerfile for a Spring Boot service?", ["To run two JVMs in one container", "To keep build tools out of a small runtime image", "Because Spring Boot requires it", "To skip tests automatically"], 1, "Build with a JDK image, then copy only the jar or its layers into a slim JRE image."),
+    ],
+    "java-spring-revision": [
+        ("What is the default scope of a Spring bean?", ["Prototype", "Request", "Singleton per application context", "Session"], 2, "Unless configured otherwise, the container creates one shared instance per context."),
+        ("@SpringBootApplication combines which annotations?", ["@Controller and @Service", "@Configuration, @EnableAutoConfiguration and @ComponentScan", "@Entity and @Table", "@Transactional and @Async"], 1, "It is a meta-annotation for configuration, auto-configuration and component scanning."),
+        ("What happens when a method calls a @Transactional method of the same class via this?", ["The call bypasses the proxy, so no new transaction starts", "A nested transaction always starts", "Startup fails", "The call becomes asynchronous"], 0, "Proxy-based AOP only intercepts calls that come through the Spring proxy."),
+    ],
 }

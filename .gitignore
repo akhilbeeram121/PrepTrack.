@@ -7,12 +7,18 @@ backend/db.sqlite3-*
 __pycache__/
 *.pyc
 
-# Private local data: AI settings (may hold an API key) and the downloaded question dataset
+# Private local data: the AI settings file of older versions (may hold an API key) and
+# the downloaded question dataset
 backend/.ai_settings.json
 backend/.ai_settings.*
 backend/.dataset/
 
-# Local tools and backups (portable Ollama, models, database snapshots)
+# Secrets and environment files (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# Local backups (database snapshots)
 .local/
 
 # Node

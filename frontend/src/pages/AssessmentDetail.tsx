@@ -32,17 +32,27 @@ import { Badge, Button, ButtonLink, Card, CardHeader, EmptyState, ErrorState, Fa
 import { api } from "../lib/api";
 import { fmtDate, fmtDateTime, fmtDuration, relativeDay } from "../lib/format";
 import { errorMessage, useAssessment, useAttempt, useMeta } from "../lib/queries";
-import type { AssessmentDetail as Detail, AttemptDetail, InterviewSet, LinkItem } from "../lib/types";
+import type { AssessmentDetail as Detail, AttemptDetail, InterviewSet, LinkItem, QuizKind, Stack } from "../lib/types";
+
+const STACK_LABEL: Record<Stack, string> = { python: "Python & Django", java: "Java & Spring Boot" };
+
+/** "/assessments/3/" or "/assessments/3/optional/" + an action. */
+export function quizPath(week: number, kind: QuizKind, action = "") {
+  return `/assessments/${week}/${kind === "optional" ? "optional/" : ""}${action ? `${action}/` : ""}`;
+}
 
 type AssignmentType = "quiz" | "interview";
 
 function InterviewSetCard({ set }: { set: InterviewSet }) {
   const percent = set.total ? Math.round((100 * set.solved) / set.total) : 0;
+  const optional = set.kind === "optional";
   return (
     <Card className="p-5 sm:p-6" data-testid="interview-set">
       <CardHeader
-        title="Type 2 · Interview question set"
-        subtitle="Previously asked and highly expected FAANG questions for this week's topics. Solve them in any order; they never change your quiz score or schedule."
+        title={optional ? "Type 2 · Optional interview set" : "Type 2 · Interview question set"}
+        subtitle={optional
+          ? "Interview questions for this week's optional lessons. Solved state is shared with the main sets and never counts toward your plan."
+          : "Previously asked and highly expected FAANG questions for this week's topics. Solve them in any order; they never change your quiz score or schedule."}
         icon={<BookMarked className="size-4" />}
         action={<Badge tone={set.total && set.solved === set.total ? "sage" : "neutral"}>{set.solved}/{set.total} solved</Badge>}
       />
@@ -51,7 +61,7 @@ function InterviewSetCard({ set }: { set: InterviewSet }) {
         {set.groups.length ? (
           <AssignmentGroups groups={set.groups} />
         ) : (
-          <EmptyState icon={<BookMarked className="size-5" />} title="No interview questions for this week's topics yet" detail="Browse the full question bank instead." />
+          <EmptyState icon={<BookMarked className="size-5" />} title={optional ? "No optional lessons this week" : "No interview questions for this week's topics yet"} detail="Browse the full question bank instead." />
         )}
       </div>
       <ButtonLink to="/questions" size="sm" variant="ghost" className="mt-3 -ml-2" icon={<BookMarked className="size-3.5" />}>
@@ -126,11 +136,12 @@ function Quiz({ detail, onSubmitted, onCancel }: { detail: Detail; onSubmitted: 
   }, [started]);
 
   const submit = useMutation({
-    mutationFn: () => api.post<AttemptDetail>(`/assessments/${detail.week}/submit/`, { answers, duration_seconds: Math.floor((Date.now() - started) / 1000) }),
+    mutationFn: () => api.post<AttemptDetail>(quizPath(detail.week, detail.kind, "submit"), { answers, duration_seconds: Math.floor((Date.now() - started) / 1000) }),
     onSuccess: (attempt) => {
       client.invalidateQueries();
+      const added = attempt.kind === "optional" ? "optional revision lesson(s) suggested. Your schedule is unchanged." : "revision task(s) added to your schedule.";
       toast.success(`Scored ${Math.round(attempt.score_percent)}%`, {
-        description: attempt.revision_tasks.length ? `${attempt.revision_tasks.length} revision task(s) added to your schedule.` : "No weak topics this time. Great work!",
+        description: attempt.revision_tasks.length ? `${attempt.revision_tasks.length} ${added}` : "No weak topics this time. Great work!",
       });
       onSubmitted(attempt);
     },
@@ -310,7 +321,7 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
         </FadeIn>
         <FadeIn delay={0.05} className="lg:col-span-7">
           <Card className="h-full p-5 sm:p-6">
-            <CardHeader title="Topic breakdown" subtitle="Below 60% is weak and gets revision tasks automatically" icon={<Sparkles className="size-4" />} />
+            <CardHeader title="Topic breakdown" subtitle={attempt.kind === "optional" ? "Below 60% is weak and gets an optional revision lesson" : "Below 60% is weak and gets revision tasks automatically"} icon={<Sparkles className="size-4" />} />
             <ul className="mt-5 space-y-4">
               {attempt.topic_breakdown.map((topic) => (
                 <li key={topic.topic_id}>
@@ -329,7 +340,7 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
             </ul>
             {attempt.revision_tasks.length > 0 && (
               <div className="mt-6">
-                <div className="label-caps mb-2">Revision tasks added to your schedule</div>
+                <div className="label-caps mb-2">{attempt.kind === "optional" ? "Optional revision lessons" : "Revision tasks added to your schedule"}</div>
                 <div className="-mx-2 space-y-0.5">
                   {attempt.revision_tasks.map((task) => (
                     <TaskItem key={task.id} task={task} today={today} variant={task.scheduled_date === today ? "today" : "list"} showDate compact />
@@ -394,10 +405,22 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
 export default function AssessmentDetail() {
   const params = useParams();
   const week = Number(params.week);
-  const { data, isLoading, error, refetch } = useAssessment(week);
   const [search, setSearch] = useSearchParams();
+  const kind: QuizKind = search.get("track") === "optional" ? "optional" : "main";
+  const { data, isLoading, error, refetch } = useAssessment(week, kind);
   const type: AssignmentType = search.get("set") === "interview" ? "interview" : "quiz";
-  const setType = (value: AssignmentType) => setSearch(value === "interview" ? { set: "interview" } : {}, { replace: true });
+  const query = (next: { type?: AssignmentType; kind?: QuizKind }) => {
+    const value: Record<string, string> = {};
+    if ((next.kind ?? kind) === "optional") value.track = "optional";
+    if ((next.type ?? type) === "interview") value.set = "interview";
+    return value;
+  };
+  const setType = (value: AssignmentType) => setSearch(query({ type: value }), { replace: true });
+  const setKind = (value: QuizKind) => setSearch(query({ kind: value }), { replace: true });
+  const suffix = (() => {
+    const text = new URLSearchParams(query({})).toString();
+    return text ? `?${text}` : "";
+  })();
   const client = useQueryClient();
   const [mode, setMode] = useState<"intro" | "quiz" | "result">("intro");
   const [attemptId, setAttemptId] = useState<number | null>(null);
@@ -406,9 +429,9 @@ export default function AssessmentDetail() {
   const attempt = fresh ?? loadedAttempt ?? null;
 
   const regenerate = useMutation({
-    mutationFn: () => api.post<Detail>(`/assessments/${week}/regenerate/`),
+    mutationFn: () => api.post<Detail>(quizPath(week, kind, "regenerate")),
     onSuccess: (detail) => {
-      client.setQueryData(["assessment", week], detail);
+      client.setQueryData(["assessment", week, kind], detail);
       setFresh(null);
       setMode("quiz");
     },
@@ -419,7 +442,7 @@ export default function AssessmentDetail() {
     setMode("intro");
     setFresh(null);
     setAttemptId(null);
-  }, [week]);
+  }, [week, kind]);
 
   const estimated = useMemo(() => Math.max(5, Math.round((data?.questions.length ?? 10) * 1.5)), [data]);
 
@@ -437,12 +460,26 @@ export default function AssessmentDetail() {
           <span>· Week {data.week}</span>
         </>
       }
-      title={data.theme}
-      subtitle={`${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.questions.length || 10} questions generated from this week's topics`}
+      title={kind === "optional" ? `Optional · ${STACK_LABEL[data.optional_stack]}` : data.theme}
+      subtitle={kind === "optional"
+        ? `${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.questions.length || 6} questions on this week's optional lessons · never counted in your progress`
+        : `${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.questions.length || 10} questions generated from this week's topics`}
     />
   );
 
-  const tabs = <TypeTabs value={type} onChange={setType} set={data.interview_set} />;
+  const tabs = (
+    <div className="flex flex-wrap items-center gap-2">
+      <Segmented
+        value={kind}
+        onChange={setKind}
+        options={[
+          { value: "main", label: `Main · ${STACK_LABEL[data.stack]} plan` },
+          { value: "optional", label: `Optional · ${STACK_LABEL[data.optional_stack]}` },
+        ]}
+      />
+      <TypeTabs value={type} onChange={setType} set={data.interview_set} />
+    </div>
+  );
 
   if (data.status === "locked") {
     return (
@@ -455,6 +492,7 @@ export default function AssessmentDetail() {
           </span>
           <h2 className="mt-4 font-display text-2xl font-medium">Unlocks {relativeDay(data.unlocks_on ?? data.start, data.today)}</h2>
           <p className="mt-2 max-w-md text-[13.5px] text-ink-600">This quiz is generated when week {data.week} begins so it covers exactly what you studied. You can already explore the free practice links below.</p>
+          {kind === "optional" && !data.topics.length && <p className="mt-2 text-[12.5px] text-ink-500">No optional lessons are planned this week; the quiz revisits earlier ones.</p>}
           <div className="mt-5 flex flex-wrap justify-center gap-1.5">
             {data.topics.map((t) => (
               <Badge key={t.id} dot={t.track.color}>
@@ -490,14 +528,14 @@ export default function AssessmentDetail() {
   const weekNav = (
     <div className="flex justify-between">
       {week > 1 ? (
-        <ButtonLink to={`/assessments/${week - 1}${type === "interview" ? "?set=interview" : ""}`} variant="ghost" icon={<ArrowLeft className="size-4" />}>
+        <ButtonLink to={`/assessments/${week - 1}${suffix}`} variant="ghost" icon={<ArrowLeft className="size-4" />}>
           Week {week - 1}
         </ButtonLink>
       ) : (
         <span />
       )}
       {week < 26 && (
-        <ButtonLink to={`/assessments/${week + 1}${type === "interview" ? "?set=interview" : ""}`} variant="ghost">
+        <ButtonLink to={`/assessments/${week + 1}${suffix}`} variant="ghost">
           Week {week + 1} <ArrowRight className="size-4" />
         </ButtonLink>
       )}
@@ -524,12 +562,15 @@ export default function AssessmentDetail() {
           <Card className="grain relative h-full overflow-hidden p-6 sm:p-8">
             <div className="pointer-events-none absolute -right-16 -bottom-20 size-72 rounded-full bg-accent-soft/60 blur-3xl" />
             <div className="relative">
-              <Badge tone={data.status === "completed" ? "sage" : "accent"}>{data.status === "completed" ? "Completed" : "Ready to take"}</Badge>
+              <div className="flex flex-wrap gap-1.5">
+                <Badge tone={data.status === "completed" ? "sage" : "accent"}>{data.status === "completed" ? "Completed" : "Ready to take"}</Badge>
+                {kind === "optional" && <Badge>Optional · not counted</Badge>}
+              </div>
               <h2 className="mt-4 font-display text-[28px] leading-tight font-medium tracking-tight">
                 {data.questions.length} questions · about {estimated} minutes
               </h2>
               <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-ink-600">
-                Covers {data.topics.map((t) => t.name).join(", ")}. Questions come from your local question bank, so it's free and works offline. A new set is mixed in each time you retake.
+                Covers {data.topics.map((t) => t.name).join(", ") || "earlier optional lessons"}. Questions come from PrepTrack's built-in question bank, so it's free. A new set is mixed in each time you retake.
               </p>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {data.topics.map((t) => (
@@ -556,7 +597,8 @@ export default function AssessmentDetail() {
             <CardHeader title="Your attempts" subtitle={latest ? `Best ${Math.round(Math.max(...data.attempts.map((a) => a.score_percent)))}%` : "No attempts yet"} icon={<ClipboardCheck className="size-4" />} />
             {data.attempts.length === 0 ? (
               <div className="mt-4">
-                <EmptyState icon={<ClipboardCheck className="size-5" />} title="Take the quiz to see your score" detail="Weak topics (below 60%) automatically get revision tasks in your schedule." />
+                <EmptyState icon={<ClipboardCheck className="size-5" />} title="Take the quiz to see your score"
+                  detail={kind === "optional" ? "Weak topics (below 60%) get optional revision lessons. Your schedule never changes." : "Weak topics (below 60%) automatically get revision tasks in your schedule."} />
               </div>
             ) : (
               <ul className="mt-4 space-y-2">

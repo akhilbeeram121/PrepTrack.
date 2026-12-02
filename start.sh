@@ -42,7 +42,6 @@ fi
 cd "$BACKEND"
 say "Preparing the database"
 .venv/bin/python manage.py migrate --noinput >/dev/null
-.venv/bin/python manage.py seed_demo --if-empty
 .venv/bin/python manage.py collectstatic --noinput --clear >/dev/null
 # FAANG company-tagged questions: first run downloads them (about a minute), then monthly.
 .venv/bin/python manage.py import_question_dataset --if-older-than 30 \

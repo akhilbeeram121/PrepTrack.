@@ -1,4 +1,4 @@
-"""Question bank, daily FAANG assignments, weekly interview sets and optional Java lessons.
+"""Question bank, daily FAANG assignments, weekly interview sets and the other stack's optional lessons.
 
 Uses a small synthetic dataset in a temporary file, so no download is needed and the real
 backend/.dataset file is never read.
@@ -14,9 +14,11 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import Client, TestCase, override_settings
 
+from planner.tests.base import ScopedTestCase
+
 from planner.data.interview_bank import TOPIC_INFO
 from planner.management.commands import import_question_dataset as importer
-from planner.models import PracticeRecord, Task
+from planner.models import PracticeRecord, Task, TaskEvent
 from planner.services import clock, planning, practice
 from planner.services import question_catalog as catalog
 
@@ -42,7 +44,7 @@ PROBLEMS = [
 ]
 
 
-class PracticeTests(TestCase):
+class PracticeTests(ScopedTestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -68,6 +70,9 @@ class PracticeTests(TestCase):
 
     def patch(self, url, data):
         return self.client.patch(url, json.dumps(data), content_type="application/json", HTTP_X_CSRFTOKEN=self.token)
+
+    def post(self, url, data=None):
+        return self.client.post(url, json.dumps(data or {}), content_type="application/json", HTTP_X_CSRFTOKEN=self.token)
 
     # ------------------------------------------------------------------ catalog
 
@@ -186,25 +191,45 @@ class PracticeTests(TestCase):
         later = self.client.get(f"/api/day/{(self.today + timedelta(days=9)).isoformat()}/").json()
         self.assertTrue(later["assignments"] and all(g["gfg_url"] for g in later["assignments"]))
         outside = self.client.get("/api/day/2000-01-01/").json()
-        self.assertEqual((outside["assignments"], outside["optional_java"]), ([], []))
+        self.assertEqual((outside["assignments"], outside["optional_lessons"]), ([], []))
 
-    def test_optional_java_is_recommended_but_never_counted(self):
-        day = self.client.get(f"/api/day/{self.today.isoformat()}/").json()
-        self.assertTrue(day["optional_java"])
-        lesson = day["optional_java"][0]
-        self.assertTrue(lesson["gfg_url"].startswith("https://www.geeksforgeeks.org/java/"))
+    def test_optional_lessons_work_like_tasks_but_never_count(self):
+        url = f"/api/day/{self.today.isoformat()}/"
+        day = self.client.get(url).json()
+        self.assertEqual((day["optional_stack"], day["optional_label"]), ("java", "Java & Spring Boot"))
+        self.assertTrue(day["optional_lessons"])
+        lesson = day["optional_lessons"][0]
+        self.assertTrue(lesson["optional"])
+        self.assertEqual(lesson["track"]["slug"], "java")
+        self.assertTrue(lesson["links"], "every optional lesson has a direct reference link")
+        self.assertTrue(lesson["topic"]["gfg_url"].startswith("https://www.geeksforgeeks.org/"))
+        self.assertEqual(len(lesson["topic"]["videos"]), 3)
+        self.assertTrue(all(v["url"].startswith("https://www.youtube.com/watch?v=") for v in lesson["topic"]["videos"]))
+        self.assertTrue(day["optional_assignments"], "the optional stack has its own daily assignment")
+        self.assertEqual(day["optional_assignment_stats"]["total"], sum(len(g["questions"]) for g in day["optional_assignments"]))
         before = self.client.get("/api/dashboard/").json()["completion"]
-        response = self.patch(f"/api/optional-java/{lesson['id']}/", {"done": True})
-        self.assertEqual(response.json(), {"id": lesson["id"], "done": True})
+        done = self.post(f"/api/tasks/{lesson['id']}/complete/", {"actual_minutes": 25})
+        self.assertEqual(done.status_code, 200, done.content)
+        self.assertEqual((done.json()["status"], done.json()["actual_minutes"]), ("completed", 25))
         self.assertEqual(self.client.get("/api/dashboard/").json()["completion"], before)
-        self.assertEqual(Task.objects.filter(status=Task.Status.COMPLETED).count(), 0)
-        after = self.client.get(f"/api/day/{self.today.isoformat()}/").json()
-        self.assertTrue(after["optional_java"][0]["done"])
-        self.assertEqual(after["used_minutes"], day["used_minutes"])
-        self.assertEqual(self.client.post(f"/api/tasks/{lesson['id']}/complete/", "{}", content_type="application/json",
-                                          HTTP_X_CSRFTOKEN=self.token).status_code, 404, "required-task endpoints never see optional lessons")
-        required = Task.objects.filter(status=Task.Status.PENDING).first()
-        self.assertEqual(self.patch(f"/api/optional-java/{required.id}/", {"done": True}).status_code, 404)
+        self.assertEqual(Task.objects.filter(status=Task.Status.COMPLETED).count(), 0, "required work is unchanged")
+        after = self.client.get(url).json()
+        self.assertEqual(after["optional_lessons"][0]["status"], "completed")
+        self.assertEqual((after["used_minutes"], after["scheduled_minutes"]), (day["used_minutes"], day["scheduled_minutes"]))
+        noted = self.patch(f"/api/tasks/{lesson['id']}/", {"notes": "Records vs classes"})
+        self.assertEqual((noted.status_code, noted.json()["notes"]), (200, "Records vs classes"))
+        self.assertEqual(self.patch(f"/api/tasks/{lesson['id']}/", {"estimated_minutes": 10}).status_code, 400)
+        self.assertEqual(self.client.get(f"/api/tasks/{lesson['id']}/").json()["events"], [])
+        for action, payload in (("skip", {}), ("move", {"date": (self.today + timedelta(days=1)).isoformat()})):
+            with self.subTest(action=action):
+                response = self.post(f"/api/tasks/{lesson['id']}/{action}/", payload)
+                self.assertEqual((response.status_code, response.json()["code"]), (400, "optional_task"))
+        reopened = self.post(f"/api/tasks/{lesson['id']}/reopen/")
+        self.assertEqual((reopened.json()["status"], reopened.json()["actual_minutes"]), ("pending", None))
+        self.assertFalse(TaskEvent.objects.filter(task_id=lesson["id"]).exists(), "optional work writes no history events")
+        later = Task.all_objects.filter(is_optional=True, planned_date__gt=self.today).first()
+        early = self.post(f"/api/tasks/{later.id}/complete/")
+        self.assertEqual(early.json()["status"], "completed", "optional lessons can be done on any day")
 
     def test_weekly_interview_set_is_the_second_assignment_type(self):
         detail = self.client.get("/api/assessments/1/").json()
@@ -222,8 +247,14 @@ class PracticeTests(TestCase):
         locked = self.client.get("/api/assessments/26/").json()
         self.assertEqual(locked["status"], "locked")
         self.assertGreater(locked["interview_set"]["total"], 0, "practice is available before the quiz unlocks")
+        optional = self.client.get("/api/assessments/1/optional/").json()["interview_set"]
+        self.assertEqual(optional["kind"], "optional")
+        self.assertGreater(optional["total"], 0)
+        self.assertTrue({g["topic_slug"] for g in optional["groups"]} <= {slug for slug, _ in practice.optional_week_topics(self.plan, 1)})
+        listed = self.client.get("/api/assessments/").json()["items"][0]["optional"]["interview_set"]
+        self.assertEqual(listed["total"], optional["total"])
 
-    def test_roadmap_lists_optional_java_and_topic_sheets(self):
+    def test_roadmap_lists_the_optional_stack_and_topic_sheets(self):
         roadmap = self.client.get("/api/roadmap/").json()
         self.assertEqual([t["slug"] for t in roadmap["tracks"]], ["dsa", "core", "python", "design", "ai", "interview"])
         self.assertEqual([t["slug"] for t in roadmap["optional_tracks"]], ["java"])
@@ -235,8 +266,9 @@ class PracticeTests(TestCase):
                 self.assertTrue(any(t["track"]["slug"] == slug for w in weeks for t in w["topics"]))
         java = self.client.get(f"/api/topics/{optional[0]['id']}/").json()
         self.assertTrue(java["optional"])
-        self.assertTrue(java["tasks"])
+        self.assertTrue(java["tasks"] and all(t["optional"] for t in java["tasks"]))
         self.assertEqual(java["resources"][0]["site"], "GeeksforGeeks")
+        self.assertEqual(len(java["videos"]), 3)
         required = next(t for w in weeks for t in w["topics"])
         sheet = self.client.get(f"/api/topics/{required['id']}/").json()
         self.assertFalse(sheet["optional"])
@@ -244,7 +276,7 @@ class PracticeTests(TestCase):
         self.assertTrue(all(task["topic"]["gfg_url"].startswith("https://www.geeksforgeeks.org/") for task in sheet["tasks"]))
 
 
-class ImporterTests(TestCase):
+class ImporterTests(ScopedTestCase):
     CSV = (
         "Difficulty,Title,Frequency,Acceptance Rate,Link,Topics\n"
         'EASY,Two Sum,100.0,0.5,https://leetcode.com/problems/two-sum,"Array, Hash Table"\n'

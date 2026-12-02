@@ -15,7 +15,6 @@ if (-not $env:PREPTRACK_TIMEZONE) {
 
 Push-Location $Backend
 & $Py manage.py migrate --noinput | Out-Null
-& $Py manage.py seed_demo --if-empty
 & $Py manage.py import_question_dataset --if-older-than 30
 if ($LASTEXITCODE -ne 0) { Write-Host "Couldn't download the company-tagged questions (offline?). Curated questions still work." }
 $env:PREPTRACK_DEBUG = "1"

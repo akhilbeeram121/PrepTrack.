@@ -1,6 +1,7 @@
 export type ISODate = string;
 
 export type TrackSlug = "dsa" | "core" | "python" | "java" | "design" | "ai" | "interview";
+export type Stack = "python" | "java";
 
 export interface Track {
   slug: TrackSlug;
@@ -11,6 +12,13 @@ export interface Track {
   description: string;
 }
 
+export interface VideoLink {
+  title: string;
+  url: string;
+  site: string;
+  channel: string;
+}
+
 export interface TopicBrief {
   id: number;
   slug: string;
@@ -18,6 +26,7 @@ export interface TopicBrief {
   week: number;
   month: number;
   gfg_url?: string | null;
+  videos?: VideoLink[];
 }
 
 export interface LinkItem {
@@ -52,6 +61,8 @@ export interface Task {
   missed_count: number;
   reschedule_count: number;
   is_custom: boolean;
+  /** The other stack's lesson: complete any day, never counted in budgets or progress. */
+  optional: boolean;
   is_revision: boolean;
   assessment_week: number | null;
   links: LinkItem[];
@@ -93,16 +104,36 @@ export interface PlanInfo {
   is_demo: boolean;
   plan_over: boolean;
   not_started: boolean;
+  stack: Stack;
+  optional_stack: Stack;
+}
+
+export interface StackChoice {
+  id: Stack;
+  label: string;
+}
+
+export interface Account {
+  mode: "local" | "supabase";
+  email: string | null;
+  pro: boolean;
 }
 
 export interface Meta {
   app: { name: string; tagline: string };
   today: ISODate;
-  csrf_token: string;
-  plan: PlanInfo;
+  csrf_token?: string;
+  account: Account;
+  stacks: StackChoice[];
+  needs_onboarding: boolean;
+  plan: PlanInfo | null;
   tracks: Track[];
+  optional_tracks: Track[];
   limits: { min_daily: number; max_daily: number; max_extended_day: number };
 }
+
+/** Planner screens render only after onboarding, so their meta always has a plan. */
+export type ReadyMeta = Meta & { plan: PlanInfo };
 
 export interface DaySeries {
   date: ISODate;
@@ -271,8 +302,12 @@ export interface DayDetail {
   assignments: AssignmentGroup[];
   assignment_stats: { total: number; solved: number };
   assignment_review: boolean;
-  optional_java: OptionalLesson[];
-  java_reason: string;
+  optional_stack: Stack;
+  optional_label: string;
+  optional_lessons: Task[];
+  optional_reason: string;
+  optional_assignments: AssignmentGroup[];
+  optional_assignment_stats: { total: number; solved: number };
 }
 
 export interface Budget {
@@ -431,6 +466,7 @@ export interface TopicDetail extends TopicBrief {
   importance: number;
   optional: boolean;
   resources: LinkItem[];
+  videos: VideoLink[];
   practice_links: LinkItem[];
   percent: number;
   total_minutes: number;
@@ -442,9 +478,11 @@ export interface TopicDetail extends TopicBrief {
 }
 
 export type AssessmentStatus = "locked" | "open" | "completed";
+export type QuizKind = "main" | "optional";
 
 export interface AssessmentListItem {
   week: number;
+  kind: QuizKind;
   title: string;
   theme: string;
   start: ISODate;
@@ -458,18 +496,25 @@ export interface AssessmentListItem {
   topics: { id: number; name: string; track: TrackSlug }[];
   weak_topics: string[];
   interview_set: { total: number; solved: number };
+  /** The other stack's quiz for the same week (only on main items). */
+  optional?: AssessmentListItem;
+}
+
+export interface QuizStats {
+  taken: number;
+  average: number | null;
+  best: number | null;
+  weak_topics: { topic_id: number; name: string; correct: number; total: number; percent: number }[];
 }
 
 export interface AssessmentList {
   today: ISODate;
   current_week: number;
-  items: AssessmentListItem[];
-  stats: {
-    taken: number;
-    average: number | null;
-    best: number | null;
-    weak_topics: { topic_id: number; name: string; correct: number; total: number; percent: number }[];
-  };
+  stack: Stack;
+  optional_stack: Stack;
+  items: (AssessmentListItem & { optional: AssessmentListItem })[];
+  stats: QuizStats;
+  optional_stats: QuizStats;
 }
 
 export interface TopicBreakdown {
@@ -484,6 +529,7 @@ export interface TopicBreakdown {
 export interface AttemptSummary {
   id: number;
   week: number;
+  kind: QuizKind;
   score_percent: number;
   correct_count: number;
   total_count: number;
@@ -506,6 +552,9 @@ export interface QuizQuestion {
 
 export interface AssessmentDetail {
   week: number;
+  kind: QuizKind;
+  stack: Stack;
+  optional_stack: Stack;
   theme: string;
   title: string;
   start: ISODate;
@@ -544,6 +593,9 @@ export interface AttemptDetail extends AttemptSummary {
 
 export interface PlanSettings {
   display_name: string;
+  stack: Stack;
+  optional_stack: Stack;
+  stacks: StackChoice[];
   start_date: ISODate;
   deadline: ISODate;
   daily_limit_minutes: number;
@@ -620,6 +672,8 @@ export interface QuestionBank {
   stats: { total: number; solved: number; reports: number; tagged: number };
   dataset: QuestionDataset;
   recency_labels: Record<string, string>;
+  /** Filters as the server applied them (another stack's topic opens this stack's match). */
+  applied: { topic: string; category: string };
 }
 
 export interface AssignmentGroup {
@@ -632,34 +686,26 @@ export interface AssignmentGroup {
 export interface InterviewSet {
   total: number;
   solved: number;
+  kind?: QuizKind;
   groups: AssignmentGroup[];
-}
-
-export interface OptionalLesson {
-  id: number;
-  title: string;
-  topic: string;
-  topic_id: number | null;
-  minutes: number;
-  planned_date: ISODate;
-  done: boolean;
-  notes: string;
-  links: LinkItem[];
-  gfg_url: string | null;
 }
 
 // ----------------------------------------------------------------------------- PrepTrack AI
 
-export type AIMode = "ollama" | "api";
-
 export interface AIStatus {
-  mode: AIMode;
-  provider: string | null;
+  provider: string;
   provider_label: string;
   model: string;
   label: string;
   state: string;
   detail: string;
+  /** FreeLLMAPI: the provider/model its router actually used. */
+  routed_via?: string;
+}
+
+export interface AutoModel {
+  id: string;
+  label: string;
 }
 
 export interface AIProvider {
@@ -672,14 +718,18 @@ export interface AIProvider {
   has_key: boolean;
   key_hint: string;
   key_source: "" | "saved" | "environment";
+  base_url?: string;
+  default_base_url?: string;
+  install_url?: string;
+  repo_url?: string;
+  auto_models?: AutoModel[];
 }
 
 export interface AIConfig {
-  mode: AIMode;
-  ollama_model: string;
   provider: string;
   providers: AIProvider[];
   storage: string;
+  hosted: boolean;
 }
 
 export interface AIProbe {
@@ -687,4 +737,39 @@ export interface AIProbe {
   status: AIStatus;
   models: string[];
   config: AIConfig;
+}
+
+// ----------------------------------------------------------------------------- sign-in and billing
+
+export interface AuthConfig {
+  mode: "local" | "supabase";
+  supabase_url: string | null;
+  supabase_anon_key: string | null;
+}
+
+export interface BillingPlan {
+  code: "monthly" | "yearly";
+  label: string;
+  amount: number;
+  days: number;
+  price: string;
+  period: string;
+}
+
+export interface BillingOverview {
+  configured: boolean;
+  currency: string;
+  plans: BillingPlan[];
+  subscription: { active: boolean; plan_code: string; current_period_end: string | null };
+  payments: { plan_code: string; amount: number; currency: string; paid_at: string | null; period_end: string | null; payment_id: string | null }[];
+}
+
+export interface CheckoutOrder {
+  key_id: string;
+  order_id: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  prefill: { email: string };
 }

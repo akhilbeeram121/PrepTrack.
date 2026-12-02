@@ -6,13 +6,16 @@ import type {
   AssessmentDetail,
   AssessmentList,
   AttemptDetail,
+  BillingOverview,
   Budget,
+  CheckoutOrder,
   Dashboard,
   DayDetail,
   Meta,
   PlanSettings,
   PracticeQuestion,
   Progress,
+  QuizKind,
   QuestionBank,
   Roadmap,
   ScheduleOverview,
@@ -32,9 +35,10 @@ export const keys = {
   topic: (id: number) => ["topic", id] as const,
   task: (id: number) => ["task", id] as const,
   assessments: ["assessments"] as const,
-  assessment: (week: number) => ["assessment", week] as const,
+  assessment: (week: number, kind: QuizKind = "main") => ["assessment", week, kind] as const,
   attempt: (id: number) => ["attempt", id] as const,
   settings: ["settings"] as const,
+  billing: ["billing"] as const,
 };
 
 export function useMeta() {
@@ -60,11 +64,16 @@ export const useTopic = (id: number | null) =>
 export const useTask = (id: number | null) =>
   useQuery({ queryKey: keys.task(id ?? 0), queryFn: () => api.get<TaskWithEvents>(`/tasks/${id}/`), enabled: !!id });
 export const useAssessments = () => useQuery({ queryKey: keys.assessments, queryFn: () => api.get<AssessmentList>("/assessments/") });
-export const useAssessment = (week: number) =>
-  useQuery({ queryKey: keys.assessment(week), queryFn: () => api.get<AssessmentDetail>(`/assessments/${week}/`) });
+export const useAssessment = (week: number, kind: QuizKind = "main") =>
+  useQuery({
+    queryKey: keys.assessment(week, kind),
+    queryFn: () => api.get<AssessmentDetail>(`/assessments/${week}/${kind === "optional" ? "optional/" : ""}`),
+  });
 export const useAttempt = (id: number | null) =>
   useQuery({ queryKey: keys.attempt(id ?? 0), queryFn: () => api.get<AttemptDetail>(`/attempts/${id}/`), enabled: !!id });
 export const useSettings = () => useQuery({ queryKey: keys.settings, queryFn: () => api.get<PlanSettings>("/settings/") });
+export const useBilling = () => useQuery({ queryKey: keys.billing, queryFn: () => api.get<BillingOverview>("/billing/") });
+export const createOrder = (plan: string) => api.post<CheckoutOrder>("/billing/order/", { plan });
 export const useQuestionBank = (params: string) =>
   useQuery({ queryKey: ["questions", params], queryFn: () => api.get<QuestionBank>(`/practice/?${params}`), placeholderData: keepPreviousData });
 
@@ -109,18 +118,6 @@ export function useSolveQuestion() {
   });
 }
 
-export function useOptionalLesson() {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, done }: { id: number; done: boolean }) => api.patch<{ id: number; done: boolean }>(`/optional-java/${id}/`, { done }),
-    onSuccess: (_, { done }) => toast.success(done ? "Optional lesson done" : "Marked as not done", { description: "Optional work never changes your daily budget or plan progress." }),
-    onError: (error) => toast.error(errorMessage(error)),
-    onSettled: () => {
-      for (const prefix of ["day", "roadmap", "topic"]) client.invalidateQueries({ queryKey: [prefix] });
-    },
-  });
-}
-
 /** Everything depends on the schedule, so refresh all cached views after a change. */
 export function useRefreshAll() {
   const client = useQueryClient();
@@ -144,8 +141,17 @@ export function useTaskAction() {
       // Optimistic checkbox: flip the status everywhere the task is shown.
       const status: TaskStatus = action === "complete" ? "completed" : action === "skip" ? "skipped" : "pending";
       const patch = (list: Task[] | undefined): Task[] | undefined => list?.map((t) => (t.id === task.id ? { ...t, status } : t));
-      client.setQueriesData<DayDetail>({ queryKey: ["day"] }, (old) => (old ? { ...old, tasks: patch(old.tasks) ?? [] } : old));
+      client.setQueriesData<DayDetail>({ queryKey: ["day"] }, (old) =>
+        old ? { ...old, tasks: patch(old.tasks) ?? [], optional_lessons: patch(old.optional_lessons) ?? [] } : old,
+      );
       client.setQueryData<Dashboard>(keys.dashboard, (old) => (old ? { ...old, today_tasks: patch(old.today_tasks) ?? [] } : old));
+    },
+    onSuccess: (updated, { action }) => {
+      if (updated.optional && (action === "complete" || action === "reopen")) {
+        toast.success(action === "complete" ? "Optional lesson done" : "Marked as not done", {
+          description: "Optional work never changes your daily budget or plan progress.",
+        });
+      }
     },
     onError: (error) => {
       toast.error(errorMessage(error));

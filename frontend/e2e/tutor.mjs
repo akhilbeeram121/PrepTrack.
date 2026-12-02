@@ -1,20 +1,26 @@
-// Run via Django's TutorBrowserTests: real Django + React, fixture Ollama/search providers.
+// Run via Django's TutorBrowserTests: real Django + React, a fixture FreeLLMAPI router and search provider.
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
 const base = new URL(process.env.BASE_URL);
 assert.equal(base.hostname, "127.0.0.1", "Tutor tests require an isolated local Django server");
-const launch = { name: "Open PrepTrack AI", exact: true };
+const routerUrl = process.env.FREELLMAPI_URL;
+assert.ok(routerUrl?.startsWith("http://127.0.0.1:"), "The FreeLLMAPI fixture URL is required");
+const UNIFIED_KEY = "freellmapi-test-unified-key-0000ABCD";
 const API_KEY = "gsk_browser_test_key_000001234";
+const ROUTED = "groq/llama-3.3-70b-versatile";
+const launch = { name: "Open PrepTrack AI", exact: true };
 const panelName = { name: "PrepTrack AI", exact: true };
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 const outbound = [];
+
 function watch(page) {
   page.setDefaultTimeout(8000);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("request", (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== base.origin) outbound.push(r.url()); });
 }
+
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   watch(page);
@@ -37,11 +43,31 @@ try {
   await page.keyboard.press("ArrowLeft");
   assert.ok((await button.boundingBox()).x < moved.x - 20);
   await page.keyboard.press("Enter");
-  await panel.getByText("Local · qwen2.5:3b").waitFor();
+
+  // No key yet: PrepTrack AI points to FreeLLMAPI's own install guide.
+  await panel.getByText(/Install FreeLLMAPI, then paste its unified key/).waitFor();
+  await panel.getByRole("button", { name: /Set up FreeLLMAPI/ }).click();
+  assert.equal(await panel.getByLabel("Provider").inputValue(), "freellmapi", "FreeLLMAPI is the default provider");
+  const install = await panel.getByRole("link", { name: /Install FreeLLMAPI/ }).getAttribute("href");
+  assert.equal(install, "https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md");
+  assert.equal(await panel.getByText(/ollama/i).count(), 0, "Ollama is gone");
+  await panel.getByLabel("FreeLLMAPI URL").fill(routerUrl);
+  await panel.getByLabel("API key", { exact: true }).fill(UNIFIED_KEY);
+  await panel.getByRole("button", { name: "Save settings" }).click();
+  await panel.getByText("Connected to FreeLLMAPI. Your key works.").waitFor();
+  assert.equal(await panel.getByLabel("API key", { exact: true }).inputValue(), "", "The key field clears after saving");
+  const model = panel.getByLabel("Model");
+  assert.equal(await model.inputValue(), "auto", "Auto mode is the default model");
+  const options = await model.locator("option").allTextContents();
+  assert.ok(options.includes("Auto · fastest models") && options.includes("Fusion (several models, one merged answer)") && options.includes(ROUTED), options.join(", "));
+
+  await panel.getByRole("button", { name: "Ask a doubt" }).click();
+  await panel.getByText("FreeLLMAPI · auto").waitFor();
   const question = panel.getByLabel("Your interview question");
   await question.fill("Explain binary search");
   await question.press("Enter");
   await panel.getByText(/Keep the target inside/).waitFor();
+  await panel.getByText(`Answered by ${ROUTED} via FreeLLMAPI (auto)`).waitFor();
   const related = await panel.getByRole("link", { name: /Binary search: invariants/i }).getAttribute("href");
   assert.ok(related.startsWith("https://cp-algorithms.com/"));
   await question.fill("Another example?");
@@ -62,14 +88,42 @@ try {
   await button.click();
   await panel.getByRole("button", { name: "Ask a doubt" }).click();
   assert.equal(await panel.locator("article").count(), 2, "Chat survives navigation");
-  await panel.getByRole("button", { name: "Clear chat" }).click();
-  assert.equal(await panel.locator("article").count(), 0);
 
-  // Mode 2: the learner's own API key. The Django test answers provider calls with a 401.
+  // The window grows from the corner opposite its docked edges, and remembers its size.
+  const grip = panel.getByRole("button", { name: "Resize PrepTrack AI window" });
+  const start = await panel.boundingBox();
+  const handle = await grip.boundingBox();
+  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(handle.x - 150, handle.y - 60, { steps: 8 });
+  await page.mouse.up();
+  const grown = await panel.boundingBox();
+  assert.ok(Math.abs(grown.width - start.width - 150 - handle.width / 2) < 6, `width ${start.width} -> ${grown.width}`);
+  assert.ok(grown.height > start.height + 40, `height ${start.height} -> ${grown.height}`);
+  assert.ok(Math.abs(grown.x + grown.width - (start.x + start.width)) < 2, "The docked right edge stays put");
+  await grip.focus();
+  await page.keyboard.press("ArrowLeft");
+  assert.ok((await panel.boundingBox()).width > grown.width + 20, "Arrow keys resize too");
+  await page.reload({ waitUntil: "networkidle" });
+  await button.click();
+  const remembered = await panel.boundingBox();
+  assert.ok(remembered.width > start.width + 150, "Size persisted across reloads");
+  await panel.getByRole("button", { name: "Maximize PrepTrack AI" }).click();
+  const max = await panel.boundingBox();
+  assert.ok(max.width >= 1280 - 34 && max.height >= 800 - 26, `maximized ${max.width}x${max.height}`);
+  await page.screenshot({ path: new URL("./screenshots/desktop-ai-maximized.png", import.meta.url).pathname });
+  await panel.getByRole("button", { name: "Restore PrepTrack AI size" }).click();
+  await grip.dblclick();
+  const reset = await panel.boundingBox();
+  assert.ok(Math.abs(reset.width - start.width) < 2 && Math.abs(reset.height - start.height) < 2, "Double-click restores the default size");
+
+  // A direct provider key. The Django test answers Groq calls with a 401.
   const leaked = [];
-  page.on("response", async (r) => { if (r.url().includes("/api/tutor/") && (await r.text().catch(() => "")).includes(API_KEY)) leaked.push(r.url()); });
+  page.on("response", async (r) => {
+    const text = r.url().includes("/api/tutor/") ? await r.text().catch(() => "") : "";
+    if (text.includes(API_KEY) || text.includes(UNIFIED_KEY)) leaked.push(r.url());
+  });
   await panel.getByRole("button", { name: "AI settings", exact: true }).click();
-  await panel.getByRole("radio", { name: /Your API key/ }).click();
   await panel.getByLabel("Provider").selectOption("groq");
   await panel.getByLabel("API key", { exact: true }).fill(API_KEY);
   await panel.getByRole("button", { name: "Save settings" }).click();
@@ -77,16 +131,18 @@ try {
   assert.equal(await panel.getByLabel("API key", { exact: true }).inputValue(), "", "The key field clears after saving");
   assert.ok((await panel.getByLabel("API key", { exact: true }).getAttribute("placeholder")).includes("…1234"), "Only a hint of the key is shown");
   await panel.getByRole("button", { name: "Ask a doubt" }).click();
-  await panel.getByRole("status").filter({ hasText: /Groq rejected the API key/ }).first().waitFor();
+  await question.fill("Explain heaps");
+  await question.press("Enter");
+  await panel.getByText(/No AI answer yet/).waitFor();
   await panel.getByRole("button", { name: "AI settings", exact: true }).click();
   await panel.getByRole("button", { name: "Remove saved key" }).click();
-  await page.getByText("API key removed from this computer").waitFor();
-  await panel.getByRole("radio", { name: /Local \(Ollama\)/ }).click();
+  await page.getByText("API key removed").first().waitFor();
+  await panel.getByLabel("Provider").selectOption("freellmapi");
   await panel.getByRole("button", { name: "Save settings" }).click();
   await page.getByText("PrepTrack AI settings saved").first().waitFor();
   await panel.getByRole("button", { name: "Ask a doubt" }).click();
-  await panel.getByText("Local · qwen2.5:3b").waitFor();
-  assert.deepEqual(leaked, [], "No API response ever contains the key");
+  await panel.getByText("FreeLLMAPI · auto").waitFor();
+  assert.deepEqual(leaked, [], "No API response ever contains a key");
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const m = await mobile.newPage();
@@ -108,6 +164,7 @@ try {
   await mp.waitFor();
   const frame = await mp.boundingBox();
   assert.ok(frame.width > 250 && frame.x >= 0 && frame.x + frame.width <= 390 && frame.y >= 0 && frame.y + frame.height <= 844, "Mobile panel fits the viewport");
+  assert.equal(await mp.getByRole("button", { name: "Resize PrepTrack AI window" }).isVisible(), false, "No resize grip on small screens");
   await mp.getByRole("button", { name: "Find resources" }).tap();
   await mp.getByLabel("Topic keywords").fill("SQL joins");
   await mp.getByRole("button", { name: "Find library links" }).tap();
@@ -115,8 +172,8 @@ try {
   await mp.getByRole("button", { name: "Close PrepTrack AI" }).tap();
   await mp.waitFor({ state: "hidden" });
   assert.deepEqual(errors, []);
-  assert.deepEqual(outbound, [], "Browser never contacts Ollama or third-party services directly");
-  console.log("Tutor browser checks passed: drag, touch, keyboard, saved position, follow-ups, links, both AI modes, and responsive dialog.");
+  assert.deepEqual(outbound, [], "The browser never contacts FreeLLMAPI, AI providers or search directly");
+  console.log("Tutor browser checks passed: drag, touch, keyboard, saved position, FreeLLMAPI auto mode, follow-ups, links, provider keys, resizable window and responsive dialog.");
 } finally {
   await browser.close();
 }

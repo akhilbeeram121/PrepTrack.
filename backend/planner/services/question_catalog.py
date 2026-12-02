@@ -9,6 +9,10 @@
 
 Every selection here is deterministic and independent of solved state, so ticking a
 question never reshuffles a daily or weekly assignment.
+
+Topic slugs in the data are canonical (Python stack). A Java-stack view maps every topic
+to its Java counterpart (``curriculum.stack_slug``); question keys never change, so a
+solved question stays solved in both views.
 """
 from __future__ import annotations
 
@@ -22,7 +26,7 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 
-from ..data.curriculum import TOPICS
+from ..data.curriculum import ALL_TOPICS, stack_of, stack_slug
 from ..data.interview_bank import BANK, COMPANIES, MIXED, TOPIC_INFO, TRACK_LABELS
 from ..data.topic_reading import BY_TOPIC
 
@@ -39,7 +43,7 @@ RECENCY = {"30d": "Asked in the last 30 days", "3m": "Asked in the last 3 months
            "6m": "Asked in the last 6 months", "older": "Asked more than 6 months ago"}
 DIFFICULTIES = ("Easy", "Medium", "Hard")
 SORTS = ("company", "topic", "expected", "difficulty", "title")
-ORDER = {t["slug"]: i for i, t in enumerate(TOPICS)}
+ORDER = {t["slug"]: i for i, t in enumerate(ALL_TOPICS)}
 COMPANY_RANK = {c: i for i, c in enumerate(COMPANIES)}
 LEVEL_RANK = {d: i for i, d in enumerate(DIFFICULTIES)}
 SITES = {"geeksforgeeks.org": "GeeksforGeeks", "hellointerview.com": "Hello Interview",
@@ -172,6 +176,15 @@ def _tagged(raw) -> dict | None:
             "topics": topics, "tags": tags, "prompt": None, "hint": None, **_common(topics[0])}
 
 
+def _sort_key(item: dict) -> tuple:
+    return ORDER.get(item["topic_slug"], 999), -(item["expected"] or 0), item["title"].casefold(), item["key"]
+
+
+def _remap(item: dict, stack: str) -> dict:
+    topics = list(dict.fromkeys(stack_slug(slug, stack) for slug in item["topics"]))
+    return item if topics == item["topics"] else {**item, "topics": topics, **_common(topics[0])}
+
+
 _lock = Lock()
 # Replaced as a whole (never mutated in place) so concurrent readers always see one version.
 _current: dict = {"signature": None}
@@ -210,14 +223,25 @@ def _load() -> dict:
                                premium_checked=raw.get("premium_checked") is True)
             except (OSError, ValueError, RecursionError, AttributeError) as exc:
                 log.warning("Ignoring unreadable question dataset %s: %s", settings.PREPTRACK_DATASET_PATH, exc)
-        items.sort(key=lambda i: (ORDER.get(i["topic_slug"], 999), -(i["expected"] or 0), i["title"].casefold(), i["key"]))
-        _current = {"signature": signature, "items": items, "by_key": {i["key"]: i for i in items},
-                    "dataset": dataset, "ranked": {}, "weekly": {}}
+        items.sort(key=_sort_key)
+        _current = {"signature": signature, "items": items, "dataset": dataset, "stacks": {}}
         return _current
 
 
-def get(key: str) -> dict | None:
-    return _load()["by_key"].get(key)
+def _view(stack: str) -> dict:
+    """The catalog as one stack sees it; built once per dataset version."""
+    state = _load()
+    stack = stack_of(stack)
+    view = state["stacks"].get(stack)
+    if view is None:
+        items = state["items"] if stack == "python" else sorted((_remap(i, stack) for i in state["items"]), key=_sort_key)
+        view = {"items": items, "by_key": {i["key"]: i for i in items}, "ranked": {}, "weekly": {}}
+        state["stacks"][stack] = view
+    return view
+
+
+def get(key: str, stack: str = "python") -> dict | None:
+    return _view(stack)["by_key"].get(key)
 
 
 def dataset_info() -> dict:
@@ -231,11 +255,11 @@ def _score(item: dict, company: str) -> float | None:
     return item["company_scores"].get(company) if company else item["expected"]
 
 
-def query(records: dict, *, company: str = "", topic: str = "", category: str = "", difficulty: str = "",
-          status: str = "", origin: str = "", free: bool = False, q: str = "", sort: str = "company",
-          page: int = 1, page_size: int = 40) -> dict:
+def query(records: dict, *, stack: str = "python", company: str = "", topic: str = "", category: str = "",
+          difficulty: str = "", status: str = "", origin: str = "", free: bool = False, q: str = "",
+          sort: str = "company", page: int = 1, page_size: int = 40) -> dict:
     state = _load()
-    items = state["items"]
+    items = _view(stack)["items"]
     needle = " ".join(q.casefold().split())
 
     def solved(item):
@@ -306,25 +330,25 @@ def query(records: dict, *, company: str = "", topic: str = "", category: str = 
 # --------------------------------------------------------------------------- assignments
 
 
-def _ranked(slug: str) -> list[dict]:
+def _ranked(slug: str, stack: str = "python") -> list[dict]:
     """Free problems first, then primary-topic matches, then the highest expected score."""
-    state = _load()
-    cached = state["ranked"].get(slug)
+    view = _view(stack)
+    cached = view["ranked"].get(slug)
     if cached is None:
         mixed = slug in MIXED
-        pool = [i for i in state["items"] if (i["category"] == "DSA" if mixed else slug in i["topics"])]
+        pool = [i for i in view["items"] if (i["category"] == "DSA" if mixed else slug in i["topics"])]
         cached = sorted(pool, key=lambda i: (bool(i["premium"]), not mixed and i["topic_slug"] != slug, -(i["expected"] or 0), i["key"]))
-        state["ranked"][slug] = cached
+        view["ranked"][slug] = cached
     return cached
 
 
-def pool_size(slug: str) -> int:
-    return len(_ranked(slug))
+def pool_size(slug: str, stack: str = "python") -> int:
+    return len(_ranked(slug, stack))
 
 
-def daily_picks(slug: str, rotation: int, used: set[str]) -> list[tuple[str, dict]]:
+def daily_picks(slug: str, rotation: int, used: set[str], stack: str = "python") -> list[tuple[str, dict]]:
     """One highly expected and one previously asked question, rotating day by day."""
-    ranked = [i for i in _ranked(slug) if i["key"] not in used]
+    ranked = [i for i in _ranked(slug, stack) if i["key"] not in used]
     hot = [i for i in ranked if i["expected"]][:10]
     hot_keys = {i["key"] for i in hot}
     reports = [i for i in ranked if i["origin"] == "report"]
@@ -341,16 +365,20 @@ def daily_picks(slug: str, rotation: int, used: set[str]) -> list[tuple[str, dic
     return picks
 
 
-def weekly_picks(topics: list[tuple[str, str]], limit: int = 16) -> list[tuple[str, str, list[tuple[str, dict]]]]:
-    """Per topic: the two highest expected scores plus up to two previously asked questions."""
-    state = _load()
-    cache_key = (tuple(topics), limit)
-    if cache_key in state["weekly"]:
-        return state["weekly"][cache_key]
+def weekly_picks(topics: list[tuple[str, str]], limit: int = 16, stack: str = "python",
+                 exclude: frozenset[str] = frozenset()) -> list[tuple[str, str, list[tuple[str, dict]]]]:
+    """Per topic: the two highest expected scores plus up to two previously asked questions.
+    ``exclude`` holds keys another set of the same week already shows; they are reused only
+    when a topic has nothing else to offer."""
+    view = _view(stack)
+    cache_key = (tuple(topics), limit, exclude)
+    if cache_key in view["weekly"]:
+        return view["weekly"][cache_key]
     groups, used, count = [], set(), 0
     # Topics with the fewest candidates choose first, so overlap cannot leave them empty.
-    for slug, name in sorted(topics, key=lambda t: pool_size(t[0])):
-        ranked = [i for i in _ranked(slug) if i["key"] not in used]
+    for slug, name in sorted(topics, key=lambda t: pool_size(t[0], stack)):
+        pool = [i for i in _ranked(slug, stack) if i["key"] not in used]
+        ranked = [i for i in pool if i["key"] not in exclude] or pool
         hot = [i for i in ranked if i["expected"]][:2]
         hot_keys = {i["key"] for i in hot}
         asked = [i for i in ranked if i["origin"] == "report"][:2]
@@ -362,5 +390,5 @@ def weekly_picks(topics: list[tuple[str, str]], limit: int = 16) -> list[tuple[s
             count += len(picks)
     position = {slug: i for i, (slug, _) in enumerate(topics)}
     groups.sort(key=lambda g: position[g[0]])
-    state["weekly"][cache_key] = groups
+    view["weekly"][cache_key] = groups
     return groups

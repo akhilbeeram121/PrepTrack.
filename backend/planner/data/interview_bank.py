@@ -4,7 +4,7 @@ Each row has a stable ID, a primary roadmap topic followed by other applicable t
 one directly inspectable source. Additional topics are PrepTrack's study recommendations,
 not claims that the original interviewer asked about a particular language or framework.
 """
-from .curriculum import TOPICS
+from .curriculum import ALL_TOPICS, TOPICS
 
 COMPANIES = ("Amazon", "Apple", "Google", "Meta", "Netflix")
 GFG = "https://www.geeksforgeeks.org/"
@@ -89,9 +89,12 @@ BANK = [
 
 # Mixed / revision topics intentionally draw from the same primary DSA pool, not new or
 # fabricated company-specific questions. Every saved solution still has one canonical ID.
-TOPIC_INFO = {t["slug"]: t for t in TOPICS}
+# Topic slugs below are canonical (Python stack). Java topics share the same questions;
+# question_catalog maps them per stack (see curriculum.stack_slug / canonical_slug).
+TOPIC_INFO = {t["slug"]: t for t in ALL_TOPICS}
 MIXED = {t["slug"] for t in TOPICS if t["track"] == "dsa" and t["week"] >= 20} | {"mock-dsa-1"}
-TRACK_LABELS = {"dsa": "DSA", "core": "Fundamentals", "python": "Python & Django", "design": "System design", "ai": "AI", "interview": "Interview prep"}
+TRACK_LABELS = {"dsa": "DSA", "core": "Fundamentals", "python": "Python & Django", "java": "Java & Spring Boot",
+                "design": "System design", "ai": "AI", "interview": "Interview prep"}
 for item in BANK:
     primary = TOPIC_INFO[item["topics"][0]]
     item.update(topic=primary["name"], category=TRACK_LABELS[primary["track"]])

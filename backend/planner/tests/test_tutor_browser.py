@@ -10,8 +10,10 @@ from django.conf import settings
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import override_settings
 
+from planner.models import AISettings
 from planner.services import clock, planning, tutor, tutor_online
-from .test_tutor import ollama_fixture
+
+from .test_tutor import SAMPLE_ANSWER, freellmapi_fixture
 
 
 @skipUnless(os.environ.get("PREPTRACK_BROWSER_TESTS") == "1", "set PREPTRACK_BROWSER_TESTS=1 to run Chrome")
@@ -25,25 +27,34 @@ class TutorBrowserTests(StaticLiveServerTestCase):
         cls.addClassCleanup(build.cleanup)
         dist = Path(build.name)
         subprocess.run(["npm", "run", "build", "--", "--outDir", str(dist)], cwd=cls.frontend, check=True, timeout=120)
-        scratch = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(scratch.cleanup)
-        cls.ai_settings = Path(scratch.name) / "ai.json"
-        config = override_settings(FRONTEND_DIST=dist, STATICFILES_DIRS=[dist], PREPTRACK_OLLAMA_MODEL="qwen2.5:3b",
-                                   PREPTRACK_AI_SETTINGS_PATH=cls.ai_settings)
+        config = override_settings(FRONTEND_DIST=dist, STATICFILES_DIRS=[dist])
         config.enable()
         cls.addClassCleanup(config.disable)
         super().setUpClass()
 
     def test_desktop_and_touch_tutor(self):
-        planning.start_fresh(clock.today())  # Django's isolated test database
+        planning.start_fresh(clock.today(), user=planning.local_user())  # Django's isolated test database
         rejected = tutor.TutorIssue("bad_key", "Groq rejected the API key. Check that it is correct and active.")
-        with ollama_fixture() as calls, patch.object(tutor_online, "_request", return_value={"items": [
+        real_request = tutor._provider_request
+        providers = []
+
+        def provider_request(provider, *args, **kwargs):
+            providers.append(provider)
+            if provider == "groq":
+                raise rejected
+            return real_request(provider, *args, **kwargs)
+
+        with freellmapi_fixture() as (calls, url), patch.object(tutor_online, "_request", return_value={"items": [
             {"question_id": 123, "title": "Example community question", "owner": {"display_name": "Example author"}},
-        ]}) as online, patch.object(tutor, "_provider_request", side_effect=rejected) as provider:
-            subprocess.run(["node", "e2e/tutor.mjs"], cwd=self.frontend, env={**os.environ, "BASE_URL": self.live_server_url}, check=True, timeout=120)
-        prompts = [body["messages"] for path, body in calls if path == "/api/chat"]
-        self.assertEqual(len(prompts), 2)
-        self.assertEqual(prompts[-1][-3:], [prompts[0][-1], {"role": "assistant", "content": "Keep the target inside [lo, hi).\n\nFor [2, 4, 8], inspecting 4 first rules out half the interval."}, {"role": "user", "content": "Another example?"}])
+        ]}) as online, patch.object(tutor, "_provider_request", side_effect=provider_request):
+            subprocess.run(["node", "e2e/tutor.mjs"], cwd=self.frontend, env={**os.environ, "BASE_URL": self.live_server_url, "FREELLMAPI_URL": url},
+                           check=True, timeout=180)
+        chats = [c["body"]["messages"] for c in calls if c["path"] == "/v1/chat/completions"]
+        self.assertGreaterEqual(len(chats), 2)
+        self.assertEqual(chats[1][-3:], [chats[0][-1], {"role": "assistant", "content": SAMPLE_ANSWER}, {"role": "user", "content": "Another example?"}])
+        self.assertTrue(all(c["body"]["model"] == "auto" for c in calls if c["path"] == "/v1/chat/completions"))
         online.assert_called_once_with("priority queues")
-        self.assertEqual({c.args[0] for c in provider.call_args_list}, {"groq"}, "the key only ever goes to the provider it was saved for")
-        self.assertNotIn("gsk_browser_test_key", self.ai_settings.read_text(), "removed keys are gone from disk")
+        self.assertEqual(set(providers), {"freellmapi", "groq"}, "each key only ever goes to the provider it was saved for")
+        saved = AISettings.objects.get(user=planning.local_user())
+        self.assertEqual(set(saved.key_by_provider), {"freellmapi"}, "the removed Groq key is gone")
+        self.assertEqual(saved.provider, "freellmapi")

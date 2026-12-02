@@ -5,6 +5,8 @@ import {
   BookOpen,
   CalendarClock,
   CalendarPlus,
+  CheckCircle2,
+  CirclePlay,
   ClipboardCheck,
   Clock,
   Ellipsis,
@@ -15,11 +17,12 @@ import {
   SkipForward,
   Undo2,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { fmtMinutes, relativeDay, shiftDay } from "../lib/format";
 import { useTaskAction } from "../lib/queries";
-import type { Task } from "../lib/types";
+import type { Task, VideoLink } from "../lib/types";
 import { Menu } from "./overlay";
 import { useTaskActions } from "./TaskActions";
 import { TrackChip, WEEKLY_COLOR } from "./TrackIcon";
@@ -102,6 +105,67 @@ export function GfgLink({ url, topic, label = "GFG" }: { url: string; topic: str
   );
 }
 
+/** Two or three hand-picked YouTube lessons for a topic (opens in a new tab). */
+export function VideoLinks({ videos, topic }: { videos: VideoLink[]; topic: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  if (!videos.length) return null;
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label={`Video lessons: ${topic}`}
+        title={`Video lessons: ${topic}`}
+        onClick={(event) => {
+          event.stopPropagation();
+          setOpen((value) => !value);
+        }}
+        className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-brick-soft/70 px-1.5 py-0.5 text-[11px] font-semibold text-brick ring-1 ring-brick/15 ring-inset transition hover:bg-brick-soft"
+      >
+        <CirclePlay className="size-3" /> {videos.length} videos
+      </button>
+      {open && (
+        <ul className="absolute left-0 z-40 mt-1.5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 shadow-[var(--shadow-lift)] ring-1 ring-sand-200">
+          {videos.map((video) => (
+            <li key={video.url}>
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setOpen(false);
+                }}
+                className="flex items-start gap-2.5 rounded-xl px-3 py-2 text-[12.5px] transition hover:bg-sand-100"
+              >
+                <CirclePlay className="mt-0.5 size-4 shrink-0 text-brick" />
+                <span className="min-w-0">
+                  <span className="line-clamp-2 block font-medium text-ink-900">{video.title}</span>
+                  <span className="text-[11px] text-ink-500">{video.channel} · YouTube</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function PriorityBadge({ priority }: { priority: number }) {
   if (priority === 1) return <Badge tone="accent">Critical</Badge>;
   if (priority === 2) return <Badge tone="neutral">High</Badge>;
@@ -129,10 +193,18 @@ export function TaskItem({
   const done = task.status === "completed";
   const skipped = task.status === "skipped";
   const color = task.track?.color ?? WEEKLY_COLOR;
-  const checkable = variant === "today" || done;
-  const isFutureTask = !!task.scheduled_date && task.scheduled_date > today && task.status === "pending";
+  // Optional lessons (the other stack) can be ticked off on any day and never move.
+  const optional = task.optional;
+  const checkable = variant === "today" || done || optional;
+  const isFutureTask = !optional && !!task.scheduled_date && task.scheduled_date > today && task.status === "pending";
 
-  const menuItems = [
+  const optionalItems = [
+    { label: "Details & notes", icon: <Info className="size-4" />, onSelect: () => actions.openTask(task.id) },
+    done
+      ? { label: "Mark as not done", icon: <Undo2 className="size-4" />, onSelect: () => mutate.mutate({ task, action: "reopen" }) }
+      : { label: "Mark as done", icon: <CheckCircle2 className="size-4" />, onSelect: () => mutate.mutate({ task, action: "complete" }) },
+  ];
+  const menuItems = optional ? optionalItems : [
     { label: "Details & notes", icon: <Info className="size-4" />, onSelect: () => actions.openTask(task.id) },
     ...(task.status === "pending"
       ? [
@@ -163,7 +235,7 @@ export function TaskItem({
           <Checkbox
             checked={done}
             color={color}
-            label={done ? `Mark "${task.title}" as not done` : `Complete "${task.title}"`}
+            label={done ? `Mark ${optional ? "optional lesson " : ""}"${task.title}" as not done` : `Complete ${optional ? "optional lesson " : ""}"${task.title}"`}
             onChange={(value) => mutate.mutate({ task, action: value ? "complete" : "reopen" })}
           />
         ) : (
@@ -206,7 +278,9 @@ export function TaskItem({
           <TrackChip track={task.track} size="sm" />
           {!compact && task.topic && <span className="max-w-[220px] truncate text-[11.5px] text-ink-500">{task.topic.name}</span>}
           {task.topic?.gfg_url && <GfgLink url={task.topic.gfg_url} topic={task.topic.name} />}
-          {task.status === "pending" && <PriorityBadge priority={task.priority} />}
+          {task.topic?.videos && task.topic.videos.length > 0 && <VideoLinks videos={task.topic.videos} topic={task.topic.name} />}
+          {optional && <Badge tone="slate">Optional · not counted</Badge>}
+          {task.status === "pending" && !optional && <PriorityBadge priority={task.priority} />}
           {task.missed_count > 0 && task.status !== "completed" && <Badge tone="brick">Missed {task.missed_count}×</Badge>}
           {task.pinned && task.status === "pending" && (
             <Badge tone="slate">
@@ -221,11 +295,11 @@ export function TaskItem({
               {task.links.length}
             </span>
           )}
-          {showDate && task.status === "pending" && (
+          {showDate && task.status === "pending" && !optional && (
             <span className="text-[11.5px] font-medium text-ink-600">· {relativeDay(task.scheduled_date, today)}</span>
           )}
           {(task.kind === "assessment" && task.assessment_week && task.status === "pending") ||
-          ((variant === "future" || (variant === "list" && isFutureTask)) && task.status === "pending") ? (
+          (!optional && (variant === "future" || (variant === "list" && isFutureTask)) && task.status === "pending") ? (
             <span className="ml-auto flex items-center gap-1.5 pl-1">
               {task.kind === "assessment" && task.assessment_week && task.status === "pending" && (
                 <Link
@@ -235,7 +309,7 @@ export function TaskItem({
                   <ClipboardCheck className="size-3.5" /> Take quiz
                 </Link>
               )}
-              {(variant === "future" || (variant === "list" && isFutureTask)) && task.status === "pending" && (
+              {!optional && (variant === "future" || (variant === "list" && isFutureTask)) && task.status === "pending" && (
                 <Button size="sm" variant="secondary" onClick={() => actions.doToday(task)} className="!h-7 !px-2.5 !text-[11.5px]">
                   Do today
                 </Button>

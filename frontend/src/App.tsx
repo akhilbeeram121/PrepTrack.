@@ -1,10 +1,12 @@
-import { Suspense, lazy } from "react";
+import { type ReactNode, Suspense, lazy } from "react";
 import { Route, Routes } from "react-router";
 
 import { AppShell } from "./components/AppShell";
+import { AuthGate, Splash } from "./components/AuthGate";
 import PrepTrackAI from "./components/PrepTrackAI";
 import { TaskActionsProvider } from "./components/TaskActions";
 import { ButtonLink, Card, PageSkeleton } from "./components/ui";
+import { errorMessage, useMeta } from "./lib/queries";
 import Dashboard from "./pages/Dashboard";
 
 const Planner = lazy(() => import("./pages/Planner"));
@@ -15,6 +17,7 @@ const Assessments = lazy(() => import("./pages/Assessments"));
 const Questions = lazy(() => import("./pages/Questions"));
 const AssessmentDetail = lazy(() => import("./pages/AssessmentDetail"));
 const SettingsPage = lazy(() => import("./pages/Settings"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
 
 function NotFound() {
   return (
@@ -29,7 +32,32 @@ function NotFound() {
   );
 }
 
+/** A learner without a plan picks their full-stack track before anything else. */
+function OnboardingGate({ children }: { children: ReactNode }) {
+  const { data: meta, error, refetch } = useMeta();
+  if (error && !meta) return <Splash error={errorMessage(error)} onRetry={() => refetch()} />;
+  if (!meta) return <Splash />;
+  if (meta.needs_onboarding) {
+    return (
+      <Suspense fallback={<Splash />}>
+        <Onboarding meta={meta} />
+      </Suspense>
+    );
+  }
+  return children;
+}
+
 export default function App() {
+  return (
+    <AuthGate>
+      <OnboardingGate>
+        <PrepTrack />
+      </OnboardingGate>
+    </AuthGate>
+  );
+}
+
+function PrepTrack() {
   return (
     <TaskActionsProvider>
       <AppShell>

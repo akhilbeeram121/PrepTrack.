@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Runs the browser smoke test against a throwaway copy of the app on 127.0.0.1:8001.
-# Your real data (backend/db.sqlite3, backend/.ai_settings.json, backend/.dataset/) is never touched.
+# Your real data (backend/db.sqlite3, backend/.dataset/) is never touched.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRATCH="$(mktemp -d)"
 export PREPTRACK_DB_PATH="$SCRATCH/preptrack-e2e.sqlite3"
-export PREPTRACK_AI_SETTINGS_PATH="$SCRATCH/ai-settings.json"
 # A small synthetic question set, so the test needs no download.
 export PREPTRACK_DATASET_PATH="$ROOT/e2e/fixtures/company_questions.json"
 

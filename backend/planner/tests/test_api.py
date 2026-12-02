@@ -3,11 +3,13 @@ from datetime import timedelta
 
 from django.test import Client, TestCase
 
+from planner.tests.base import ScopedTestCase
+
 from planner.models import Question, Task
 from planner.services import clock, planning
 
 
-class ApiTestCase(TestCase):
+class ApiTestCase(ScopedTestCase):
     def setUp(self):
         self.today = clock.today()
         planning.seed_demo(self.today)

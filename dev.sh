@@ -6,7 +6,6 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT/backend"
 [ -x .venv/bin/python ] || { python3 -m venv .venv && .venv/bin/pip install -r requirements.txt; }
 .venv/bin/python manage.py migrate --noinput >/dev/null
-.venv/bin/python manage.py seed_demo --if-empty
 .venv/bin/python manage.py import_question_dataset --if-older-than 30 \
   || echo "Couldn't download the company-tagged questions (offline?). Curated questions still work."
 

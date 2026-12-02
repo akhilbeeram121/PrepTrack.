@@ -1,12 +1,11 @@
 import clsx from "clsx";
-import { ArrowRight, Clock, ExternalLink, Flame, Lock, NotebookPen } from "lucide-react";
+import { ArrowRight, ExternalLink, Flame, Lock, NotebookPen } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 
-import { fmtMinutes } from "../lib/format";
-import { useOptionalLesson, useSolveQuestion } from "../lib/queries";
-import type { AssignmentGroup, Difficulty, OptionalLesson, PracticeQuestion } from "../lib/types";
+import { useSolveQuestion } from "../lib/queries";
+import type { AssignmentGroup, Difficulty, PracticeQuestion } from "../lib/types";
 import { Checkbox, GfgLink } from "./tasks";
 import { Badge, Button, inputClass } from "./ui";
 
@@ -139,7 +138,7 @@ export function QuestionRow({
                 {question.tags.length > 0 && ` · ${question.tags.slice(0, 5).join(", ")}`}
               </p>
               <label htmlFor={notesId} className="block text-[12px] font-medium text-ink-700">
-                Your solution notes (saved on this computer)
+                Your solution notes (private to your plan)
               </label>
               <textarea
                 id={notesId}
@@ -194,38 +193,5 @@ export function AssignmentGroups({ groups }: { groups: AssignmentGroup[] }) {
         </section>
       ))}
     </div>
-  );
-}
-
-export function OptionalLessonRow({ lesson }: { lesson: Pick<OptionalLesson, "id" | "title" | "minutes" | "done" | "links" | "gfg_url"> & { topic?: string } }) {
-  const toggle = useOptionalLesson();
-  const done = toggle.isPending && toggle.variables?.id === lesson.id ? toggle.variables.done : lesson.done;
-  return (
-    <li className="flex items-start gap-3 rounded-2xl px-2.5 py-2.5 transition hover:bg-sand-50/80" data-testid="optional-lesson">
-      <div className="pt-0.5">
-        <Checkbox
-          checked={done}
-          color="#5E8C61"
-          label={done ? `Mark optional lesson "${lesson.title}" as not done` : `Complete optional lesson "${lesson.title}"`}
-          onChange={(value) => toggle.mutate({ id: lesson.id, done: value })}
-        />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className={clsx("text-[13.5px] leading-snug font-medium", done ? "text-ink-400 line-through decoration-sand-400" : "text-ink-900")}>{lesson.title}</p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-ink-500">
-          <span className="inline-flex items-center gap-1">
-            <Clock className="size-3" /> {fmtMinutes(lesson.minutes, true)}
-          </span>
-          {lesson.topic && <span className="truncate">· {lesson.topic}</span>}
-          {lesson.gfg_url && <GfgLink url={lesson.gfg_url} topic={lesson.topic ?? lesson.title} />}
-          {lesson.links.slice(0, 2).map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-[180px] items-center gap-1 truncate text-accent-strong hover:underline">
-              <ExternalLink className="size-3 shrink-0" />
-              <span className="truncate">{link.site || link.title}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </li>
   );
 }

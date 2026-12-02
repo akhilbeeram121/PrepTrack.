@@ -1,13 +1,15 @@
 # PrepTrack. — FAANG-targeted SDE Interview Preparation Planner
 
-A local web app that plans, tracks and adapts a 26-week (six-month) software-engineering
-interview preparation plan. It runs on your computer and costs nothing: open-source
-libraries, a local SQLite database, no accounts and no cloud. PrepTrack AI runs on local
-Ollama by default; adding your own API key is optional.
+A web app that plans, tracks and adapts a 26-week (six-month) software-engineering
+interview preparation plan, for the **Python full stack** or the **Java full stack**.
+It runs on your computer for free (local mode), or for many learners with sign-in and a
+Postgres database (multi-user mode). PrepTrack AI answers through
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) (free, one unified key) or your
+own provider key.
 
-- **Backend:** Django 5.2 LTS + Django REST Framework, SQLite, served by Waitress
+- **Backend:** Django 5.2 LTS + Django REST Framework, SQLite or Postgres, served by Waitress
 - **Frontend:** React 19 + TypeScript + Vite, Tailwind CSS v4, Recharts, Framer Motion
-- **Network:** listens on `127.0.0.1` only, so other devices on your Wi-Fi can't reach it
+- **Network:** local mode listens on `127.0.0.1` only, so other devices on your Wi-Fi can't reach it
 
 ## Start it
 
@@ -32,75 +34,94 @@ You can also double-click `start.cmd` in File Explorer. When installing Python, 
 can't, set it once with `setx PREPTRACK_TIMEZONE Asia/Kolkata` and open a new terminal.
 
 The first run installs packages and downloads the FAANG company-tagged question dataset
-(a minute or two, needs internet). Later runs start in seconds and work offline; the
-dataset refreshes itself once a month when you're online. The script builds the UI,
-prepares the database, loads demo data if the database is empty, and opens
-<http://127.0.0.1:8000>. Press `Ctrl+C` to stop. Use another port with `PORT=8080 ./start.sh` (Windows PowerShell: `$env:PORT=8080; .\start.cmd`).
+(a minute or two, needs internet). Later runs start in seconds; the dataset refreshes itself
+once a month when you're online. The script builds the UI, prepares the database and opens
+<http://127.0.0.1:8000>. Press `Ctrl+C` to stop. Use another port with `PORT=8080 ./start.sh`
+(Windows PowerShell: `$env:PORT=8080; .\start.cmd`).
 
-### Your own plan
+### Start your journey: Python or Java
 
-The first launch shows **demo data**. When you're ready, open **Settings → Start fresh from
-today**. That erases the demo data and lays out your 26-week plan starting today.
+The first screen asks for your **full-stack track**:
+
+- **Python full stack:** Python internals, collections, concurrency and async, then Django
+  (ORM, REST, auth, testing, a full project). Java & Spring Boot is your optional track.
+- **Java full stack:** core Java, collections, streams, concurrency and the JVM, then Spring
+  Boot (REST, Spring Data JPA, security, testing, a full project). Python & Django is your
+  optional track.
+
+Both tracks share DSA, CS fundamentals, LLD/HLD, AI and interview prep, with the same daily
+rhythm. The track is fixed while a plan runs; to switch, use **Settings → Start fresh** and
+pick the other track (this starts a new plan from today). *Explore with demo data* loads
+three weeks of realistic history instead.
 
 ## Features
 
 | Page | What it does |
 | --- | --- |
 | **Dashboard** | Overall completion, today's study time against your budget, completed/pending/missed counts, weekly and 8-week charts, progress by track, focus areas and insights |
-| **Daily Planner** | Each day's tasks with checkboxes and a GeeksforGeeks reading link per topic, the **daily FAANG assignment** (previously asked and highly expected questions for the day's topics), an **optional Java & Spring Boot** lesson, *Study more today*, *Lighter day*, move/postpone/skip and your own tasks |
-| **6-Month Roadmap** | Months → weeks → topics across DSA, CS fundamentals, Python & Django, LLD/HLD, AI and interview prep. Every track filter shows only the weeks and months that contain that track, with its own progress; Java & Spring Boot appears as an optional track |
+| **Daily Planner** | Each day's tasks with checkboxes, a GeeksforGeeks reading and **2–3 YouTube video lessons** per topic (Striver and Abdul Bari for DSA), the **daily FAANG assignment**, the **optional track** (that day's lessons plus its own daily assignment), *Study more today*, *Lighter day*, move/postpone/skip and your own tasks |
+| **6-Month Roadmap** | Months → weeks → topics for your track. Every track filter shows only the weeks that contain it; the optional track has its own filter and topic sheets |
 | **Smart Schedule** | Deadline health, 3-week load chart, rescheduled/postponed/overflow lists and a rescheduling log |
 | **Progress Tracker** | Weekly and monthly performance, effort ranking, track radar, heatmap, burndown, weekday consistency, topic table |
-| **Weekly Assessments** | Two assignments per week: **Type 1**, a concept quiz from the topics you covered (weak topics get revision tasks), and **Type 2**, an interview set of previously asked and highly expected FAANG questions for the week's topics |
+| **Weekly Assessments** | Per week: **Type 1**, a concept quiz from the topics you covered (weak topics get revision tasks), and **Type 2**, an interview set of previously asked and highly expected FAANG questions. The optional track has its own 6-question quiz and interview set |
 | **Interview Questions** | The question bank: sort **company-wise** (Amazon, Apple, Google, Meta, Netflix), **topic-wise**, by **expected score** or difficulty; filter by topic, category, difficulty, solved state, source and free problems; tick questions as solved and keep solution notes |
-| **PrepTrack AI** | A movable round tutor button: ask doubts with worked examples, find extended free links, and choose how it answers (below) |
+| **PrepTrack AI** | A movable tutor button: ask doubts with worked examples and find extended free links. The chat window resizes from its corner (drag, arrow keys, double-click to reset) and can be maximized |
+| **Settings** | Name, daily limit, deadline, your locked track, Start fresh (with track choice), **PrepTrack Pro** plans (₹77/month, ₹399/year via Razorpay) and, when signed in, your account |
 
-### Python & Django, with Java optional
+### The optional track
 
-Python & Django is the required language track. The original Java & Spring Boot day-wise
-lessons are kept as optional recommendations: the planner suggests one each day and the
-roadmap lists them, but they never count toward your daily budget, progress or schedule.
+Optional lessons work like your other tasks: open their details, keep notes, and tick them
+off on **any day**. They never move, never count toward your daily budget or progress, and
+can't be skipped or rescheduled. The optional weekly quiz can be taken and retaken like the
+main one; weak topics get optional revision lessons, and your schedule never changes.
 
 ### Interview question bank
 
 - **Interview reports (54):** curated questions from published FAANG candidate reports and
   company-tagged practice pages (GeeksforGeeks, Hello Interview, DataLemur). Each links to
-  its source and makes no frequency claim. Covers DSA, CS fundamentals, SQL, Python/Django,
-  system design, AI and behavioral rounds.
+  its source and makes no frequency claim.
 - **Company-tagged problems (about 2,800):** downloaded from the public community dataset
   [liquidslr/leetcode-company-wise-problems](https://github.com/liquidslr/leetcode-company-wise-problems)
   by `manage.py import_question_dataset`. The repository has no license file, so PrepTrack
-  never bundles it: each computer downloads it for personal study into `backend/.dataset/`
-  (git-ignored). LeetCode's public problem list is used to mark paid-only problems.
+  never bundles it: each server downloads it into `backend/.dataset/` (git-ignored).
 - **Expected score (0–100):** a recency-weighted frequency per company. Appearances in the
   last 30 days count ×4, 3 months ×3, 6 months ×2 and all time ×1, divided by 10.
-- Daily and weekly picks are deterministic. Ticking a question never reshuffles them.
+- Questions are language-neutral, so Java learners see them under the matching Java topics.
+  Daily and weekly picks are deterministic. Ticking a question never reshuffles them.
 
 ```bash
 backend/.venv/bin/python backend/manage.py import_question_dataset            # download / refresh now
 backend/.venv/bin/python backend/manage.py import_question_dataset --if-missing
 ```
 
-### PrepTrack AI: two modes
+### PrepTrack AI
 
-Open the AI button → **Settings** and pick one:
+Open the AI button → **Settings** and choose a provider:
 
-1. **Local (Ollama)** — free, private and offline. Install [Ollama](https://ollama.com/download),
-   then run `ollama pull qwen2.5:3b` (or any installed chat model; pick it in Settings).
-   PrepTrack only talks to Ollama at `127.0.0.1:11434` and refuses cloud models.
-2. **Your API key** — Google Gemini, Groq or OpenRouter (all have free tiers), OpenAI or
-   Anthropic Claude. Paste a key, save, and *Test connection* checks it and picks a current
-   model (or type a model ID yourself).
+1. **FreeLLMAPI (default, free).** A self-hosted, open-source router that combines the free
+   tiers of many providers behind **one unified key**. Install it with its
+   [official guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md)
+   (Docker one-liner or desktop app), add your provider keys in its dashboard, then paste the
+   unified key (`freellmapi-…`) and its URL (default `http://localhost:3001/v1`) into
+   PrepTrack. The **Model** list starts with **Auto modes**: `auto` (your fallback chain),
+   `auto:smart`, `auto:fast`, `auto:reliable`, `auto:balanced`, `auto:cheap` and `fusion`;
+   *Find models* adds the models your router can serve right now. Each answer shows which
+   model FreeLLMAPI routed it to.
+2. **A provider key:** Google Gemini, Groq or OpenRouter (free tiers), OpenAI or Anthropic
+   Claude. *Test connection* checks the key and picks a current model.
 
 How keys are handled:
 
-- The key is saved only in `backend/.ai_settings.json` with owner-only permissions
-  (git-ignored) and is never sent back to the browser; the UI shows its last four characters.
-  You can remove it any time. Alternatively set `PREPTRACK_AI_API_KEY` and
-  `PREPTRACK_AI_PROVIDER` (`gemini`, `groq`, `openrouter`, `openai` or `anthropic`).
-- The server sends a saved key only to that provider's fixed HTTPS endpoint, with
-  certificate verification. Each question sends your question, the last few chat turns and
-  matching roadmap topic summaries; your plan, progress and notes are never sent.
+- Keys are encrypted in the database (Fernet) and never sent back to the browser; the UI
+  shows the last four characters. In local mode you can also set `PREPTRACK_AI_API_KEY` and
+  `PREPTRACK_AI_PROVIDER`.
+- Built-in providers are fixed HTTPS hosts with certificate verification. The FreeLLMAPI URL
+  is checked before every call: PrepTrack connects only to the address it vetted, never
+  follows redirects and refuses link-local/metadata addresses. In multi-user mode it only
+  connects to public `https://` addresses (a hosted PrepTrack can't reach your laptop's
+  `localhost`).
+- Each question sends your question, the last few chat turns and matching roadmap topic
+  summaries; your plan, progress and notes are never sent.
 
 ## How the smart scheduler works
 
@@ -112,23 +133,57 @@ How keys are handled:
 4. **The deadline never moves.** Work that can't fit is flagged instead, and comes back when
    there is room again.
 
-Daily assignments, weekly interview sets and optional Java lessons are extra practice:
-they never change the budget or the schedule.
+Daily assignments, weekly interview sets and the optional track are extra practice: they
+never change the budget or the schedule.
+
+## Multi-user mode (Supabase Auth + Postgres)
+
+Set these environment variables (see [`.env.example`](.env.example)); without them
+PrepTrack stays in local mode:
+
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Turns on sign-in (email + password, sign-up, password reset) with Supabase Auth |
+| `SUPABASE_JWT_SECRET` | Only for projects that still use the legacy HS256 secret; signing-key projects are verified through their JWKS |
+| `DJANGO_SECRET_KEY` | Required in multi-user mode, the same on every server |
+| `DATABASE_URL` | Postgres, e.g. Supabase's transaction pooler (`sslmode=require`) |
+| `PREPTRACK_ALLOWED_HOSTS`, `PREPTRACK_TRUSTED_ORIGINS` | The public host name(s) and HTTPS origin(s) |
+| `PREPTRACK_ENCRYPTION_KEY` | Optional Fernet key for saved AI keys |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Turns on Pro checkout |
+
+Every API request must carry a valid Supabase access token (signature, expiry, audience and
+issuer are verified); each learner only ever reaches their own plan, tasks, quizzes, notes,
+AI settings and payments. In Supabase, add your site URL under *Authentication → URL
+Configuration* so confirmation and password-reset links come back to PrepTrack. Run
+`manage.py migrate` against the new database once before starting.
+
+### Paid plans (Razorpay)
+
+Settings shows **Monthly ₹77** (30 days) and **Yearly ₹399** (365 days). The server creates a
+Razorpay order for the fixed price, Razorpay Checkout takes the payment, and the server
+verifies Razorpay's signature before extending access (renewals add time after the current
+end date). Point a Razorpay webhook at `/api/billing/webhook/` for the `order.paid` and
+`payment.captured` events as a second, independent confirmation. Without keys the plans are
+shown but checkout stays off.
 
 ## Your data
 
-- Plan and progress: `backend/db.sqlite3`. Copy that file to back up.
-- AI settings and an optional API key: `backend/.ai_settings.json`.
-- Downloaded question dataset: `backend/.dataset/company_questions.json`.
-- `backend/.secret_key` is Django's signing key, generated on first run. Keep it private.
+- Local mode: plan and progress in `backend/db.sqlite3` (copy it to back up), the question
+  dataset in `backend/.dataset/`, and Django's signing key in `backend/.secret_key` (keep it
+  private; saved AI keys are encrypted with a key derived from it).
+- Multi-user mode: everything lives in your Postgres database.
+- Upgrading from an older version keeps your plan and progress: it becomes the local
+  learner's Python plan. `backend/.ai_settings.json` from older versions is no longer used
+  and can be deleted.
 
 ## Security
 
-The app has no login because it's single-user and bound to `127.0.0.1`. Every write
-request must pass Django's CSRF check and send JSON, unknown `Host` headers are rejected
-(DNS-rebinding protection), and pages are served with a strict Content-Security-Policy.
-Don't change the bind address to `0.0.0.0` or expose the port: anyone who could reach it
-could read and change your plan and use your saved AI key.
+Local mode has no login because it's single-user and bound to `127.0.0.1`; it refuses to
+start if `PREPTRACK_ALLOWED_HOSTS` names any other host. Every write must pass Django's CSRF
+check and send JSON, unknown `Host` headers are rejected (DNS-rebinding protection), and
+pages are served with a strict Content-Security-Policy. Don't change the bind address to
+`0.0.0.0` or expose the port in local mode: anyone who could reach it could read and change
+your plan and use your saved AI key. To serve other people, use multi-user mode behind HTTPS.
 
 ## Development
 
@@ -140,16 +195,18 @@ could read and change your plan and use your saved AI key.
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python manage.py test planner   # 66 backend tests (no network, no model, no API key)
-PREPTRACK_BROWSER_TESTS=1 .venv/bin/python manage.py test planner.tests.test_tutor_browser   # tutor in Chrome
-cd .. && ./e2e/run-e2e.sh                                # 23-step browser test in your Chrome
+cd backend && .venv/bin/python manage.py test planner   # 97 backend tests (no network, no API key)
+DATABASE_URL=postgresql://user@127.0.0.1:5432/db .venv/bin/python manage.py test planner   # same suite on Postgres
+PREPTRACK_BROWSER_TESTS=1 .venv/bin/python manage.py test planner.tests.test_tutor_browser   # PrepTrack AI in Chrome
+cd .. && ./e2e/run-e2e.sh                                # 24-step browser test in your Chrome
 backend/.venv/bin/python e2e/check_leetcode.py           # verifies curriculum LeetCode links are free
 ./e2e/check-links.sh                                     # HTTP status of every other link
 ```
 
-Tests use throwaway databases, temporary AI settings and a small synthetic question set
-(`e2e/fixtures/`), so your real data, key and dataset are never touched. Browser tests drive
-your installed Google Chrome and save screenshots to `frontend/e2e/screenshots/`.
+Tests use throwaway databases, a fake FreeLLMAPI router on `127.0.0.1` and a small synthetic
+question set (`e2e/fixtures/`), so your real data, keys and dataset are never touched.
+Browser tests drive your installed Google Chrome and save screenshots to
+`frontend/e2e/screenshots/`.
 
 ## Project layout
 
@@ -157,14 +214,17 @@ your installed Google Chrome and save screenshots to `frontend/e2e/screenshots/`
 preptrack/
 ├── start.sh / dev.sh                 one-command local start / dev mode (macOS, Linux)
 ├── start.cmd / dev.cmd (+ .ps1)      the same for Windows
+├── .env.example                      every setting for multi-user mode, AI and payments
 ├── backend/
-│   ├── preptrack/settings.py         loopback-only, CSRF-enforced, SQLite (WAL)
+│   ├── preptrack/settings.py         local (loopback, CSRF) or multi-user (Supabase, Postgres) mode
 │   └── planner/
-│       ├── data/                     curriculum, Python track, GFG readings, quiz and interview banks
+│       ├── auth.py, tenancy.py       sign-in check and per-learner data scoping
+│       ├── data/                     both stacks' curriculum, Java references, videos, quiz and interview banks
 │       ├── services/scheduler.py     daily limits, missed-task rescheduling, pull-forward
 │       ├── services/question_catalog.py  question bank, expected scores, daily/weekly picks
-│       ├── services/practice.py      daily assignments, weekly interview sets, optional Java
-│       ├── services/tutor.py         PrepTrack AI (Ollama or API key), ai_config.py settings
+│       ├── services/practice.py      daily assignments, weekly interview sets, optional track
+│       ├── services/tutor.py         PrepTrack AI (FreeLLMAPI or provider key), ai_config.py settings
+│       ├── services/billing.py       Razorpay orders, signature checks and Pro access
 │       ├── management/commands/      seed_demo, import_question_dataset
 │       └── tests/                    backend test suite
 ├── frontend/src/                     React app (pages, components, charts)

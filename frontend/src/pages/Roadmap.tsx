@@ -1,17 +1,18 @@
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import { ArrowRight, BookMarked, BookOpen, Check, ExternalLink, Locate, Map as MapIcon, Target } from "lucide-react";
+import { ArrowRight, BookMarked, BookOpen, Check, CirclePlay, ExternalLink, Locate, Map as MapIcon, Target } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
 import { Sheet } from "../components/overlay";
-import { OptionalLessonRow } from "../components/questions";
 import { TaskItem } from "../components/tasks";
 import { TrackChip, TrackIcon } from "../components/TrackIcon";
 import { Badge, Button, Card, ErrorState, FadeIn, PageHeader, PageSkeleton, ProgressBar, ProgressRing } from "../components/ui";
 import { fmtDate, fmtHours, plural } from "../lib/format";
 import { useRoadmap, useTopic } from "../lib/queries";
-import type { RoadmapMonth, RoadmapWeek, TopicProgress, Track, TrackSlug } from "../lib/types";
+import type { RoadmapMonth, RoadmapWeek, Stack, TopicProgress, Track, TrackSlug } from "../lib/types";
+
+const STACK_LABEL: Record<Stack, string> = { python: "Python & Django", java: "Java & Spring Boot" };
 
 type Filter = TrackSlug | "all";
 
@@ -69,7 +70,7 @@ function TopicPill({ topic, onOpen }: { topic: TopicProgress; onOpen: () => void
   );
 }
 
-function TopicSheet({ id, onClose }: { id: number | null; onClose: () => void }) {
+function TopicSheet({ id, onClose, stack }: { id: number | null; onClose: () => void; stack: Stack }) {
   const { data: topic, isLoading } = useTopic(id);
   const links = topic ? [...topic.resources, ...topic.practice_links].filter((link, i, all) => all.findIndex((l) => l.url === link.url) === i) : [];
   return (
@@ -98,40 +99,60 @@ function TopicSheet({ id, onClose }: { id: number | null; onClose: () => void })
                 </p>
                 <p className="mt-1">
                   {topic.optional
-                    ? "Recommended alongside the Python & Django track. Ticking these never changes your schedule."
+                    ? `Recommended alongside your ${STACK_LABEL[stack]} track. Ticking these never changes your schedule.`
                     : `${topic.question_count} quiz questions in the bank${topic.quiz_accuracy !== null ? ` · your accuracy ${topic.quiz_accuracy}%` : ""}`}
                 </p>
+                {topic.optional && (
+                  <p className="mt-1">
+                    {topic.question_count} optional quiz questions{topic.quiz_accuracy !== null ? ` · your accuracy ${topic.quiz_accuracy}%` : ""}
+                  </p>
+                )}
               </div>
             </div>
-            {!topic.optional && (
-              <Link
-                to={`/questions?view=topic&topic=${encodeURIComponent(topic.slug)}`}
-                onClick={onClose}
-                className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-ink-900 px-4 py-3 text-[13px] font-medium text-sand-50 transition hover:bg-ink-800"
-              >
-                <span className="flex items-center gap-2">
-                  <BookMarked className="size-4 text-accent-soft" /> Previously asked FAANG questions on this topic
-                </span>
-                <ArrowRight className="size-4" />
-              </Link>
-            )}
+            <Link
+              to={`/questions?view=topic&topic=${encodeURIComponent(topic.slug)}`}
+              onClick={onClose}
+              className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-ink-900 px-4 py-3 text-[13px] font-medium text-sand-50 transition hover:bg-ink-800"
+            >
+              <span className="flex items-center gap-2">
+                <BookMarked className="size-4 text-accent-soft" /> Previously asked FAANG questions on this topic
+              </span>
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
           <div>
             <div className="label-caps mb-2">{topic.optional ? "Optional lessons" : "Tasks"}</div>
-            {topic.optional ? (
-              <ul className="-mx-1 space-y-0.5">
-                {topic.tasks.map((task) => (
-                  <OptionalLessonRow key={task.id} lesson={{ id: task.id, title: task.title, minutes: task.estimated_minutes, done: task.status === "completed", links: task.links, gfg_url: null }} />
-                ))}
-              </ul>
-            ) : (
-              <div className="-mx-2 space-y-0.5">
-                {topic.tasks.map((task) => (
-                  <TaskItem key={task.id} task={task} today={topic.today} variant={task.scheduled_date === topic.today ? "today" : "list"} showDate compact />
+            <div className="-mx-2 space-y-0.5">
+              {topic.tasks.map((task) => (
+                <TaskItem key={task.id} task={task} today={topic.today} variant={task.optional || task.scheduled_date === topic.today ? "today" : "list"} showDate compact />
+              ))}
+            </div>
+          </div>
+          {topic.videos.length > 0 && (
+            <div>
+              <div className="label-caps mb-2">Video lessons</div>
+              <div className="space-y-1.5">
+                {topic.videos.map((video) => (
+                  <a
+                    key={video.url}
+                    href={video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 text-[13px] ring-1 ring-sand-200 transition hover:ring-sand-400"
+                  >
+                    <span className="flex min-w-0 items-start gap-2.5">
+                      <CirclePlay className="mt-0.5 size-4 shrink-0 text-brick" />
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-ink-900">{video.title}</span>
+                        <span className="text-[11.5px] text-ink-500">{video.channel} · YouTube</span>
+                      </span>
+                    </span>
+                    <ExternalLink className="size-4 shrink-0 text-ink-400" />
+                  </a>
                 ))}
               </div>
-            )}
-          </div>
+            </div>
+          )}
           {links.length > 0 && (
             <div>
               <div className="label-caps mb-2">Free resources & practice</div>
@@ -198,7 +219,7 @@ export default function Roadmap() {
           </>
         }
         title="From fundamentals to offer-ready"
-        subtitle={`26 weeks of pattern-wise DSA, CS fundamentals, Python & Django, LLD/HLD, AI agents and interview prep, with Java & Spring Boot as an optional extra · ${fmtDate(data.plan.start_date, "MMM d")} → ${fmtDate(data.plan.deadline, "MMM d, yyyy")}`}
+        subtitle={`26 weeks of pattern-wise DSA, CS fundamentals, ${STACK_LABEL[data.plan.stack]}, LLD/HLD, AI agents and interview prep, with ${STACK_LABEL[data.plan.optional_stack]} as an optional extra · ${fmtDate(data.plan.start_date, "MMM d")} → ${fmtDate(data.plan.deadline, "MMM d, yyyy")}`}
         actions={
           target !== undefined && (
             <Button variant="primary" icon={<Locate className="size-4" />} onClick={() => jump(`week-${target}`)}>
@@ -373,7 +394,7 @@ export default function Roadmap() {
           </section>
         ))}
       </div>
-      <TopicSheet id={topicId} onClose={() => setTopicId(null)} />
+      <TopicSheet id={topicId} onClose={() => setTopicId(null)} stack={data.plan.stack} />
     </div>
   );
 }

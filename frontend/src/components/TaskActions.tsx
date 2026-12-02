@@ -3,6 +3,7 @@ import {
   ArrowRight,
   CalendarClock,
   CheckCircle2,
+  CirclePlay,
   ClipboardCheck,
   Clock,
   ExternalLink,
@@ -148,9 +149,9 @@ export function TaskActionsProvider({ children }: { children: ReactNode }) {
           </>
         }
       />
-      <MoveDateModal task={picking} today={today} deadline={meta?.plan.deadline ?? today} onClose={() => setPicking(null)} onMove={(task, date) => move(task, date)} loading={moveTask.isPending} />
+      <MoveDateModal task={picking} today={today} deadline={meta?.plan?.deadline ?? today} onClose={() => setPicking(null)} onMove={(task, date) => move(task, date)} loading={moveTask.isPending} />
       <BudgetModal mode={budgetMode} onClose={() => setBudgetMode(null)} onModeChange={setBudgetMode} />
-      <AddTaskModal date={adding} today={today} deadline={meta?.plan.deadline ?? today} onClose={() => setAdding(null)} />
+      <AddTaskModal date={adding} today={today} deadline={meta?.plan?.deadline ?? today} onClose={() => setAdding(null)} />
     </Ctx.Provider>
   );
 }
@@ -241,7 +242,7 @@ function BudgetModal({
   const [extra, setExtra] = useState(60);
   const [pull, setPull] = useState(true);
   const [lighter, setLighter] = useState(90);
-  const limit = meta?.plan.daily_limit ?? 180;
+  const limit = meta?.plan?.daily_limit ?? 180;
 
   const done = (budget: Budget, verb: string) => {
     const moved = budget.pulled ?? [];
@@ -471,6 +472,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
     }
   }, [task]);
 
+  const optional = !!task?.optional;
   const pending = task?.status === "pending";
   const done = task?.status === "completed";
 
@@ -491,18 +493,19 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
               {task.status === "skipped" && <Badge>Skipped</Badge>}
               {task.missed_count > 0 && <Badge tone="brick">Missed {task.missed_count}×</Badge>}
               {task.is_revision && <Badge tone="plum">From your quiz</Badge>}
+              {optional && <Badge tone="slate">Optional · not counted in your plan</Badge>}
             </div>
             <h2 className="mt-3 font-display text-[24px] leading-tight font-medium tracking-tight">{task.title}</h2>
             {task.topic && <p className="mt-1 text-[13px] text-ink-500">{task.topic.name} · Week {task.topic.week}</p>}
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {pending && task.scheduled_date === today && (
+            {pending && (optional || task.scheduled_date === today) && (
               <Button variant="primary" icon={<CheckCircle2 className="size-4" />} loading={mutate.isPending} onClick={() => mutate.mutate({ task, action: "complete", actual })}>
                 Mark complete
               </Button>
             )}
-            {pending && task.scheduled_date !== today && (
+            {pending && !optional && task.scheduled_date !== today && (
               <Button variant="primary" icon={<ArrowRight className="size-4" />} onClick={() => actions.doToday(task)}>
                 Do it today
               </Button>
@@ -519,7 +522,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
                 Open quiz
               </Button>
             )}
-            {pending && (
+            {pending && !optional && (
               <Button icon={<CalendarClock className="size-4" />} onClick={() => actions.pickDate(task)}>
                 Move
               </Button>
@@ -529,7 +532,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
                 Mark not done
               </Button>
             )}
-            {pending && (
+            {pending && !optional && (
               <Button variant="ghost" icon={<SkipForward className="size-4" />} onClick={() => mutate.mutate({ task, action: "skip" })}>
                 Skip
               </Button>
@@ -542,7 +545,11 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
           </div>
 
           <div className="rounded-2xl bg-white p-4 ring-1 ring-sand-200">
-            <KeyValue label="Scheduled" value={task.status === "pending" ? relativeDay(task.scheduled_date, today) : fmtDate(task.scheduled_date)} />
+            {optional ? (
+              <KeyValue label="Plan day" value={`${fmtDate(task.planned_date)} · do it any day`} />
+            ) : (
+              <KeyValue label="Scheduled" value={task.status === "pending" ? relativeDay(task.scheduled_date, today) : fmtDate(task.scheduled_date)} />
+            )}
             <KeyValue label="Originally planned" value={fmtDate(task.planned_date)} className="border-t border-sand-100" />
             <KeyValue label="Estimated time" value={fmtMinutes(task.estimated_minutes)} className="border-t border-sand-100" />
             {done && <KeyValue label="Time spent" value={fmtMinutes(task.actual_minutes)} className="border-t border-sand-100" />}
@@ -550,6 +557,32 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
           </div>
 
           {task.description && <p className="text-[13.5px] leading-relaxed whitespace-pre-line text-ink-700">{task.description}</p>}
+
+          {task.topic?.videos && task.topic.videos.length > 0 && (
+            <div>
+              <div className="label-caps mb-2">Video lessons · {task.topic.name}</div>
+              <div className="space-y-1.5">
+                {task.topic.videos.map((video) => (
+                  <a
+                    key={video.url}
+                    href={video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 text-[13px] ring-1 ring-sand-200 transition hover:ring-sand-400"
+                  >
+                    <span className="flex min-w-0 items-start gap-2.5">
+                      <CirclePlay className="mt-0.5 size-4 shrink-0 text-brick" />
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-ink-900">{video.title}</span>
+                        <span className="text-[11.5px] text-ink-500">{video.channel} · YouTube</span>
+                      </span>
+                    </span>
+                    <ExternalLink className="size-4 shrink-0 text-ink-400" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {task.links.length > 0 && (
             <div>
@@ -583,7 +616,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
                 <input type="number" min={1} max={600} className={inputClass} value={actual} onChange={(e) => setActual(Number(e.target.value) || 1)} />
               </Field>
             )}
-            {pending && (
+            {pending && !optional && (
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Estimate (min)">
                   <select className={inputClass} value={task.estimated_minutes} onChange={(e) => update.mutate({ id: task.id, estimated_minutes: Number(e.target.value) })}>

@@ -2,13 +2,15 @@ from datetime import date, timedelta
 
 from django.test import TestCase
 
+from planner.tests.base import ScopedTestCase
+
 from planner.models import AssessmentAttempt, Question, Task
 from planner.services import assessments, planning, scheduler
 
 START = date(2026, 1, 5)
 
 
-class AssessmentTestCase(TestCase):
+class AssessmentTestCase(ScopedTestCase):
     def setUp(self):
         self.settings = planning.build_plan(START)
         scheduler.sync(START, force=True)

@@ -137,7 +137,7 @@ function TopBar() {
     <header className="sticky top-0 z-20 hidden h-[68px] items-center justify-between gap-4 border-b border-sand-200/60 bg-canvas/75 px-8 backdrop-blur-xl lg:flex">
       <div className="min-w-0">
         <p className="text-[13px] text-ink-500">
-          {greeting()}, <span className="font-medium text-ink-800">{meta?.plan.display_name ?? ""}</span>
+          {greeting()}, <span className="font-medium text-ink-800">{meta?.plan?.display_name ?? ""}</span>
         </p>
         <p className="text-[12px] text-ink-400">{meta ? fmtDate(meta.today, "EEEE, MMMM d, yyyy") : ""}</p>
       </div>
@@ -275,7 +275,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 Study more
               </Button>
             </div>
-            {meta && (
+            {meta?.plan && (
               <p className="mt-4 text-center text-[11.5px] text-ink-500">
                 Week {meta.plan.current_week} of {meta.plan.total_weeks} · {meta.plan.days_left} days to your deadline
               </p>
@@ -290,7 +290,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 function DemoBanner() {
   const { data: meta } = useMeta();
   const [hidden, setHidden] = useState(() => sessionStorage.getItem("preptrack-demo-banner") === "hidden");
-  if (!meta?.plan.is_demo || hidden) return null;
+  if (!meta?.plan?.is_demo || hidden) return null;
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-900 px-4 py-3 text-[13px] text-sand-100 shadow-[var(--shadow-lift)]">
       <span>

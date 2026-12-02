@@ -2,6 +2,8 @@ from datetime import date, timedelta
 
 from django.test import TestCase
 
+from planner.tests.base import ScopedTestCase
+
 from planner.models import DayCapacity, DaySnapshot, PlanSettings, Task, TaskEvent
 from planner.services import planning, scheduler
 from planner.services.clock import daterange
@@ -15,7 +17,7 @@ def day_load(day: date, today: date) -> tuple[int, int]:
     return used + scheduler.scheduled_minutes(day), scheduler.capacity_for(settings, day)
 
 
-class SchedulerTestCase(TestCase):
+class SchedulerTestCase(ScopedTestCase):
     def setUp(self):
         self.settings = planning.build_plan(START)
         scheduler.sync(START, force=True)
@@ -171,7 +173,7 @@ class SchedulerTestCase(TestCase):
             self.assertLessEqual(load, 120)
 
 
-class DemoSeedTestCase(TestCase):
+class DemoSeedTestCase(ScopedTestCase):
     def test_demo_has_history_and_valid_schedule(self):
         today = date(2026, 3, 4)
         settings = planning.seed_demo(today)

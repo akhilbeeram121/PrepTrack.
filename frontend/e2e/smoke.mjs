@@ -133,7 +133,7 @@ await step("Planner: task details sheet opens with history", async () => {
   await page.keyboard.press("Escape");
 });
 
-await step("Planner: daily FAANG assignment, GFG links and optional Java", async () => {
+await step("Planner: daily FAANG assignment, GFG links, videos and the optional track", async () => {
   await page.goto(BASE + "/planner", { waitUntil: "networkidle" });
   const card = page.getByTestId("daily-assignment");
   await card.waitFor();
@@ -146,16 +146,30 @@ await step("Planner: daily FAANG assignment, GFG links and optional Java", async
   if ((await saved).status() !== 200) throw new Error("solving failed");
   await page.reload({ waitUntil: "networkidle" });
   await page.getByTestId("daily-assignment").getByRole("checkbox", { name: `Mark "${title}" as unsolved`, exact: true }).waitFor();
-  const optional = page.getByTestId("optional-java");
+  const optional = page.getByTestId("optional-track");
   await optional.waitFor();
+  await optional.getByText("Optional · not counted").first().waitFor();
+  await optional.getByTestId("optional-assignment").waitFor();
   const before = await page.getByText(/planned today/).first().textContent();
-  const done = api("/api/optional-java/");
-  await optional.getByRole("checkbox").first().click();
+  const done = api("/complete/");
+  await optional.getByRole("checkbox", { name: /^Complete optional lesson/ }).first().click();
   if ((await done).status() !== 200) throw new Error("optional lesson failed");
   await page.getByText("Optional lesson done").first().waitFor();
   await settle();
   const after = await page.getByText(/planned today/).first().textContent();
   if (before !== after) throw new Error(`optional work changed the budget: ${before} -> ${after}`);
+  await optional.getByRole("checkbox", { name: /^Mark optional lesson .* as not done$/ }).first().waitFor();
+  await optional.locator('[data-testid="task-item"]').first().getByRole("button", { name: /More actions/ }).click();
+  if (await page.getByRole("menuitem", { name: "Move to tomorrow" }).count()) throw new Error("optional lessons must not be movable");
+  await page.getByRole("menuitem", { name: "Details & notes" }).click();
+  await page.getByText(/do it any day/).waitFor();
+  await page.getByText(/^Video lessons ·/).waitFor();
+  await page.keyboard.press("Escape");
+  const videos = page.locator('[data-testid="task-item"]').getByRole("button", { name: /^Video lessons:/ }).first();
+  await videos.click();
+  const video = await page.getByRole("link", { name: /YouTube/ }).first().getAttribute("href");
+  if (!video.startsWith("https://www.youtube.com/watch?v=")) throw new Error(`video link ${video}`);
+  await page.keyboard.press("Escape");
   await card.scrollIntoViewIfNeeded();
   await shot("desktop-planner-assignment", false);
 });
@@ -196,11 +210,30 @@ await step("Assessments: weekly interview set (type 2)", async () => {
   await shot("desktop-interview-set", false);
 });
 
+await step("Assessments: optional quiz is taken like the main quiz", async () => {
+  await page.goto(BASE + "/assessments", { waitUntil: "networkidle" });
+  await page.getByTestId("optional-quiz-stats").waitFor();
+  await page.getByRole("link", { name: /Week 1 optional Java & Spring Boot quiz/ }).click();
+  await page.getByRole("tab", { name: /Optional · Java & Spring Boot/ }).waitFor();
+  await page.getByRole("heading", { name: "Optional · Java & Spring Boot" }).waitFor();
+  await page.getByRole("button", { name: /Start quiz|Retake this set/ }).click();
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole("radio").first().click();
+    const next = page.getByRole("button", { name: "Next" });
+    if (await next.count()) await next.click();
+  }
+  const submitted = api("/optional/submit/");
+  await page.getByRole("button", { name: "Submit quiz" }).click();
+  if ((await submitted).status() !== 201) throw new Error("optional quiz submit failed");
+  await page.getByText("Topic breakdown").waitFor();
+  await page.getByText(/Below 60% is weak and gets an optional revision lesson/).waitFor();
+});
+
 await step("No horizontal overflow on mobile pages", async () => {
   const probe = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const p = await probe.newPage();
   const bad = [];
-  for (const path of ["/", "/planner", "/roadmap", "/schedule", "/progress", "/assessments", "/assessments/4", "/assessments/4?set=interview", "/questions", "/settings"]) {
+  for (const path of ["/", "/planner", "/roadmap", "/schedule", "/progress", "/assessments", "/assessments/4", "/assessments/4?set=interview", "/assessments/4?track=optional", "/questions", "/settings"]) {
     await p.goto(BASE + path, { waitUntil: "networkidle" });
     await p.waitForTimeout(700);
     const width = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -232,7 +265,8 @@ await step("Roadmap: every track filter, optional Java and topic sheets", async 
   }
   await page.getByRole("button", { name: /Java Fundamentals & OOP in Java/ }).first().click();
   await page.getByText("Optional lessons", { exact: true }).waitFor();
-  await page.getByTestId("optional-lesson").first().waitFor();
+  await page.getByText("Optional · not counted", { exact: true }).first().waitFor();
+  await page.getByText("Video lessons", { exact: true }).waitFor();
   await page.keyboard.press("Escape");
   await filters.getByRole("button", { name: /^Python/ }).click();
   await page.getByRole("button", { name: /Python Fundamentals & Objects/ }).first().waitFor();
@@ -296,6 +330,11 @@ await step("Settings: rename and save", async () => {
   await page.getByRole("button", { name: "Save changes" }).click();
   if ((await res).status() !== 200) throw new Error("save failed");
   await page.getByText("Settings saved").waitFor();
+  await page.getByTestId("stack-lock").getByText("Python full stack").waitFor();
+  const plans = page.getByTestId("paid-plans");
+  await plans.getByText("₹77").waitFor();
+  await plans.getByText("₹399").waitFor();
+  if (!(await plans.getByRole("button", { name: /Choose monthly/ }).isDisabled())) throw new Error("checkout must stay off without Razorpay keys");
   await shot("desktop-settings", false);
 });
 
