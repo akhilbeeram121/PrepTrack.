@@ -252,6 +252,17 @@ CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", *_env_
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SAMESITE = "Lax"
 SECURE_REFERRER_POLICY = "same-origin"
+# Hosted (multi-user) mode runs behind the platform's HTTPS proxy: trust its scheme header,
+# redirect plain http, and mark cookies secure. Local mode stays plain http on loopback.
+if PREPTRACK_AUTH == "supabase":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SECURE_REDIRECT_EXEMPT = [r"^api/health/$"]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    USE_X_FORWARDED_HOST = False
 X_FRAME_OPTIONS = "DENY"
 
 # --------------------------------------------------------------------------- secrets for features

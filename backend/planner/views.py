@@ -116,6 +116,22 @@ def _account(request) -> dict:
 @api_view(["GET"])
 @authentication_classes([])
 @permission_classes([AllowAny])
+def health(request):
+    """Public liveness check for the hosting platform. Touches the database so a broken
+    connection shows up here instead of on a learner's first page."""
+    from django.db import connection
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("select 1")
+    except Exception:  # noqa: BLE001
+        return Response({"status": "degraded", "database": "unreachable"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+    return Response({"status": "ok"})
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
 def auth_config(request):
     """Public: how the web app signs in. The anon key is Supabase's public browser key."""
     supabase = django_settings.PREPTRACK_AUTH == "supabase"
