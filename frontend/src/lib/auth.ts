@@ -5,14 +5,32 @@ import type { AuthConfig } from "./types";
 
 export interface AuthInfo {
   mode: "local" | "supabase";
-  email: string | null;
+  username: string | null;
   signOut: () => Promise<void>;
+  /** Re-checks the password, then sets a new one (signed-in learners only). */
+  changePassword: (current: string, next: string) => Promise<void>;
 }
 
-export const AuthContext = createContext<AuthInfo>({ mode: "local", email: null, signOut: async () => {} });
+export const AuthContext = createContext<AuthInfo>({
+  mode: "local",
+  username: null,
+  signOut: async () => {},
+  changePassword: async () => {},
+});
 export const useAuth = () => useContext(AuthContext);
 
-let setup: Promise<{ config: AuthConfig; client: SupabaseClient | null }> | null = null;
+export type AuthSetup = { config: AuthConfig; client: SupabaseClient | null };
+let setup: Promise<AuthSetup> | null = null;
+
+/** Usernames are stored in Supabase Auth as <username>@<login domain>; no email is ever sent there. */
+export function loginEmail(config: AuthConfig, username: string): string {
+  return `${username.trim().toLowerCase()}@${config.login_domain}`;
+}
+
+export function usernameOf(email: string | undefined | null, metadata?: Record<string, unknown>): string | null {
+  if (typeof metadata?.username === "string") return metadata.username;
+  return email ? email.split("@")[0] : null;
+}
 
 /**
  * How this PrepTrack server signs learners in. The Supabase library is only downloaded
@@ -32,7 +50,7 @@ export function authSetup() {
     if (config.mode !== "supabase" || !config.supabase_url || !config.supabase_anon_key) return { config, client: null };
     const { createClient } = await import("@supabase/supabase-js");
     const client = createClient(config.supabase_url, config.supabase_anon_key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
     });
     return { config, client };
   })();

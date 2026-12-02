@@ -43,7 +43,8 @@ from .serializers import (
     task_dict,
     track_dict,
 )
-from . import tenancy
+from . import access, tenancy
+from .models import Account
 from .services import analytics, assessments, billing, clock, planning, practice, scheduler
 from .throttles import OnboardingThrottle
 
@@ -102,10 +103,13 @@ def spa_index(request):
 
 def _account(request) -> dict:
     user = request.user
+    account = Account.objects.filter(user=user).first()
     return {
         "mode": django_settings.PREPTRACK_AUTH,
-        "email": user.email or None,
+        "username": account.username if account else None,
+        "email": None if account else (user.email or None),
         "pro": billing.is_pro(user),
+        "access": access.status(user),
     }
 
 
@@ -119,6 +123,7 @@ def auth_config(request):
         "mode": django_settings.PREPTRACK_AUTH,
         "supabase_url": django_settings.SUPABASE_URL if supabase else None,
         "supabase_anon_key": django_settings.SUPABASE_ANON_KEY if supabase else None,
+        "login_domain": django_settings.PREPTRACK_LOGIN_DOMAIN if supabase else None,
     })
 
 

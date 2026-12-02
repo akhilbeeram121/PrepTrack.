@@ -1,9 +1,14 @@
 from django.urls import path
 
-from . import billing_views, practice_views, tutor_views, views
+from . import account_views, billing_views, practice_views, tutor_views, views
 
 urlpatterns = [
     path("auth/config/", views.auth_config),
+    path("auth/signup/", account_views.signup),
+    path("auth/questions/", account_views.questions),
+    path("auth/recovery/question/", account_views.recovery_question),
+    path("auth/recovery/reset/", account_views.recovery_reset),
+    path("account/security/", account_views.security),
     path("onboarding/", views.onboarding),
     path("billing/", billing_views.overview),
     path("billing/order/", billing_views.order),

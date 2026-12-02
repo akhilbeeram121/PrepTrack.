@@ -3,6 +3,14 @@
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 $Backend = Join-Path $Root "backend"
+# Sign-in (Supabase) and database settings, if this computer has a private .env.
+$EnvFile = Join-Path $Root ".env"
+if (Test-Path $EnvFile) {
+    foreach ($line in Get-Content $EnvFile) {
+        if ($line -match "^([A-Z_][A-Z0-9_]*)='(.*)'$") { Set-Item -Path "env:$($Matches[1])" -Value $Matches[2] }
+    }
+}
+$MigrateUrl = if ($env:MIGRATE_DATABASE_URL) { $env:MIGRATE_DATABASE_URL } else { $env:DATABASE_URL }
 $Py = Join-Path $Backend ".venv\Scripts\python.exe"
 if (-not (Test-Path $Py)) { throw "Run .\start.cmd once first to set up the Python environment." }
 
@@ -14,7 +22,9 @@ if (-not $env:PREPTRACK_TIMEZONE) {
 }
 
 Push-Location $Backend
+$AppUrl = $env:DATABASE_URL; if ($MigrateUrl) { $env:DATABASE_URL = $MigrateUrl }
 & $Py manage.py migrate --noinput | Out-Null
+if ($AppUrl) { $env:DATABASE_URL = $AppUrl } else { Remove-Item env:DATABASE_URL -ErrorAction SilentlyContinue }
 & $Py manage.py import_question_dataset --if-older-than 30
 if ($LASTEXITCODE -ne 0) { Write-Host "Couldn't download the company-tagged questions (offline?). Curated questions still work." }
 $env:PREPTRACK_DEBUG = "1"

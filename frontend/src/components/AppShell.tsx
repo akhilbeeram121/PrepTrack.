@@ -25,6 +25,7 @@ import { setTheme, useTheme } from "../lib/theme";
 import { useDashboard, useMeta } from "../lib/queries";
 import { OverlayRoot } from "./overlay";
 import { useTaskActions } from "./TaskActions";
+import { TrialBanner } from "./Trial";
 import { Button, ProgressBar } from "./ui";
 
 const NAV = [
@@ -329,6 +330,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <TopBar />
         <main className="mx-auto w-full max-w-[1320px] px-4 pt-5 pb-32 sm:px-6 lg:px-8 lg:pt-8 lg:pb-16">
           <DemoBanner />
+          <TrialBanner />
           {children}
         </main>
       </div>

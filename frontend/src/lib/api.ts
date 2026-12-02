@@ -84,6 +84,8 @@ async function request<T>(path: string, method = "GET", body?: unknown, retried 
     await fetchCsrf();
     return request<T>(path, method, body, true);
   }
+  // The free trial ended while the app was open: let the app show the plans screen.
+  if (res.status === 402) window.dispatchEvent(new Event("preptrack:payment-required"));
   if (!res.ok) throw new ApiError(messageFrom(data, res.status), res.status, data);
   return data as T;
 }

@@ -5,6 +5,7 @@ import { AppShell } from "./components/AppShell";
 import { AuthGate, Splash } from "./components/AuthGate";
 import PrepTrackAI from "./components/PrepTrackAI";
 import { TaskActionsProvider } from "./components/TaskActions";
+import { PaidRoute, usePaymentRequiredListener } from "./components/Trial";
 import { ButtonLink, Card, PageSkeleton } from "./components/ui";
 import { errorMessage, useMeta } from "./lib/queries";
 import Dashboard from "./pages/Dashboard";
@@ -58,20 +59,21 @@ export default function App() {
 }
 
 function PrepTrack() {
+  usePaymentRequiredListener();
   return (
     <TaskActionsProvider>
       <AppShell>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/planner" element={<Planner />} />
-            <Route path="/planner/:date" element={<Planner />} />
+            <Route path="/planner" element={<PaidRoute feature="The daily planner"><Planner /></PaidRoute>} />
+            <Route path="/planner/:date" element={<PaidRoute feature="The daily planner"><Planner /></PaidRoute>} />
             <Route path="/roadmap" element={<Roadmap />} />
-            <Route path="/schedule" element={<Schedule />} />
-            <Route path="/progress" element={<Progress />} />
-            <Route path="/assessments" element={<Assessments />} />
-            <Route path="/assessments/:week" element={<AssessmentDetail />} />
-            <Route path="/questions" element={<Questions />} />
+            <Route path="/schedule" element={<PaidRoute feature="The smart schedule"><Schedule /></PaidRoute>} />
+            <Route path="/progress" element={<PaidRoute feature="The progress tracker"><Progress /></PaidRoute>} />
+            <Route path="/assessments" element={<PaidRoute feature="Weekly assessments"><Assessments /></PaidRoute>} />
+            <Route path="/assessments/:week" element={<PaidRoute feature="Weekly assessments"><AssessmentDetail /></PaidRoute>} />
+            <Route path="/questions" element={<PaidRoute feature="The interview question bank"><Questions /></PaidRoute>} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

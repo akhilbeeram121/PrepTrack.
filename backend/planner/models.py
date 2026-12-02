@@ -425,3 +425,23 @@ class Payment(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-id"]
+
+
+class Account(models.Model):
+    """Username sign-in and the learner's own security question for password resets.
+
+    The answer is stored as a salted password hash, never in plain text. Repeated wrong
+    answers lock resets for this account for a while.
+    """
+
+    user = models.OneToOneField(django_settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="account")
+    username = models.CharField(max_length=30, unique=True)
+    security_question = models.CharField(max_length=200)
+    security_answer = models.CharField(max_length=128)
+    failed_attempts = models.PositiveSmallIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+        return self.username

@@ -114,7 +114,7 @@ export default function Onboarding({ meta }: { meta: Meta }) {
             </Button>
             {auth.mode === "supabase" && (
               <Button variant="ghost" className="ml-auto" icon={<LogOut className="size-4" />} onClick={() => void auth.signOut()}>
-                Sign out{auth.email ? ` (${auth.email})` : ""}
+                Sign out{auth.username ? ` (${auth.username})` : ""}
               </Button>
             )}
           </div>

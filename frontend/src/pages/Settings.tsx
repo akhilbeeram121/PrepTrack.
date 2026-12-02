@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import {
   BadgeCheck,
@@ -6,6 +6,7 @@ import {
   CreditCard,
   Crown,
   Database,
+  KeyRound,
   HardDrive,
   Lock,
   LogOut,
@@ -14,6 +15,7 @@ import {
   Save,
   Settings as SettingsIcon,
   ShieldAlert,
+  ShieldQuestion,
   ShieldCheck,
   Sparkles,
   Timer,
@@ -32,10 +34,115 @@ import { useAuth } from "../lib/auth";
 import { fmtDate, fmtMinutes } from "../lib/format";
 import { createOrder, errorMessage, useBilling, useMeta, useSettings } from "../lib/queries";
 import { CheckoutClosed, pay } from "../lib/razorpay";
-import type { BillingOverview, PlanSettings, Stack } from "../lib/types";
+import type { BillingOverview, PlanSettings, SecuritySettings, Stack } from "../lib/types";
+import { QuestionPicker, chosenQuestion } from "./SignIn";
 
 const STACK_NAME: Record<Stack, string> = { python: "Python full stack", java: "Java full stack" };
 const STACK_LABEL: Record<Stack, string> = { python: "Python & Django", java: "Java & Spring Boot" };
+
+function AccountCard() {
+  const auth = useAuth();
+  const client = useQueryClient();
+  const navigate = useNavigate();
+  const security = useQuery({ queryKey: ["account", "security"], queryFn: () => api.get<SecuritySettings>("/account/security/") });
+  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
+  const [sq, setSq] = useState({ password: "", question: "", custom: "", answer: "" });
+  const [editing, setEditing] = useState<"password" | "question" | null>(null);
+  const suggestions = security.data?.suggested_questions ?? [];
+  useEffect(() => {
+    if (!sq.question && suggestions.length) setSq((v) => ({ ...v, question: suggestions[0] }));
+  }, [suggestions, sq.question]);
+  const changePassword = useMutation({
+    mutationFn: async () => {
+      if (pw.next !== pw.confirm) throw new Error("The two new passwords don't match.");
+      await auth.changePassword(pw.current, pw.next);
+    },
+    onSuccess: () => {
+      setPw({ current: "", next: "", confirm: "" });
+      setEditing(null);
+      toast.success("Password changed");
+    },
+    onError: (e) => toast.error(errorMessage(e)),
+  });
+  const changeQuestion = useMutation({
+    mutationFn: () => api.patch<SecuritySettings>("/account/security/", {
+      current_password: sq.password, security_question: chosenQuestion(sq.question, sq.custom), security_answer: sq.answer,
+    }),
+    onSuccess: (next) => {
+      client.setQueryData(["account", "security"], next);
+      setSq({ password: "", question: suggestions[0] ?? "", custom: "", answer: "" });
+      setEditing(null);
+      toast.success("Security question updated");
+    },
+    onError: (e) => toast.error(errorMessage(e)),
+  });
+  return (
+    <Card className="p-5 sm:p-6" data-testid="account">
+      <CardHeader title="Account" subtitle={`Signed in as ${security.data?.username ?? auth.username ?? "you"}`} icon={<UserRound className="size-4" />} />
+      {security.data?.security_question && (
+        <p className="mt-3 text-[12.5px] text-ink-600">
+          <span className="font-medium text-ink-800">Security question:</span> {security.data.security_question}
+        </p>
+      )}
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button variant="secondary" icon={<LogOut className="size-4" />} onClick={() => {
+          // The next sign-in starts on the dashboard.
+          navigate("/", { replace: true });
+          void auth.signOut();
+        }}>
+          Sign out
+        </Button>
+        <Button variant="ghost" icon={<KeyRound className="size-4" />} onClick={() => setEditing(editing === "password" ? null : "password")}>
+          Change password
+        </Button>
+        {security.data?.username && (
+          <Button variant="ghost" icon={<ShieldQuestion className="size-4" />} onClick={() => setEditing(editing === "question" ? null : "question")}>
+            Change security question
+          </Button>
+        )}
+      </div>
+      {editing === "password" && (
+        <form className="mt-4 space-y-3 rounded-2xl bg-sand-50 p-4 ring-1 ring-sand-200" onSubmit={(e) => { e.preventDefault(); changePassword.mutate(); }}>
+          <Field label="Current password">
+            <input type="password" required autoComplete="current-password" maxLength={72} className={inputClass} value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} />
+          </Field>
+          <Field label="New password" hint="At least 8 characters.">
+            <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={inputClass} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} />
+          </Field>
+          <Field label="Confirm new password">
+            <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={inputClass} value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} />
+          </Field>
+          <Button type="submit" variant="primary" size="sm" loading={changePassword.isPending}>Save new password</Button>
+        </form>
+      )}
+      {editing === "question" && (
+        <form className="mt-4 space-y-3 rounded-2xl bg-sand-50 p-4 ring-1 ring-sand-200" onSubmit={(e) => { e.preventDefault(); changeQuestion.mutate(); }}>
+          <QuestionPicker suggestions={suggestions} question={sq.question} setQuestion={(question) => setSq({ ...sq, question })}
+            custom={sq.custom} setCustom={(custom) => setSq({ ...sq, custom })} />
+          <Field label="Your answer" hint="Not case-sensitive.">
+            <input aria-label="Your answer" required minLength={2} maxLength={100} autoComplete="off" className={inputClass} value={sq.answer} onChange={(e) => setSq({ ...sq, answer: e.target.value })} />
+          </Field>
+          <Field label="Current password">
+            <input type="password" required autoComplete="current-password" maxLength={72} className={inputClass} value={sq.password} onChange={(e) => setSq({ ...sq, password: e.target.value })} />
+          </Field>
+          <Button type="submit" variant="primary" size="sm" loading={changeQuestion.isPending}>Save security question</Button>
+        </form>
+      )}
+    </Card>
+  );
+}
+
+function TrialStatus() {
+  const { data: meta } = useMeta();
+  const access = meta?.account.access;
+  if (!access || access.status === "local") return null;
+  const text =
+    access.status === "pro" ? "You have PrepTrack Pro."
+      : access.status === "trial" ? `Free trial: ${access.days_left} day${access.days_left === 1 ? "" : "s"} left${access.trial_ends_at ? ` (ends ${fmtDate(access.trial_ends_at, "MMM d, yyyy")})` : ""}.`
+        : access.locked ? "Your free trial has ended. Choose a plan to unlock the planner, progress, assessments, interview questions and PrepTrack AI."
+          : "Your free trial has ended. Everything stays unlocked until paid plans open.";
+  return <p className="mt-3 text-[13px] font-medium text-ink-800" data-testid="trial-status">{text}</p>;
+}
 
 function ProPlans() {
   const client = useQueryClient();
@@ -125,6 +232,10 @@ export default function SettingsPage() {
 
   useEffect(() => {
     if (data) setForm({ display_name: data.display_name, daily_limit_minutes: data.daily_limit_minutes, deadline: data.deadline });
+  }, [data]);
+
+  useEffect(() => {
+    if (data && window.location.hash === "#plans") document.getElementById("plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [data]);
 
   const save = useMutation({
@@ -246,7 +357,9 @@ export default function SettingsPage() {
           </FadeIn>
           <FadeIn delay={0.04}>
             <Card className="p-5 sm:p-6">
-              <CardHeader title="PrepTrack Pro" subtitle="Two simple plans, paid once per period." icon={<Crown className="size-4" />} action={meta?.account.pro ? <Badge tone="sage">Pro</Badge> : undefined} />
+              <div id="plans" className="scroll-mt-24" />
+              <CardHeader title="PrepTrack Pro" subtitle="7 days free, then two simple plans paid once per period." icon={<Crown className="size-4" />} action={meta?.account.pro ? <Badge tone="sage">Pro</Badge> : undefined} />
+              <TrialStatus />
               <ProPlans />
             </Card>
           </FadeIn>
@@ -255,12 +368,7 @@ export default function SettingsPage() {
         <div className="space-y-5 lg:col-span-5">
           {hosted && (
             <FadeIn delay={0.02}>
-              <Card className="p-5 sm:p-6">
-                <CardHeader title="Account" subtitle={meta?.account.email ?? auth.email ?? "Signed in"} icon={<UserRound className="size-4" />} />
-                <Button className="mt-4" variant="secondary" icon={<LogOut className="size-4" />} onClick={() => void auth.signOut()}>
-                  Sign out
-                </Button>
-              </Card>
+              <AccountCard />
             </FadeIn>
           )}
           <FadeIn delay={0.05}>

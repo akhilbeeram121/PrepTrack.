@@ -50,6 +50,12 @@ SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "").strip()
 # Only for projects that still sign tokens with the legacy shared secret (HS256).
 # Projects with asymmetric signing keys are verified through their public JWKS.
 SUPABASE_JWT_SECRET = os.environ.get("SUPABASE_JWT_SECRET", "").strip()
+# Server-only admin key: creates username accounts and resets passwords after a correct
+# security answer. Never sent to the browser.
+SUPABASE_SECRET_KEY = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
+# Learners sign in with a username; Supabase Auth stores it as <username>@<this domain>.
+# ".invalid" is reserved (RFC 2606), so no email can ever be delivered to these addresses.
+PREPTRACK_LOGIN_DOMAIN = "users.preptrack.invalid"
 PREPTRACK_AUTH = "supabase" if SUPABASE_URL else "local"
 if PREPTRACK_AUTH == "supabase":
     _parts = urlsplit(SUPABASE_URL)
@@ -235,10 +241,10 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_AUTHENTICATION_CLASSES": ["planner.auth.MemberAuthentication"],
     # Fail closed: every endpoint needs a verified learner unless it opts out explicitly.
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated", "planner.access.PaidFeature"],
     "UNAUTHENTICATED_USER": None,
     "EXCEPTION_HANDLER": "planner.exceptions.exception_handler",
-    "DEFAULT_THROTTLE_RATES": {"tutor": "20/min", "billing": "20/min", "onboarding": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"tutor": "20/min", "billing": "20/min", "onboarding": "10/min", "auth": "10/min"},
 }
 
 # The Vite dev server (npm run dev) proxies /api to Django from these origins.
@@ -256,6 +262,11 @@ PREPTRACK_ENCRYPTION_KEY = os.environ.get("PREPTRACK_ENCRYPTION_KEY", "").strip(
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "").strip()
 RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "").strip()
 RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "").strip()
+# Paid-feature lock after the 7-day trial: "auto" turns it on once Razorpay is configured
+# (learners can then pay); "on" / "off" force it, e.g. to preview the locked screens.
+PREPTRACK_PAYWALL = os.environ.get("PREPTRACK_PAYWALL", "auto").strip().lower()
+if PREPTRACK_PAYWALL not in ("auto", "on", "off"):
+    raise ImproperlyConfigured("PREPTRACK_PAYWALL must be auto, on or off.")
 
 LOGGING = {
     "version": 1,

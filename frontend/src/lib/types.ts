@@ -113,10 +113,23 @@ export interface StackChoice {
   label: string;
 }
 
+export interface Access {
+  /** local: single-learner mode, always free. */
+  status: "local" | "trial" | "expired" | "pro";
+  trial_days: number;
+  trial_ends_at: string | null;
+  days_left: number | null;
+  /** The paid-feature lock is switched on (Razorpay checkout works). */
+  enforced: boolean;
+  locked: boolean;
+}
+
 export interface Account {
   mode: "local" | "supabase";
+  username: string | null;
   email: string | null;
   pro: boolean;
+  access: Access;
 }
 
 export interface Meta {
@@ -745,6 +758,13 @@ export interface AuthConfig {
   mode: "local" | "supabase";
   supabase_url: string | null;
   supabase_anon_key: string | null;
+  login_domain: string | null;
+}
+
+export interface SecuritySettings {
+  username: string | null;
+  security_question: string | null;
+  suggested_questions: string[];
 }
 
 export interface BillingPlan {

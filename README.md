@@ -66,7 +66,7 @@ three weeks of realistic history instead.
 | **Weekly Assessments** | Per week: **Type 1**, a concept quiz from the topics you covered (weak topics get revision tasks), and **Type 2**, an interview set of previously asked and highly expected FAANG questions. The optional track has its own 6-question quiz and interview set |
 | **Interview Questions** | The question bank: sort **company-wise** (Amazon, Apple, Google, Meta, Netflix), **topic-wise**, by **expected score** or difficulty; filter by topic, category, difficulty, solved state, source and free problems; tick questions as solved and keep solution notes |
 | **PrepTrack AI** | A movable tutor button: ask doubts with worked examples and find extended free links. The chat window resizes from its corner (drag, arrow keys, double-click to reset) and can be maximized |
-| **Settings** | Name, daily limit, deadline, your locked track, Start fresh (with track choice), **PrepTrack Pro** plans (₹77/month, ₹399/year via Razorpay) and, when signed in, your account |
+| **Settings** | Name, daily limit, deadline, your locked track, Start fresh (with track choice), **PrepTrack Pro** plans (7-day free trial, then ₹77/month or ₹399/year via Razorpay) and, when signed in, your account: sign out, change password, change security question |
 
 ### The optional track
 
@@ -143,19 +143,58 @@ PrepTrack stays in local mode:
 
 | Variable | Purpose |
 | --- | --- |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Turns on sign-in (email + password, sign-up, password reset) with Supabase Auth |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Turns on sign-in (username + password) with Supabase Auth |
+| `SUPABASE_SECRET_KEY` | Server-only; lets PrepTrack create accounts and reset passwords |
 | `SUPABASE_JWT_SECRET` | Only for projects that still use the legacy HS256 secret; signing-key projects are verified through their JWKS |
 | `DJANGO_SECRET_KEY` | Required in multi-user mode, the same on every server |
 | `DATABASE_URL` | Postgres, e.g. Supabase's transaction pooler (`sslmode=require`) |
 | `PREPTRACK_ALLOWED_HOSTS`, `PREPTRACK_TRUSTED_ORIGINS` | The public host name(s) and HTTPS origin(s) |
 | `PREPTRACK_ENCRYPTION_KEY` | Optional Fernet key for saved AI keys |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Turns on Pro checkout |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Turns on Pro checkout (and, with it, the paid-feature lock) |
+| `PREPTRACK_PAYWALL` | `auto` (default): lock paid features after the trial once checkout works; `on` / `off` to force it |
 
 Every API request must carry a valid Supabase access token (signature, expiry, audience and
 issuer are verified); each learner only ever reaches their own plan, tasks, quizzes, notes,
-AI settings and payments. In Supabase, add your site URL under *Authentication → URL
-Configuration* so confirmation and password-reset links come back to PrepTrack. Run
-`manage.py migrate` against the new database once before starting.
+AI settings and payments. Run `manage.py migrate` against the new database once before
+starting. `start.sh` / `start.cmd` load a `.env` in the project folder automatically.
+
+### Accounts: username, password and a security question
+
+Learners sign up with a **username and password** (no email yet) and pick a **security
+question** of their own; the answer is stored as a salted hash. *Forgot password?* on the
+sign-in page shows the question and sets a new password after a correct answer (five wrong
+answers lock resets for 15 minutes; sign-up and recovery are rate-limited per IP). Signed-in
+learners change their password or question from Settings → Account, which also has **Sign
+out**. Supabase Auth stores each account as `<username>@users.preptrack.invalid`, a reserved
+domain that can never receive mail, and direct sign-ups to Supabase are disabled so every
+account goes through PrepTrack's form.
+
+### Free trial and PrepTrack Pro
+
+Every account gets **7 days free**. After that, the daily planner, smart schedule, progress
+tracker, weekly assessments, interview question bank and PrepTrack AI answers need Pro; the
+dashboard, roadmap and Settings (where the plans are) stay open. The lock only switches on
+once Razorpay checkout is configured (`PREPTRACK_PAYWALL=auto`), so until then learners see
+the trial banner but nothing is blocked. Set `PREPTRACK_PAYWALL=on` to preview the locked
+screens.
+
+#### Granting Pro by hand
+
+Pro is one row per learner in `planner_subscription` (`preptrack` schema):
+`plan_code` (`monthly` or `yearly`) and `current_period_end` (Pro lasts until that time).
+In the Supabase dashboard open **SQL Editor** and run, with the learner's username:
+
+```sql
+insert into preptrack.planner_subscription (user_id, plan_code, current_period_end, updated_at)
+select a.user_id, 'yearly', now() + interval '365 days', now()
+from preptrack.planner_account a where a.username = 'learner_username'
+on conflict (user_id) do update
+  set plan_code = excluded.plan_code, current_period_end = excluded.current_period_end, updated_at = now();
+```
+
+To end Pro early, set that row's `current_period_end` to a past time. **Table Editor →
+schema `preptrack` → `learner_overview`** lists every learner with trial end, plan and
+whether Pro is active; `planner_subscription` can be edited there too.
 
 How the Supabase project is set up (Mumbai, `ap-south-1`):
 
@@ -211,7 +250,7 @@ your plan and use your saved AI key. To serve other people, use multi-user mode 
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python manage.py test planner   # 97 backend tests (no network, no API key)
+cd backend && .venv/bin/python manage.py test planner   # 104 backend tests (no network, no API key)
 DATABASE_URL=postgresql://user@127.0.0.1:5432/db .venv/bin/python manage.py test planner   # same suite on Postgres
 PREPTRACK_BROWSER_TESTS=1 .venv/bin/python manage.py test planner.tests.test_tutor_browser   # PrepTrack AI in Chrome
 cd .. && ./e2e/run-e2e.sh                                # 24-step browser test in your Chrome

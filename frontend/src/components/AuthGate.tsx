@@ -3,7 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../lib/api";
-import { AuthContext, type AuthInfo, authSetup } from "../lib/auth";
+import { AuthContext, type AuthInfo, authSetup, usernameOf } from "../lib/auth";
+import type { AuthConfig } from "../lib/types";
 import { Button } from "./ui";
 
 const SignIn = lazy(() => import("../pages/SignIn"));
@@ -12,9 +13,8 @@ type Gate =
   | { kind: "loading" }
   | { kind: "error"; message: string }
   | { kind: "local" }
-  | { kind: "signed-out"; client: SupabaseClient }
-  | { kind: "recovery"; client: SupabaseClient }
-  | { kind: "signed-in"; client: SupabaseClient; session: Session };
+  | { kind: "signed-out"; client: SupabaseClient; config: AuthConfig }
+  | { kind: "signed-in"; client: SupabaseClient; config: AuthConfig; session: Session };
 
 export function Splash({ error, onRetry }: { error?: string; onRetry?: () => void }) {
   return (
@@ -51,7 +51,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     let active = true;
     let unsubscribe = () => {};
     authSetup().then(
-      ({ client }) => {
+      ({ client, config }) => {
         if (!active) return;
         if (!client) {
           api.useAuth(null);
@@ -63,17 +63,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
           refresh: async () => (await client.auth.refreshSession()).data.session?.access_token ?? null,
           signedOut: () => void client.auth.signOut({ scope: "local" }),
         });
-        const { data } = client.auth.onAuthStateChange((event, session) => {
+        const { data } = client.auth.onAuthStateChange((_event, session) => {
           const id = session?.user.id ?? null;
           if (userId.current !== undefined && userId.current !== id) queryClient.clear();
           userId.current = id;
-          if (event === "PASSWORD_RECOVERY") {
-            setGate({ kind: "recovery", client });
-            return;
-          }
-          setGate((previous) =>
-            previous.kind === "recovery" && session ? previous : session ? { kind: "signed-in", client, session } : { kind: "signed-out", client },
-          );
+          setGate(session ? { kind: "signed-in", client, config, session } : { kind: "signed-out", client, config });
         });
         unsubscribe = () => data.subscription.unsubscribe();
       },
@@ -87,15 +81,23 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   const info = useMemo<AuthInfo>(() => {
     if (gate.kind === "signed-in") {
+      const { client, session } = gate;
+      const email = session.user.email ?? "";
       return {
         mode: "supabase",
-        email: gate.session.user.email ?? null,
+        username: usernameOf(email, session.user.user_metadata),
         signOut: async () => {
-          await gate.client.auth.signOut({ scope: "local" });
+          await client.auth.signOut({ scope: "local" });
+        },
+        changePassword: async (current, next) => {
+          const check = await client.auth.signInWithPassword({ email, password: current });
+          if (check.error) throw new Error("Your current password is incorrect.");
+          const { error } = await client.auth.updateUser({ password: next });
+          if (error) throw new Error(error.message || "Couldn't change the password.");
         },
       };
     }
-    return { mode: "local", email: null, signOut: async () => {} };
+    return { mode: "local", username: null, signOut: async () => {}, changePassword: async () => {} };
   }, [gate]);
 
   if (gate.kind === "loading") return <Splash />;
@@ -110,11 +112,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
       />
     );
   }
-  if (gate.kind === "signed-out" || gate.kind === "recovery") {
-    const client = gate.client;
+  if (gate.kind === "signed-out") {
     return (
       <Suspense fallback={<Splash />}>
-        <SignIn client={client} recovery={gate.kind === "recovery"} onRecovered={(session) => setGate({ kind: "signed-in", client, session })} />
+        <SignIn client={gate.client} config={gate.config} />
       </Suspense>
     );
   }

@@ -5,6 +5,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Sign-in (Supabase) and database settings, if this computer has a private .env.
+if [ -f "$ROOT/.env" ]; then set -a; . "$ROOT/.env"; set +a; fi
 BACKEND="$ROOT/backend"
 FRONTEND="$ROOT/frontend"
 PORT="${PORT:-8000}"
@@ -41,7 +43,7 @@ fi
 # 3. Database + static files
 cd "$BACKEND"
 say "Preparing the database"
-.venv/bin/python manage.py migrate --noinput >/dev/null
+DATABASE_URL="${MIGRATE_DATABASE_URL:-${DATABASE_URL:-}}" .venv/bin/python manage.py migrate --noinput >/dev/null
 .venv/bin/python manage.py collectstatic --noinput --clear >/dev/null
 # FAANG company-tagged questions: first run downloads them (about a minute), then monthly.
 .venv/bin/python manage.py import_question_dataset --if-older-than 30 \

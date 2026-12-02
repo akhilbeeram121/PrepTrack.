@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import (
+    Account,
     Assessment,
     AssessmentAttempt,
     DayCapacity,
@@ -100,6 +101,13 @@ class PaymentAdmin(admin.ModelAdmin):
     list_filter = ("status", "plan_code")
     search_fields = ("order_id", "payment_id")
     raw_id_fields = ("user",)
+
+
+@admin.register(Account)
+class AccountAdmin(admin.ModelAdmin):
+    list_display = ("username", "user", "created_at", "locked_until")
+    search_fields = ("username",)
+    readonly_fields = ("user", "security_answer", "created_at", "updated_at")
 
 
 admin.site.register(Track)

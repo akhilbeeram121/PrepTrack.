@@ -6,6 +6,14 @@ $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 $Backend = Join-Path $Root "backend"
 $Frontend = Join-Path $Root "frontend"
+# Sign-in (Supabase) and database settings, if this computer has a private .env.
+$EnvFile = Join-Path $Root ".env"
+if (Test-Path $EnvFile) {
+    foreach ($line in Get-Content $EnvFile) {
+        if ($line -match "^([A-Z_][A-Z0-9_]*)='(.*)'$") { Set-Item -Path "env:$($Matches[1])" -Value $Matches[2] }
+    }
+}
+$MigrateUrl = if ($env:MIGRATE_DATABASE_URL) { $env:MIGRATE_DATABASE_URL } else { $env:DATABASE_URL }
 $Port = if ($env:PORT) { $env:PORT } else { "8000" }
 $HostAddr = "127.0.0.1"   # never exposed to your network
 $Py = Join-Path $Backend ".venv\Scripts\python.exe"
@@ -82,7 +90,9 @@ Set-PrepTrackTimeZone
 Push-Location $Backend
 try {
     Say "Preparing the database"
+    $AppUrl = $env:DATABASE_URL; if ($MigrateUrl) { $env:DATABASE_URL = $MigrateUrl }
     Run $Py @("manage.py", "migrate", "--noinput") | Out-Null
+    if ($AppUrl) { $env:DATABASE_URL = $AppUrl } else { Remove-Item env:DATABASE_URL -ErrorAction SilentlyContinue }
     Run $Py @("manage.py", "collectstatic", "--noinput", "--clear") | Out-Null
     & $Py manage.py import_question_dataset --if-older-than 30
     if ($LASTEXITCODE -ne 0) { Say "Couldn't download the company-tagged questions (offline?). Curated questions still work; it retries next start." }

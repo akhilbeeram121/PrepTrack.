@@ -74,7 +74,7 @@ class SignInTests(ScopedTestCase):
 
     def test_auth_config_is_public_and_holds_only_public_values(self):
         data = Client().get("/api/auth/config/").json()
-        self.assertEqual(data, {"mode": "supabase", "supabase_url": SUPABASE["SUPABASE_URL"], "supabase_anon_key": "public-anon-key"})
+        self.assertEqual(data, {"mode": "supabase", "supabase_url": SUPABASE["SUPABASE_URL"], "supabase_anon_key": "public-anon-key", "login_domain": "users.preptrack.invalid"})
         self.assertNotIn(SUPABASE["SUPABASE_JWT_SECRET"], str(data))
 
     def test_csp_allows_supabase_sign_in_only_in_hosted_mode(self):
@@ -180,7 +180,7 @@ class LocalModeTests(ScopedTestCase):
         response = client.post("/api/onboarding/", '{"stack":"java"}', content_type="application/json", HTTP_X_CSRFTOKEN=token)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(PlanSettings.unscoped.get().user.username, "local")
-        self.assertEqual(Client().get("/api/auth/config/").json(), {"mode": "local", "supabase_url": None, "supabase_anon_key": None})
+        self.assertEqual(Client().get("/api/auth/config/").json(), {"mode": "local", "supabase_url": None, "supabase_anon_key": None, "login_domain": None})
 
     def test_local_mode_refuses_to_serve_other_hosts(self):
         env = {**os.environ, "PREPTRACK_ALLOWED_HOSTS": "preptrack.example.com", "DJANGO_SETTINGS_MODULE": "preptrack.settings"}
