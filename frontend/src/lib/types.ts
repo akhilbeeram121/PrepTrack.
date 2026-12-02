@@ -759,6 +759,7 @@ export interface BillingPlan {
 export interface BillingOverview {
   configured: boolean;
   currency: string;
+  refundable: boolean;
   plans: BillingPlan[];
   subscription: { active: boolean; plan_code: string; current_period_end: string | null };
   payments: { plan_code: string; amount: number; currency: string; paid_at: string | null; period_end: string | null; payment_id: string | null }[];

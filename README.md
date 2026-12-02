@@ -157,6 +157,21 @@ AI settings and payments. In Supabase, add your site URL under *Authentication �
 Configuration* so confirmation and password-reset links come back to PrepTrack. Run
 `manage.py migrate` against the new database once before starting.
 
+How the Supabase project is set up (Mumbai, `ap-south-1`):
+
+- PrepTrack's tables live in a private `preptrack` schema owned by a dedicated
+  `preptrack_app` login role (`search_path = preptrack`). Supabase's public Data API only
+  exposes `public`, and its `anon`/`authenticated` roles have no access to that schema, so
+  the public browser key can't read PrepTrack's tables.
+- Database connections require TLS and are verified against Supabase's root CA, bundled in
+  `backend/preptrack/certs/` (`sslmode=verify-full`).
+- Sign-ups are confirmed automatically for now, because Supabase's built-in email only
+  reaches project team members. Connect your own SMTP sender before relying on
+  password-reset emails.
+- The Free plan has no automatic backups. Take regular exports, or upgrade for daily backups.
+- The values live in the git-ignored `.env` (owner-only). To run this computer against the
+  Supabase database: `set -a; . ./.env; set +a; ./start.sh`.
+
 ### Paid plans (Razorpay)
 
 Settings shows **Monthly ₹77** (30 days) and **Yearly ₹399** (365 days). The server creates a
@@ -164,7 +179,8 @@ Razorpay order for the fixed price, Razorpay Checkout takes the payment, and the
 verifies Razorpay's signature before extending access (renewals add time after the current
 end date). Point a Razorpay webhook at `/api/billing/webhook/` for the `order.paid` and
 `payment.captured` events as a second, independent confirmation. Without keys the plans are
-shown but checkout stays off.
+shown but checkout stays off. Payments are one-time per period and final: strict no-refund
+policy, shown before checkout and in the Razorpay window. No GST invoices are issued.
 
 ## Your data
 

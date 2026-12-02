@@ -196,3 +196,20 @@ class LocalModeTests(ScopedTestCase):
         bad = subprocess.run([sys.executable, "-c", "import django; django.setup()"], cwd=settings.BASE_DIR,
                              env={**hosted, "SUPABASE_URL": "http://project.supabase.co"}, capture_output=True, text=True, timeout=60)
         self.assertIn("SUPABASE_URL must look like https://", bad.stderr)
+
+    def test_database_url_requires_tls_and_finds_the_bundled_ca(self):
+        script = ("import django; django.setup(); from django.conf import settings as s; o = s.DATABASES['default']['OPTIONS']; "
+                  "print(s.DATABASES['default']['ENGINE'], s.DATABASES['default']['USER'], o['sslmode'], o['sslrootcert'])")
+        base = {**os.environ, "DJANGO_SETTINGS_MODULE": "preptrack.settings"}
+        base.pop("SUPABASE_URL", None)
+        url = ("postgresql://preptrack_app.ref:secret@aws-0-ap-south-1.pooler.supabase.com:6543/postgres"
+               "?sslmode=verify-full&sslrootcert=preptrack/certs/supabase-root-2021-ca.crt")
+        ok = subprocess.run([sys.executable, "-c", script], cwd=settings.BASE_DIR, env={**base, "DATABASE_URL": url},
+                            capture_output=True, text=True, timeout=60)
+        engine, user, mode, ca = ok.stdout.split()
+        self.assertEqual((engine, user, mode), ("django.db.backends.postgresql", "preptrack_app.ref", "verify-full"))
+        self.assertEqual(ca, str(settings.BASE_DIR / "preptrack" / "certs" / "supabase-root-2021-ca.crt"))
+        self.assertTrue(os.path.isfile(ca), "the Supabase root CA ships with the app")
+        plain = subprocess.run([sys.executable, "-c", script], cwd=settings.BASE_DIR,
+                               env={**base, "DATABASE_URL": url.split("?")[0] + "?sslmode=disable"}, capture_output=True, text=True, timeout=60)
+        self.assertIn("must use sslmode=require", plain.stderr)

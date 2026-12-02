@@ -53,6 +53,7 @@ class BillingTests(ScopedTestCase):
     def test_plans_are_77_a_month_and_399_a_year(self):
         data = self.client.get("/api/billing/").json()
         self.assertTrue(data["configured"])
+        self.assertFalse(data["refundable"], "strict no-refund policy")
         self.assertEqual([(p["code"], p["amount"], p["days"]) for p in data["plans"]], [("monthly", 7700, 30), ("yearly", 39900, 365)])
         self.assertEqual(data["subscription"], {"active": False, "plan_code": "", "current_period_end": None})
         self.assertNotIn(KEYS["RAZORPAY_KEY_SECRET"], json.dumps(data))
@@ -61,6 +62,7 @@ class BillingTests(ScopedTestCase):
         order = self.order("yearly")
         self.assertEqual((order["amount"], order["currency"], order["key_id"]), (39900, "INR", KEYS["RAZORPAY_KEY_ID"]))
         self.assertEqual(order["prefill"]["email"], "payer@example.com")
+        self.assertIn("non-refundable", order["description"])
         self.assertNotIn(KEYS["RAZORPAY_KEY_SECRET"], json.dumps(order))
         self.assertEqual(self.verify(order["order_id"], "pay_TEST0001", sig="0" * 64).status_code, 400)
         self.assertFalse(Subscription.objects.filter(current_period_end__isnull=False).exists())

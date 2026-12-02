@@ -175,7 +175,9 @@ def _database() -> dict:
         raise ImproperlyConfigured("A remote DATABASE_URL must use sslmode=require (or verify-ca / verify-full).")
     options = {"sslmode": sslmode, "connect_timeout": 10}
     if query.get("sslrootcert"):
-        options["sslrootcert"] = query["sslrootcert"]
+        # A relative path names a CA bundled with the app, e.g. preptrack/certs/supabase-root-2021-ca.crt.
+        root = query["sslrootcert"]
+        options["sslrootcert"] = root if root == "system" or Path(root).is_absolute() else str(BASE_DIR / root)
     return {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": unquote(parts.path.lstrip("/")) or "postgres",

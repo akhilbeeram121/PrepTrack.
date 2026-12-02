@@ -1,5 +1,8 @@
 """Paid plans through Razorpay Orders (₹77 for a month, ₹399 for a year).
 
+Payments are one-time per period and final: PrepTrack has a strict no-refund policy and
+issues no GST invoices.
+
 Flow: the server creates an order for a fixed plan price, the browser opens Razorpay
 Checkout for that order, and the server verifies the signed result before extending
 the learner's access. A webhook (``order.paid`` / ``payment.captured``) is a second,
@@ -66,6 +69,7 @@ def overview(user) -> dict:
     return {
         "configured": configured(),
         "currency": CURRENCY,
+        "refundable": False,
         "plans": list(PLANS.values()),
         "subscription": _subscription_dict(user),
         "payments": [
@@ -129,7 +133,7 @@ def create_order(user, plan_code: str) -> dict:
         "amount": plan["amount"],
         "currency": CURRENCY,
         "name": "PrepTrack",
-        "description": f"PrepTrack Pro · {plan['label']} ({plan['price']}/{plan['period']})",
+        "description": f"PrepTrack Pro · {plan['label']} ({plan['price']}/{plan['period']}) · non-refundable",
         "prefill": {"email": user.email or ""},
     }
 
@@ -166,7 +170,7 @@ def verify(user, order_id: str, payment_id: str, signature: str) -> dict:
         raise BillingError("Unknown order.", 404)
     expected = hmac.new(settings.RAZORPAY_KEY_SECRET.encode(), f"{order_id}|{payment_id}".encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, signature):
-        raise BillingError("Payment verification failed. If money was deducted, it will be confirmed automatically or refunded by Razorpay.")
+        raise BillingError("Payment verification failed. If money was deducted, Pro is activated automatically once Razorpay confirms the payment.")
     _activate(payment.pk, payment_id)
     return _subscription_dict(user)
 

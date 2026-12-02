@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Save,
   Settings as SettingsIcon,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Timer,
@@ -67,6 +68,13 @@ function ProPlans() {
           Pro is active until <span className="font-medium">{fmtDate(sub.current_period_end, "MMM d, yyyy")}</span>. Buying again adds time after that date.
         </p>
       )}
+      <p className="mt-4 flex items-start gap-2 rounded-2xl bg-amber-soft p-3 text-[12.5px] text-ink-800" data-testid="refund-policy">
+        <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber" />
+        <span>
+          <span className="font-semibold">All payments are final.</span> PrepTrack has a strict no-refund policy: a plan can't be cancelled or refunded
+          once paid.
+        </span>
+      </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2" data-testid="paid-plans">
         {billing.plans.map((plan) => (
           <div key={plan.code} className={clsx("flex flex-col rounded-2xl p-4 ring-1", plan.code === "yearly" ? "bg-ink-900 text-sand-50 ring-ink-900" : "bg-white ring-sand-200")}>
@@ -79,7 +87,7 @@ function ProPlans() {
               <span className={clsx("ml-1 font-sans text-[13px] font-normal", plan.code === "yearly" ? "text-sand-300" : "text-ink-500")}>/ {plan.period}</span>
             </p>
             <p className={clsx("mt-2 text-[12px]", plan.code === "yearly" ? "text-sand-300" : "text-ink-500")}>
-              One payment for {plan.days} days of Pro. No auto-renewal.
+              One payment for {plan.days} days of Pro. No auto-renewal. Non-refundable.
             </p>
             <Button
               className="mt-4"
