@@ -106,8 +106,10 @@ SECRET_KEY = _load_secret_key()
 DEBUG = _env_flag("PREPTRACK_DEBUG")
 
 # Loopback only by default. ALLOWED_HOSTS also defeats DNS-rebinding attacks.
+# Hosting platforms (Render) announce the public host name; use it unless hosts are set explicitly.
 LOOPBACK_HOSTS = ["127.0.0.1", "localhost"]
-ALLOWED_HOSTS = _env_list("PREPTRACK_ALLOWED_HOSTS") or LOOPBACK_HOSTS
+PLATFORM_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip().lower()
+ALLOWED_HOSTS = _env_list("PREPTRACK_ALLOWED_HOSTS") or ([PLATFORM_HOST] if PLATFORM_HOST and PREPTRACK_AUTH == "supabase" else LOOPBACK_HOSTS)
 if PREPTRACK_AUTH == "local" and any(host not in LOOPBACK_HOSTS for host in ALLOWED_HOSTS):
     # Local mode has no sign-in, so it must never answer for another host name.
     raise ImproperlyConfigured("Local mode only serves 127.0.0.1/localhost. Set SUPABASE_URL to enable sign-in first.")
@@ -248,7 +250,8 @@ REST_FRAMEWORK = {
 }
 
 # The Vite dev server (npm run dev) proxies /api to Django from these origins.
-CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", *_env_list("PREPTRACK_TRUSTED_ORIGINS")]
+CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", *_env_list("PREPTRACK_TRUSTED_ORIGINS"),
+                        *([f"https://{PLATFORM_HOST}"] if PLATFORM_HOST and PREPTRACK_AUTH == "supabase" else [])]
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SAMESITE = "Lax"
 SECURE_REFERRER_POLICY = "same-origin"

@@ -228,6 +228,16 @@ end date). Point a Razorpay webhook at `/api/billing/webhook/` for the `order.pa
 shown but checkout stays off. Payments are one-time per period and final: strict no-refund
 policy, shown before checkout and in the Razorpay window. No GST invoices are issued.
 
+## Deploying (Render, free)
+
+`render.yaml` describes PrepTrack as one free Render web service built from the `Dockerfile`
+(Singapore region, health check on `/api/health/`, redeploys on every push to `main`). In the
+Render Dashboard choose **New → Blueprint**, pick this repository and paste the secret values
+it asks for (the same ones as in your private `.env`). Render sets `RENDER_EXTERNAL_HOSTNAME`,
+which PrepTrack uses as its allowed host and HTTPS origin. Free services sleep after 15 idle
+minutes and take about a minute to wake; moving the service to a paid compute plan removes
+that. Commercial use is allowed on the free plan.
+
 ## Your data
 
 - Local mode: plan and progress in `backend/db.sqlite3` (copy it to back up), the question
