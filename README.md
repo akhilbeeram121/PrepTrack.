@@ -244,6 +244,36 @@ that. Commercial use is allowed on the free plan.
   dataset in `backend/.dataset/`, and Django's signing key in `backend/.secret_key` (keep it
   private; saved AI keys are encrypted with a key derived from it).
 - Multi-user mode: everything lives in your Postgres database.
+
+### Backups (free, nightly)
+
+`.github/workflows/backup.yml` runs every night at 03:00 IST, dumps the private `preptrack`
+schema with `pg_dump`, encrypts it (AES-256) and stores it as a GitHub Actions artifact for
+90 days. One-time setup in the GitHub repository, **Settings → Secrets and variables → Actions**:
+
+- `BACKUP_DATABASE_URL`: the session-pooler URL (same value as `MIGRATE_DATABASE_URL` in `.env`).
+- `BACKUP_PASSPHRASE`: a long random string (`openssl rand -base64 32`). Keep it somewhere safe;
+  dumps cannot be decrypted without it.
+
+Run it once by hand from the **Actions** tab (*Nightly database backup → Run workflow*) to
+confirm it is green. To restore, download the artifact and run:
+
+```sh
+gpg --decrypt preptrack-<stamp>.dump.gpg > preptrack.dump
+pg_restore --dbname "$MIGRATE_DATABASE_URL" --schema=preptrack --clean --if-exists --no-owner preptrack.dump
+```
+
+The dump covers plans, progress, accounts, feedback and billing rows. Supabase Auth's own
+user table (passwords) is not included because the app role cannot read it; if it is ever
+lost, re-create each login from a Django shell and point the account at the new Supabase id:
+
+```py
+from planner.models import Account
+from planner.services import supabase_admin
+a = Account.objects.get(username="someone")
+new_id = supabase_admin.create_user(a.username, "temporary-password-they-must-change")
+a.user.username = new_id; a.user.save(update_fields=["username"])
+```
 - Upgrading from an older version keeps your plan and progress: it becomes the local
   learner's Python plan. `backend/.ai_settings.json` from older versions is no longer used
   and can be deleted.
