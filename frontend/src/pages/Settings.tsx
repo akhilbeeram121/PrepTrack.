@@ -136,7 +136,7 @@ function AccountCard() {
 function TrialStatus() {
   const { data: meta } = useMeta();
   const access = meta?.account.access;
-  if (!access || access.status === "local") return null;
+  if (!access || access.status === "free" || access.status === "local") return null;
   const text =
     access.status === "pro" ? "You have PrepTrack Pro."
       : access.status === "trial" ? `Free trial: ${access.days_left} day${access.days_left === 1 ? "" : "s"} left${access.trial_ends_at ? ` (ends ${fmtDate(access.trial_ends_at, "MMM d, yyyy")})` : ""}.`
@@ -403,14 +403,16 @@ export default function SettingsPage() {
               </form>
             </Card>
           </FadeIn>
-          <FadeIn delay={0.04}>
-            <Card className="p-5 sm:p-6">
-              <div id="plans" className="scroll-mt-24" />
-              <CardHeader title="PrepTrack Pro" subtitle="7 days free, then two simple plans paid once per period." icon={<Crown className="size-4" />} action={meta?.account.pro ? <Badge tone="sage">Pro</Badge> : undefined} />
-              <TrialStatus />
-              <ProPlans />
-            </Card>
-          </FadeIn>
+          {meta && meta.account.access.status !== "free" && (
+            <FadeIn delay={0.04}>
+              <Card className="p-5 sm:p-6" data-testid="pro-card">
+                <div id="plans" className="scroll-mt-24" />
+                <CardHeader title="PrepTrack Pro" subtitle="7 days free, then two simple plans paid once per period." icon={<Crown className="size-4" />} action={meta.account.access.status === "pro" ? <Badge tone="sage">Pro</Badge> : undefined} />
+                <TrialStatus />
+                <ProPlans />
+              </Card>
+            </FadeIn>
+          )}
         </div>
 
         <div className="space-y-5 lg:col-span-5">

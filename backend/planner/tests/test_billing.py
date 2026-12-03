@@ -24,7 +24,7 @@ def event(order_id: str, payment_id: str, amount: int, *, kind: str = "order.pai
     return json.dumps({"event": kind, "payload": {"payment": {"entity": entity}}}).encode()
 
 
-@override_settings(**SUPABASE, **KEYS)
+@override_settings(**SUPABASE, **KEYS, PREPTRACK_PAYMENTS="2020-01-01")
 class BillingTests(ScopedTestCase):
     def setUp(self):
         self.client = MemberClient(token_for(email="payer@example.com"))
@@ -71,7 +71,7 @@ class BillingTests(ScopedTestCase):
         self.assertTrue(done.json()["subscription"]["active"])
         sub = Subscription.objects.get()
         self.assertAlmostEqual((sub.current_period_end - timezone.now()).days, 364, delta=1)
-        self.assertTrue(self.client.get("/api/meta/").json()["account"]["pro"])
+        self.assertEqual(self.client.get("/api/meta/").json()["account"]["access"]["status"], "pro")
         # Replaying the same success (or its webhook) never adds more time.
         end = sub.current_period_end
         self.assertEqual(self.verify(order["order_id"], "pay_TEST0001").status_code, 200)
@@ -121,9 +121,11 @@ class BillingTests(ScopedTestCase):
         self.assertEqual(self.client.send("post", "/api/billing/order/", {"plan": "lifetime"}).status_code, 400)
         self.assertEqual(Client().post("/api/billing/order/", "{}", content_type="application/json").status_code, 401)
 
-    def test_csp_allows_razorpay_checkout_only_when_configured(self):
+    def test_csp_allows_razorpay_checkout_only_when_it_can_happen(self):
         policy = self.client.get("/api/billing/")["Content-Security-Policy"]
         self.assertIn("script-src 'self' https://checkout.razorpay.com", policy)
         self.assertIn("frame-src https://api.razorpay.com https://checkout.razorpay.com", policy)
         with override_settings(RAZORPAY_KEY_ID=""):
             self.assertNotIn("razorpay", self.client.get("/api/billing/")["Content-Security-Policy"])
+        with override_settings(PREPTRACK_PAYMENTS=None):
+            self.assertNotIn("razorpay", self.client.get("/api/meta/")["Content-Security-Policy"])

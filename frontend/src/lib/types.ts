@@ -114,8 +114,8 @@ export interface StackChoice {
 }
 
 export interface Access {
-  /** local: single-learner mode, always free. */
-  status: "local" | "trial" | "expired" | "pro";
+  /** free: the PrepTrack Pro switch is off, nothing about trials or plans exists. local: single-learner mode, always free. */
+  status: "free" | "local" | "trial" | "expired" | "pro";
   trial_days: number;
   trial_ends_at: string | null;
   days_left: number | null;
@@ -128,7 +128,6 @@ export interface Account {
   mode: "local" | "supabase";
   username: string | null;
   email: string | null;
-  pro: boolean;
   access: Access;
 }
 

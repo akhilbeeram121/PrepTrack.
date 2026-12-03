@@ -66,7 +66,7 @@ three weeks of realistic history instead.
 | **Weekly Assessments** | Per week: **Type 1**, a concept quiz from the topics you covered (weak topics get revision tasks), and **Type 2**, an interview set of previously asked and highly expected FAANG questions. The optional track has its own 6-question quiz and interview set |
 | **Interview Questions** | The question bank: sort **company-wise** (Amazon, Apple, Google, Meta, Netflix), **topic-wise**, by **expected score** or difficulty; filter by topic, category, difficulty, solved state, source and free problems; tick questions as solved and keep solution notes |
 | **PrepTrack AI** | A movable tutor button: ask doubts with worked examples and find extended free links. The chat window resizes from its corner (drag, arrow keys, double-click to reset) and can be maximized |
-| **Settings** | Name, daily limit, deadline, your locked track, Start fresh (with track choice), **PrepTrack Pro** plans (7-day free trial, then ₹77/month or ₹399/year via Razorpay) and, when signed in, your account: sign out, change password, change security question |
+| **Settings** | Name, daily limit, deadline, your locked track, Start fresh (with track choice), feedback and, when signed in, your account: sign out, change password, change security question. **PrepTrack Pro** plans appear here only once the Pro switch is on (see below) |
 
 ### The optional track
 
@@ -150,8 +150,7 @@ PrepTrack stays in local mode:
 | `DATABASE_URL` | Postgres, e.g. Supabase's transaction pooler (`sslmode=require`) |
 | `PREPTRACK_ALLOWED_HOSTS`, `PREPTRACK_TRUSTED_ORIGINS` | The public host name(s) and HTTPS origin(s) |
 | `PREPTRACK_ENCRYPTION_KEY` | Optional Fernet key for saved AI keys |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Turns on Pro checkout (and, with it, the paid-feature lock) |
-| `PREPTRACK_PAYWALL` | `auto` (default): lock paid features after the trial once checkout works; `on` / `off` to force it |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Pro checkout; only used once the Pro switch in `settings.py` is on |
 
 Every API request must carry a valid Supabase access token (signature, expiry, audience and
 issuer are verified); each learner only ever reaches their own plan, tasks, quizzes, notes,
@@ -169,14 +168,32 @@ out**. Supabase Auth stores each account as `<username>@users.preptrack.invalid`
 domain that can never receive mail, and direct sign-ups to Supabase are disabled so every
 account goes through PrepTrack's form.
 
-### Free trial and PrepTrack Pro
+### PrepTrack Pro: one switch, currently off
 
-Every account gets **7 days free**. After that, the daily planner, smart schedule, progress
-tracker, weekly assessments, interview question bank and PrepTrack AI answers need Pro; the
-dashboard, roadmap and Settings (where the plans are) stay open. The lock only switches on
-once Razorpay checkout is configured (`PREPTRACK_PAYWALL=auto`), so until then learners see
-the trial banner but nothing is blocked. Set `PREPTRACK_PAYWALL=on` to preview the locked
-screens.
+**Pro is switched off.** Every learner gets the whole app free, for as long as the switch
+stays off: no trial, no plans, no prices, no payment screens, no billing API, and nobody is
+told that anything is or could be paid. The payment code is all still here, waiting behind one
+line in `backend/preptrack/settings.py`:
+
+```py
+PREPTRACK_PAYMENTS: str | None = None
+```
+
+To launch Pro:
+
+1. Add the three Razorpay keys in Render → your service → **Environment**
+   (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`). Keys never go in git.
+2. Set the switch to the launch date, e.g. `PREPTRACK_PAYMENTS = "2027-03-01"`, commit and
+   push. Render redeploys.
+
+From launch day every learner has a **7-day free trial** (the trial banner and the countdown
+in Settings come back). Learners who signed up before the launch date get their 7 days counted
+from the launch date, so nobody is locked out the day Pro goes live. After the trial, the
+daily planner, smart schedule, progress tracker, weekly assessments, interview question bank
+and PrepTrack AI answers need Pro; the dashboard, roadmap and Settings (where the plans are)
+stay open. The lock only applies while the Razorpay keys are set: with the switch on but no
+keys, the plans are shown but can't be bought and nothing is blocked. Setting the switch back
+to `None` turns all of it off again; nothing else needs to change.
 
 #### Granting Pro by hand
 
@@ -193,8 +210,9 @@ on conflict (user_id) do update
 ```
 
 To end Pro early, set that row's `current_period_end` to a past time. **Table Editor →
-schema `preptrack` → `learner_overview`** lists every learner with trial end, plan and
-whether Pro is active; `planner_subscription` can be edited there too.
+schema `preptrack` → `learner_overview`** lists every learner with sign-up date, plan and
+whether Pro is active; `planner_subscription` can be edited there too. (While the switch is
+off a Pro row changes nothing: everyone already has everything.)
 
 ### Learner feedback
 
@@ -218,7 +236,7 @@ How the Supabase project is set up (Mumbai, `ap-south-1`):
 - The values live in the git-ignored `.env` (owner-only). To run this computer against the
   Supabase database: `set -a; . ./.env; set +a; ./start.sh`.
 
-### Paid plans (Razorpay)
+### Paid plans (Razorpay, once the switch is on)
 
 Settings shows **Monthly ₹77** (30 days) and **Yearly ₹399** (365 days). The server creates a
 Razorpay order for the fixed price, Razorpay Checkout takes the payment, and the server
@@ -226,7 +244,9 @@ verifies Razorpay's signature before extending access (renewals add time after t
 end date). Point a Razorpay webhook at `/api/billing/webhook/` for the `order.paid` and
 `payment.captured` events as a second, independent confirmation. Without keys the plans are
 shown but checkout stays off. Payments are one-time per period and final: strict no-refund
-policy, shown before checkout and in the Razorpay window. No GST invoices are issued.
+policy, shown before checkout and in the Razorpay window. No GST invoices are issued. While
+the switch is off, `/api/billing/…` answers 404 and the browser's security policy doesn't
+allow Razorpay's scripts at all.
 
 ## Deploying (Render, free)
 

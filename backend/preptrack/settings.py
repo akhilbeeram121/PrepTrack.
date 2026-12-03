@@ -16,6 +16,7 @@ Secrets come from the environment only. See ``.env.example`` in the project root
 
 from __future__ import annotations
 
+import datetime
 import os
 import re
 import secrets
@@ -272,15 +273,34 @@ X_FRAME_OPTIONS = "DENY"
 
 # Encrypts saved PrepTrack AI API keys (a Fernet key). Derived from SECRET_KEY when unset.
 PREPTRACK_ENCRYPTION_KEY = os.environ.get("PREPTRACK_ENCRYPTION_KEY", "").strip()
-# Razorpay (paid plans). Without keys the plans are shown but checkout is disabled.
+# Razorpay keys for Pro checkout. Set them in the hosting environment (Render → Environment),
+# never in git. They do nothing while the PrepTrack Pro switch below is off.
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "").strip()
 RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "").strip()
 RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "").strip()
-# Paid-feature lock after the 7-day trial: "auto" turns it on once Razorpay is configured
-# (learners can then pay); "on" / "off" force it, e.g. to preview the locked screens.
-PREPTRACK_PAYWALL = os.environ.get("PREPTRACK_PAYWALL", "auto").strip().lower()
-if PREPTRACK_PAYWALL not in ("auto", "on", "off"):
-    raise ImproperlyConfigured("PREPTRACK_PAYWALL must be auto, on or off.")
+
+# --------------------------------------------------------------------------- PrepTrack Pro switch
+#
+# OFF (None): every learner gets the whole app free. No trial, no plans, no prices, no payment
+# screens or billing API anywhere, and nobody is told about Pro.
+#
+# ON: set it to the launch date and deploy, e.g.
+#
+#     PREPTRACK_PAYMENTS = "2027-03-01"
+#
+# From that day each learner has a 7-day free trial (learners who joined earlier get their 7
+# days counted from the launch date, so nobody is locked out on launch day). After the trial
+# the daily planner, smart schedule, progress, weekly assessments, interview questions and
+# PrepTrack AI need a plan (₹77/month or ₹399/year); the dashboard, roadmap and Settings stay
+# open. The lock itself only applies once the three RAZORPAY_* keys above are set, so learners
+# can actually pay; until then the plans are shown but can't be bought and nothing is locked.
+PREPTRACK_PAYMENTS: str | None = None
+
+if PREPTRACK_PAYMENTS not in (None, False, ""):
+    try:
+        datetime.date.fromisoformat(PREPTRACK_PAYMENTS)
+    except (TypeError, ValueError):
+        raise ImproperlyConfigured('PREPTRACK_PAYMENTS must be None (Pro off) or the launch date as "YYYY-MM-DD".') from None
 
 LOGGING = {
     "version": 1,

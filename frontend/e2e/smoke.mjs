@@ -42,6 +42,7 @@ await step("Dashboard renders KPIs, charts and today's plan", async () => {
   await page.getByText("Weekly progress").waitFor();
   await page.locator(".recharts-surface").first().waitFor();
   await page.waitForTimeout(1300);
+  if (await page.getByTestId("trial-banner").count()) throw new Error("no trial banner while Pro is switched off");
   await shot("desktop-dashboard");
 });
 
@@ -331,10 +332,12 @@ await step("Settings: rename and save", async () => {
   if ((await res).status() !== 200) throw new Error("save failed");
   await page.getByText("Settings saved").waitFor();
   await page.getByTestId("stack-lock").getByText("Python full stack").waitFor();
-  const plans = page.getByTestId("paid-plans");
-  await plans.getByText("₹77").waitFor();
-  await plans.getByText("₹399").waitFor();
-  if (!(await plans.getByRole("button", { name: /Choose monthly/ }).isDisabled())) throw new Error("checkout must stay off without Razorpay keys");
+  await page.getByTestId("feedback").waitFor();
+  // The PrepTrack Pro switch is off: no plans, prices or trial anywhere.
+  for (const text of ["PrepTrack Pro", "₹77", "₹399", "Free trial"]) {
+    if (await page.getByText(text).count()) throw new Error(`"${text}" must not be shown while Pro is switched off`);
+  }
+  if (await page.getByTestId("pro-card").count()) throw new Error("the Pro card must not be shown while Pro is switched off");
   await shot("desktop-settings", false);
 });
 

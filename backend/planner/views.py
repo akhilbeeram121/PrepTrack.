@@ -45,7 +45,7 @@ from .serializers import (
 )
 from . import access, tenancy
 from .models import Account
-from .services import analytics, assessments, billing, clock, planning, practice, scheduler
+from .services import analytics, assessments, clock, planning, practice, scheduler
 from .throttles import OnboardingThrottle
 
 MAIN = assessments.MAIN
@@ -108,7 +108,6 @@ def _account(request) -> dict:
         "mode": django_settings.PREPTRACK_AUTH,
         "username": account.username if account else None,
         "email": None if account else (user.email or None),
-        "pro": billing.is_pro(user),
         "access": access.status(user),
     }
 

@@ -71,8 +71,11 @@ class AccountTests(ScopedTestCase):
                 self.assertEqual(self.post("/api/auth/signup/", body).status_code, 400)
         meta = self.member().get("/api/meta/").json()
         self.assertEqual((meta["account"]["username"], meta["account"]["email"]), ("learner_1", None))
-        self.assertEqual(meta["account"]["access"]["status"], "trial")
-        self.assertEqual(meta["account"]["access"]["days_left"], 7)
+        self.assertEqual(meta["account"]["access"]["status"], "free", "Pro is switched off: no trial anywhere")
+        with override_settings(PREPTRACK_PAYMENTS="2020-01-01"):
+            meta = self.member().get("/api/meta/").json()
+            self.assertEqual(meta["account"]["access"]["status"], "trial")
+            self.assertEqual(meta["account"]["access"]["days_left"], 7)
         config = Client().get("/api/auth/config/").json()
         self.assertEqual(config["login_domain"], "users.preptrack.invalid")
 
@@ -111,33 +114,68 @@ class AccountTests(ScopedTestCase):
         self.assertEqual(reset.status_code, 200)
         self.assertEqual(Client().patch("/api/account/security/", "{}", content_type="application/json").status_code, 401)
 
-    def test_trial_then_paywall_when_enforced(self):
+    def test_pro_switch_off_means_everything_is_free_and_payments_do_not_exist(self):
+        self.signup()
+        member = self.member()
+        self.assertEqual(member.send("post", "/api/onboarding/", {"stack": "python"}).status_code, 201)
+        user = get_user_model().objects.get()
+        get_user_model().objects.filter(pk=user.pk).update(date_joined=timezone.now() - timedelta(days=400))
+        Subscription.objects.create(user=user, plan_code="yearly", current_period_end=timezone.now() + timedelta(days=365))
+        with override_settings(RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s", RAZORPAY_WEBHOOK_SECRET="w"):
+            account = member.get("/api/meta/").json()["account"]
+            self.assertEqual(account["access"], {"status": "free", "trial_days": 7, "trial_ends_at": None, "days_left": None,
+                                                 "enforced": False, "locked": False})
+            self.assertNotIn("pro", account, "nobody is told about Pro")
+            for path in ("/api/progress/", "/api/schedule/", "/api/assessments/", "/api/practice/", f"/api/day/{timezone.localdate()}/"):
+                with self.subTest(path=path):
+                    self.assertEqual(member.get(path).status_code, 200)
+            self.assertEqual(member.get("/api/billing/").status_code, 404)
+            self.assertEqual(member.send("post", "/api/billing/order/", {"plan": "monthly"}).status_code, 404)
+            self.assertEqual(member.send("post", "/api/billing/verify/", {}).status_code, 404)
+            self.assertEqual(Client().post("/api/billing/webhook/", b"{}", content_type="application/json").status_code, 404)
+            self.assertNotIn("razorpay", member.get("/api/meta/")["Content-Security-Policy"])
+
+    def test_trial_then_paywall_when_pro_is_on(self):
         self.signup()
         member = self.member()
         self.assertEqual(member.send("post", "/api/onboarding/", {"stack": "python"}).status_code, 201)
         user = get_user_model().objects.get()
         get_user_model().objects.filter(pk=user.pk).update(date_joined=timezone.now() - timedelta(days=8))
-        # Not enforced until Razorpay works: an expired trial keeps everything open.
-        access = member.get("/api/meta/").json()["account"]["access"]
-        self.assertEqual((access["status"], access["enforced"], access["locked"]), ("expired", False, False))
-        self.assertEqual(member.get("/api/progress/").status_code, 200)
-        with override_settings(PREPTRACK_PAYWALL="on"):
-            self.assertTrue(member.get("/api/meta/").json()["account"]["access"]["locked"])
-            for path in ("/api/progress/", "/api/schedule/", "/api/assessments/", "/api/practice/", f"/api/day/{timezone.localdate()}/"):
-                with self.subTest(path=path):
-                    self.assertEqual(member.get(path).status_code, 402)
-            self.assertEqual(member.send("post", "/api/tutor/ask/", {"question": "heaps"}).status_code, 402)
-            for path in ("/api/meta/", "/api/dashboard/", "/api/roadmap/", "/api/settings/", "/api/billing/"):
-                with self.subTest(path=path):
-                    self.assertEqual(member.get(path).status_code, 200, "the plan and the way to pay stay open")
-            Subscription.objects.create(user=user, plan_code="yearly", current_period_end=timezone.now() + timedelta(days=365))
-            self.assertEqual(member.get("/api/meta/").json()["account"]["access"]["status"], "pro")
+        with override_settings(PREPTRACK_PAYMENTS="2020-01-01"):
+            # Not enforced until Razorpay works: an expired trial keeps everything open.
+            access = member.get("/api/meta/").json()["account"]["access"]
+            self.assertEqual((access["status"], access["enforced"], access["locked"]), ("expired", False, False))
             self.assertEqual(member.get("/api/progress/").status_code, 200)
-        with override_settings(RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s"):
-            Subscription.objects.all().delete()
-            self.assertTrue(member.get("/api/meta/").json()["account"]["access"]["locked"], "auto: on once checkout works")
+            self.assertEqual(member.get("/api/billing/").status_code, 200)
+            with override_settings(RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s"):
+                self.assertTrue(member.get("/api/meta/").json()["account"]["access"]["locked"], "locked once checkout works")
+                for path in ("/api/progress/", "/api/schedule/", "/api/assessments/", "/api/practice/", f"/api/day/{timezone.localdate()}/"):
+                    with self.subTest(path=path):
+                        self.assertEqual(member.get(path).status_code, 402)
+                self.assertEqual(member.send("post", "/api/tutor/ask/", {"question": "heaps"}).status_code, 402)
+                for path in ("/api/meta/", "/api/dashboard/", "/api/roadmap/", "/api/settings/", "/api/billing/"):
+                    with self.subTest(path=path):
+                        self.assertEqual(member.get(path).status_code, 200, "the plan and the way to pay stay open")
+                Subscription.objects.create(user=user, plan_code="yearly", current_period_end=timezone.now() + timedelta(days=365))
+                self.assertEqual(member.get("/api/meta/").json()["account"]["access"]["status"], "pro")
+                self.assertEqual(member.get("/api/progress/").status_code, 200)
+
+    def test_learners_who_joined_before_the_launch_get_their_trial_from_launch_day(self):
+        self.signup()
+        member = self.member()
+        self.assertEqual(member.send("post", "/api/onboarding/", {"stack": "python"}).status_code, 201)
+        get_user_model().objects.update(date_joined=timezone.now() - timedelta(days=300))
+        launch = (timezone.localdate() - timedelta(days=2)).isoformat()
+        with override_settings(PREPTRACK_PAYMENTS=launch, RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s"):
+            access = member.get("/api/meta/").json()["account"]["access"]
+            self.assertEqual((access["status"], access["locked"], access["enforced"]), ("trial", False, True))
+            self.assertEqual(access["days_left"], 5)
+            self.assertEqual(access["trial_ends_at"][:10], (timezone.localdate() + timedelta(days=5)).isoformat())
+            self.assertEqual(member.get("/api/progress/").status_code, 200)
 
     def test_signup_is_off_in_local_mode(self):
         with override_settings(PREPTRACK_AUTH="local", SUPABASE_URL=""):
             self.assertEqual(self.signup().status_code, 404)
-            self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "local")
+            self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "free")
+            with override_settings(PREPTRACK_PAYMENTS="2020-01-01"):
+                self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "local", "no trial on your own computer")

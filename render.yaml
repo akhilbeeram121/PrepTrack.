@@ -31,13 +31,11 @@ services:
       - key: PREPTRACK_ENCRYPTION_KEY
         sync: false
       # --- Behaviour ---
-      - key: PREPTRACK_PAYWALL
-        value: auto
       - key: PREPTRACK_TIMEZONE
         value: Asia/Kolkata
       - key: WEB_THREADS
         value: "4"
       - key: PYTHONUNBUFFERED
         value: "1"
-      # Razorpay (leave empty until payments go live; then set all three in the Dashboard):
-      # RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+      # Razorpay: only when PrepTrack Pro goes live (PREPTRACK_PAYMENTS in backend/preptrack/settings.py).
+      # Set all three in the Dashboard, never here: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET

@@ -4,8 +4,12 @@ from functools import lru_cache
 
 from django.conf import settings
 
+from . import access
+from .services import billing
+
 # Razorpay Checkout loads its script from checkout.razorpay.com and opens its payment
-# window in an iframe served by api.razorpay.com. Only allowed when Razorpay is set up.
+# window in an iframe served by api.razorpay.com. Only allowed when checkout can happen:
+# the PrepTrack Pro switch is on and the Razorpay keys are set.
 RAZORPAY_SCRIPT = ("https://checkout.razorpay.com",)
 RAZORPAY_FRAMES = ("https://api.razorpay.com", "https://checkout.razorpay.com")
 RAZORPAY_CONNECT = ("https://api.razorpay.com", "https://lumberjack.razorpay.com")
@@ -49,7 +53,8 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         if not request.path.startswith("/admin/"):
             policy = content_security_policy(
-                settings.SUPABASE_URL if settings.PREPTRACK_AUTH == "supabase" else "", bool(settings.RAZORPAY_KEY_ID)
+                settings.SUPABASE_URL if settings.PREPTRACK_AUTH == "supabase" else "",
+                access.payments_enabled() and billing.configured(),
             )
             response.setdefault("Content-Security-Policy", policy)
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")

@@ -21,7 +21,7 @@ export function TrialBanner() {
   const { data: meta } = useMeta();
   const [hidden, setHidden] = useState(() => sessionStorage.getItem("preptrack-trial-banner") === "hidden");
   const access = meta?.account.access;
-  if (!access || hidden || access.status === "local" || access.status === "pro" || access.locked) return null;
+  if (!access || hidden || access.status === "free" || access.status === "local" || access.status === "pro" || access.locked) return null;
   const trial = access.status === "trial";
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent-soft/50 px-4 py-3 text-[13px] text-ink-800" data-testid="trial-banner">

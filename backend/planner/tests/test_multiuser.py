@@ -25,6 +25,7 @@ class SignInTests(ScopedTestCase):
         response = Client(HTTP_AUTHORIZATION=f"Bearer {token}").get(path)
         self.assertEqual(response.status_code, 401, response.content[:200])
 
+    @override_settings(PREPTRACK_PAYMENTS="2020-01-01")  # so /api/billing/ exists
     def test_every_data_endpoint_needs_a_valid_token(self):
         anonymous = Client()
         for path in ("/api/meta/", "/api/dashboard/", "/api/tasks/", "/api/practice/", "/api/billing/", "/api/settings/"):
