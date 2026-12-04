@@ -46,6 +46,27 @@ await step("Dashboard renders KPIs, charts and today's plan", async () => {
   await shot("desktop-dashboard");
 });
 
+await step("Dashboard: streak calendar with emojis and the sidebar contest card", async () => {
+  const calendar = page.getByTestId("streak-calendar");
+  await calendar.waitFor();
+  await calendar.locator("[data-today]").waitFor();
+  await calendar.locator('[data-mood="fire"], [data-mood="ok"], [data-mood="sad"]').first().waitFor();
+  if ((await calendar.locator("[data-today]").count()) !== 1) throw new Error("exactly one cell is today");
+  if (await calendar.getByRole("button", { name: "Next month" }).isEnabled()) throw new Error("the calendar must not go past the current month");
+  const contest = page.getByTestId("contest-card");
+  await contest.waitFor();
+  await contest.getByRole("tab", { name: "CodeChef" }).click();
+  await contest.getByText("Starters").waitFor();
+  const cc = await contest.getByRole("link").getAttribute("href");
+  if (cc !== "https://www.codechef.com/contests") throw new Error(`CodeChef link ${cc}`);
+  await contest.getByRole("tab", { name: "Codeforces" }).click();
+  await contest.getByText("No fixed slot").waitFor();
+  await contest.getByRole("tab", { name: "LeetCode" }).click();
+  await contest.getByText(/Weekly Contest|Biweekly Contest/).waitFor();
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await page.getByTestId("contest-card").getByRole("tab", { selected: true }).textContent()) !== "LC") throw new Error("platform choice must persist");
+});
+
 await step("Checkbox completes a task and persists after reload", async () => {
   const box = page.locator('[role="checkbox"][aria-checked="false"]').first();
   const label = await box.getAttribute("aria-label");
@@ -166,13 +187,32 @@ await step("Planner: daily FAANG assignment, GFG links, videos and the optional 
   await page.getByText(/do it any day/).waitFor();
   await page.getByText(/^Video lessons ·/).waitFor();
   await page.keyboard.press("Escape");
-  const videos = page.locator('[data-testid="task-item"]').getByRole("button", { name: /^Video lessons:/ }).first();
-  await videos.click();
-  const video = await page.getByRole("link", { name: /YouTube/ }).first().getAttribute("href");
-  if (!video.startsWith("https://www.youtube.com/watch?v=")) throw new Error(`video link ${video}`);
-  await page.keyboard.press("Escape");
   await card.scrollIntoViewIfNeeded();
   await shot("desktop-planner-assignment", false);
+});
+
+await step("Planner: tasks show only main tags + a criticality dot; resources float on hover", async () => {
+  const items = page.locator('[data-testid="task-item"]');
+  await items.first().waitFor();
+  if (await items.getByText(/\d+ videos$/).count()) throw new Error("video tags must not be shown at first glance");
+  if (await items.getByRole("link", { name: /^GeeksforGeeks reading/ }).count()) throw new Error("GFG tags must not be shown at first glance");
+  await page.getByTestId("criticality").first().waitFor();
+  const task = items.filter({ has: page.getByRole("button", { name: /^Resources for/ }) }).first();
+  await task.scrollIntoViewIfNeeded();
+  await task.hover();
+  const resources = page.getByTestId("task-resources");
+  await resources.waitFor();
+  const video = await resources.getByRole("link", { name: /YouTube/ }).first().getAttribute("href");
+  if (!video.startsWith("https://www.youtube.com/watch?v=")) throw new Error(`video link ${video}`);
+  const gfg = await resources.getByRole("link", { name: /^GeeksforGeeks reading/ }).first().getAttribute("href");
+  if (!gfg.startsWith("https://www.geeksforgeeks.org/")) throw new Error(`GFG link ${gfg}`);
+  await shot("desktop-task-resources", false);
+  await page.mouse.move(5, 5);
+  await resources.waitFor({ state: "detached" });
+  await task.getByRole("button", { name: /^Resources for/ }).click();
+  await resources.waitFor();
+  await page.keyboard.press("Escape");
+  await resources.waitFor({ state: "detached" });
 });
 
 await step("Questions: company-wise and topic-wise bank", async () => {

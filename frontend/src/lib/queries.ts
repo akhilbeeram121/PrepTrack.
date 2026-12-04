@@ -57,7 +57,7 @@ export const useDashboard = () => useQuery({ queryKey: keys.dashboard, queryFn: 
 export const useDay = (date: string) =>
   useQuery({ queryKey: keys.day(date), queryFn: () => api.get<DayDetail>(`/day/${date}/`), placeholderData: keepPreviousData });
 export const useSchedule = () => useQuery({ queryKey: keys.schedule, queryFn: () => api.get<ScheduleOverview>("/schedule/") });
-export const useProgress = () => useQuery({ queryKey: keys.progress, queryFn: () => api.get<Progress>("/progress/") });
+export const useProgress = (enabled = true) => useQuery({ queryKey: keys.progress, queryFn: () => api.get<Progress>("/progress/"), enabled });
 export const useRoadmap = () => useQuery({ queryKey: keys.roadmap, queryFn: () => api.get<Roadmap>("/roadmap/") });
 export const useTopic = (id: number | null) =>
   useQuery({ queryKey: keys.topic(id ?? 0), queryFn: () => api.get<TopicDetail>(`/topics/${id}/`), enabled: !!id });

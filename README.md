@@ -58,8 +58,9 @@ three weeks of realistic history instead.
 
 | Page | What it does |
 | --- | --- |
-| **Dashboard** | Overall completion, today's study time against your budget, completed/pending/missed counts, weekly and 8-week charts, progress by track, focus areas and insights |
-| **Daily Planner** | Each day's tasks with checkboxes, a GeeksforGeeks reading and **2–3 YouTube video lessons** per topic (Striver and Abdul Bari for DSA), the **daily FAANG assignment**, the **optional track** (that day's lessons plus its own daily assignment), *Study more today*, *Lighter day*, move/postpone/skip and your own tasks |
+| **Dashboard** | A **streak calendar** on top (one emoji per day: 🔥 every planned task done, 👍 at least one, 😢 nothing; browse earlier months), overall completion, today's study time against your budget, completed/pending/missed counts, weekly and 8-week charts, progress by track, focus areas and insights |
+| **Daily Planner** | Each day's tasks with checkboxes, showing only the main tag (DSA, Java, CS…) and a red/yellow/green **criticality dot**; rest the pointer on a task (or tap its 📎 chip) for its GeeksforGeeks reading, **2–3 YouTube video lessons** per topic (Striver and Abdul Bari for DSA) and practice links. Also the **daily FAANG assignment**, the **optional track** (that day's lessons plus its own daily assignment), *Study more today*, *Lighter day*, move/postpone/skip and your own tasks |
+| **Next contest** (sidebar) | The next LeetCode (weekly/biweekly), CodeChef (Starters) or Codeforces contest, with a platform toggle and a link to the contest page. Light yellow on contest day, orange in the last two hours, red while it runs. Times are computed from the platforms' fixed weekly slots in the browser (no fetching); Codeforces has no fixed slot, so it links to the schedule |
 | **6-Month Roadmap** | Months → weeks → topics for your track. Every track filter shows only the weeks that contain it; the optional track has its own filter and topic sheets |
 | **Smart Schedule** | Deadline health, 3-week load chart, rescheduled/postponed/overflow lists and a rescheduling log |
 | **Progress Tracker** | Weekly and monthly performance, effort ranking, track radar, heatmap, burndown, weekday consistency, topic table |

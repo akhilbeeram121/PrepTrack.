@@ -23,6 +23,7 @@ import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { DayBarsChart, WeeklyTrendChart } from "../components/charts";
+import { StreakCalendar } from "../components/StreakCalendar";
 import { useTaskActions } from "../components/TaskActions";
 import { BudgetMeter, TaskItem } from "../components/tasks";
 import { TrackIcon } from "../components/TrackIcon";
@@ -109,6 +110,8 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
+      <StreakCalendar dashboard={data} />
+
       {/* Hero */}
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <FadeIn className="lg:col-span-8">

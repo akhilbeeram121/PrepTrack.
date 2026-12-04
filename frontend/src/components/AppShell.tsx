@@ -23,6 +23,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { fmtDate, fmtMinutes, greeting } from "../lib/format";
 import { setTheme, useTheme } from "../lib/theme";
 import { useDashboard, useMeta } from "../lib/queries";
+import { ContestCard } from "./Contests";
 import { OverlayRoot } from "./overlay";
 import { useTaskActions } from "./TaskActions";
 import { TrialBanner } from "./Trial";
@@ -112,6 +113,7 @@ function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <ContestCard className="mx-3 mt-3" />
       {plan && (
         <div className="m-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200 shadow-[var(--shadow-soft)]">
           <div className="flex items-center justify-between">
