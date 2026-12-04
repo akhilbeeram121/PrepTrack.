@@ -243,23 +243,32 @@ export interface WeekStat {
   is_current: boolean;
 }
 
+/** Today's budget line: what's done, what's still scheduled and what's free. */
+export interface TodaySummary {
+  capacity: number;
+  default_limit: number;
+  is_extended: boolean;
+  planned_minutes: number;
+  completed_minutes: number;
+  completed_planned_minutes: number;
+  scheduled_minutes: number;
+  completed_tasks: number;
+  pending_tasks: number;
+  free_minutes: number;
+}
+
+/** GET /today/: the top bar's numbers, a few hundred bytes instead of the dashboard. */
+export interface Today extends TodaySummary {
+  today: ISODate;
+  streak_days: number;
+}
+
 export interface Dashboard {
   today: ISODate;
   plan: PlanInfo;
   completion: Completion;
   counts: StatusCounts;
-  today_summary: {
-    capacity: number;
-    default_limit: number;
-    is_extended: boolean;
-    planned_minutes: number;
-    completed_minutes: number;
-    completed_planned_minutes: number;
-    scheduled_minutes: number;
-    completed_tasks: number;
-    pending_tasks: number;
-    free_minutes: number;
-  };
+  today_summary: TodaySummary;
   study: {
     today_minutes: number;
     avg_7d: number;

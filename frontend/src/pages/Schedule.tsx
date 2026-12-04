@@ -24,7 +24,7 @@ import { WEEKLY_COLOR } from "../components/TrackIcon";
 import { Badge, Button, Card, CardHeader, EmptyState, ErrorState, FadeIn, PageHeader, PageSkeleton } from "../components/ui";
 import { api } from "../lib/api";
 import { fmtDate, fmtHours, fmtMinutes, relativeDay } from "../lib/format";
-import { errorMessage, useMeta, useSchedule } from "../lib/queries";
+import { errorMessage, invalidatePlan, useMeta, useSchedule } from "../lib/queries";
 import type { ScheduleOverview, TaskEvent } from "../lib/types";
 
 const HEALTH = {
@@ -135,7 +135,7 @@ export default function Schedule() {
   const replan = useMutation({
     mutationFn: () => api.post<{ result: { moved: number; overflow: number; restored: number } }>("/schedule/replan/"),
     onSuccess: ({ result }) => {
-      client.invalidateQueries();
+      invalidatePlan(client);
       toast.success("Schedule re-optimized", {
         description: result.moved || result.restored || result.overflow ? `${result.moved} moved · ${result.restored} restored · ${result.overflow} postponed` : "Everything was already in its best slot.",
       });

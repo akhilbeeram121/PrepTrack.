@@ -1,4 +1,5 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { toast } from "sonner";
 
 import { api, ApiError } from "./api";
@@ -22,12 +23,14 @@ import type {
   Task,
   TaskStatus,
   TaskWithEvents,
+  Today,
   TopicDetail,
 } from "./types";
 
 export const keys = {
   meta: ["meta"] as const,
   dashboard: ["dashboard"] as const,
+  today: ["today"] as const,
   day: (date: string) => ["day", date] as const,
   schedule: ["schedule"] as const,
   progress: ["progress"] as const,
@@ -41,6 +44,8 @@ export const keys = {
   billing: ["billing"] as const,
 };
 
+/** Account, plan window and tracks. Changes only through settings, onboarding, reset or
+ * billing writes (which refresh it) and at the day rollover (see useDayRollover). */
 export function useMeta() {
   return useQuery({
     queryKey: keys.meta,
@@ -49,11 +54,12 @@ export function useMeta() {
       api.rememberToken(meta.csrf_token);
       return meta;
     },
-    refetchInterval: 5 * 60_000,
   });
 }
 
 export const useDashboard = () => useQuery({ queryKey: keys.dashboard, queryFn: () => api.get<Dashboard>("/dashboard/") });
+/** The top bar's numbers; `enabled: false` where the bar is not shown (small screens). */
+export const useToday = (enabled = true) => useQuery({ queryKey: keys.today, queryFn: () => api.get<Today>("/today/"), enabled });
 export const useDay = (date: string) =>
   useQuery({ queryKey: keys.day(date), queryFn: () => api.get<DayDetail>(`/day/${date}/`), placeholderData: keepPreviousData });
 export const useSchedule = () => useQuery({ queryKey: keys.schedule, queryFn: () => api.get<ScheduleOverview>("/schedule/") });
@@ -108,20 +114,63 @@ export function useSolveQuestion() {
     onMutate: (change) => {
       for (const prefix of ["questions", "day", "assessment"]) client.setQueriesData({ queryKey: [prefix] }, (old: unknown) => patchQuestions(old, change));
     },
-    onError: (error) => {
-      toast.error(errorMessage(error));
-      client.invalidateQueries();
-    },
+    onError: (error) => toast.error(errorMessage(error)),
     onSettled: () => {
+      // Also undoes the optimistic patch when the save failed.
       for (const prefix of ["questions", "day", "assessment", "assessments"]) client.invalidateQueries({ queryKey: [prefix] });
     },
   });
 }
 
-/** Everything depends on the schedule, so refresh all cached views after a change. */
-export function useRefreshAll() {
+/** Every view that reads the schedule or progress. Task and budget changes refresh these and
+ * nothing else: meta, settings, billing, the question bank, account and tutor state are left
+ * alone because such changes never affect them (each API call costs database egress). */
+const PLAN_KEYS = ["dashboard", "today", "day", "schedule", "progress", "roadmap", "task", "assessments", "assessment", "attempt"];
+
+export function invalidatePlan(client: QueryClient) {
+  return Promise.all(PLAN_KEYS.map((key) => client.invalidateQueries({ queryKey: [key] })));
+}
+
+const localDate = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+
+/**
+ * Cached views stay fresh for minutes and are not refetched on every tab switch, so this hook
+ * covers the one change that happens on its own: the date. When the device's local date
+ * differs from the one at the last check (the tab was hidden over midnight, or the midnight
+ * timer fires) every cached view is refetched. It compares device date to device date, not
+ * to the server's `today`, so a learner in another time zone isn't refetching on every focus.
+ */
+export function useDayRollover() {
   const client = useQueryClient();
-  return () => client.invalidateQueries();
+  useEffect(() => {
+    let seen = localDate();
+    let timer: ReturnType<typeof setTimeout>;
+    const check = () => {
+      const now = localDate();
+      if (now !== seen) {
+        seen = now;
+        client.invalidateQueries();
+      }
+    };
+    const schedule = () => {
+      const next = new Date();
+      next.setHours(24, 0, 1, 0); // one second past the next local midnight
+      timer = setTimeout(() => {
+        check();
+        schedule();
+      }, next.getTime() - Date.now());
+    };
+    const onVisible = () => document.visibilityState === "visible" && check();
+    document.addEventListener("visibilitychange", onVisible);
+    schedule();
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      clearTimeout(timer);
+    };
+  }, [client]);
 }
 
 export function errorMessage(error: unknown): string {
@@ -156,7 +205,7 @@ export function useTaskAction() {
     onError: (error) => {
       toast.error(errorMessage(error));
     },
-    onSettled: () => client.invalidateQueries(),
+    onSettled: () => invalidatePlan(client),
   });
 }
 
@@ -165,7 +214,7 @@ export function useMoveTask() {
   return useMutation({
     mutationFn: ({ task, date, extend }: { task: Task; date: string; extend?: boolean }) =>
       api.post<Task>(`/tasks/${task.id}/move/`, { date, extend: !!extend }),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
   });
 }
 
@@ -174,7 +223,7 @@ export function useExtendToday() {
   return useMutation({
     mutationFn: ({ extra, pull = true }: { extra: number; pull?: boolean }) =>
       api.post<Budget>("/today/extend/", { extra_minutes: extra, pull }),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -183,7 +232,7 @@ export function useSetBudget() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (minutes: number) => api.post<Budget>("/today/budget/", { minutes }),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -192,7 +241,7 @@ export function useResetBudget() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: () => api.post<Budget>("/today/reset-budget/"),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -201,7 +250,7 @@ export function usePullNext() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: () => api.post<Budget>("/today/pull-next/"),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -211,7 +260,7 @@ export function useUpdateTask() {
   return useMutation({
     mutationFn: ({ id, ...body }: { id: number } & Partial<Pick<Task, "title" | "notes" | "estimated_minutes" | "actual_minutes" | "priority" | "description">>) =>
       api.patch<Task>(`/tasks/${id}/`, body),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -221,7 +270,7 @@ export function useCreateTask() {
   return useMutation({
     mutationFn: (body: { title: string; estimated_minutes: number; priority: number; planned_date: string; track: string | null; description: string }) =>
       api.post<Task>("/tasks/", body),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }
@@ -230,7 +279,7 @@ export function useDeleteTask() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => api.delete<void>(`/tasks/${id}/`),
-    onSuccess: () => client.invalidateQueries(),
+    onSuccess: () => invalidatePlan(client),
     onError: (error) => toast.error(errorMessage(error)),
   });
 }

@@ -22,7 +22,7 @@ import { Link, NavLink, useLocation } from "react-router";
 
 import { fmtDate, fmtMinutes, greeting } from "../lib/format";
 import { setTheme, useTheme } from "../lib/theme";
-import { useDashboard, useMeta } from "../lib/queries";
+import { useMeta, useToday } from "../lib/queries";
 import { ContestCard } from "./Contests";
 import { OverlayRoot } from "./overlay";
 import { useTaskActions } from "./TaskActions";
@@ -131,11 +131,23 @@ function Sidebar() {
   );
 }
 
+/** The bar is `hidden lg:flex`, so its data is only fetched where it is shown. */
+function useIsLargeScreen() {
+  const query = "(min-width: 1024px)";
+  const [large, setLarge] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setLarge(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return large;
+}
+
 function TopBar() {
   const { data: meta } = useMeta();
-  const { data: dash } = useDashboard();
+  const { data: summary } = useToday(useIsLargeScreen());
   const actions = useTaskActions();
-  const summary = dash?.today_summary;
   return (
     <header className="sticky top-0 z-20 hidden h-[68px] items-center justify-between gap-4 border-b border-sand-200/60 bg-canvas/75 px-8 backdrop-blur-xl lg:flex">
       <div className="min-w-0">
@@ -153,9 +165,9 @@ function TopBar() {
             </span>
           </div>
         )}
-        {dash && dash.study.streak_days > 0 && (
+        {summary && summary.streak_days > 0 && (
           <div className="flex items-center gap-1.5 rounded-xl bg-accent-soft px-3 py-2 text-[12.5px] font-medium text-accent-strong" title="Current study streak">
-            <Flame className="size-4" /> {dash.study.streak_days}-day streak
+            <Flame className="size-4" /> {summary.streak_days}-day streak
           </div>
         )}
         <ThemeToggle />

@@ -7,7 +7,7 @@ import PrepTrackAI from "./components/PrepTrackAI";
 import { TaskActionsProvider } from "./components/TaskActions";
 import { PaidRoute, usePaymentRequiredListener } from "./components/Trial";
 import { ButtonLink, Card, PageSkeleton } from "./components/ui";
-import { errorMessage, useMeta } from "./lib/queries";
+import { errorMessage, useDayRollover, useMeta } from "./lib/queries";
 import Dashboard from "./pages/Dashboard";
 
 const Planner = lazy(() => import("./pages/Planner"));
@@ -60,6 +60,7 @@ export default function App() {
 
 function PrepTrack() {
   usePaymentRequiredListener();
+  useDayRollover();
   return (
     <TaskActionsProvider>
       <AppShell>

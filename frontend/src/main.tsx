@@ -12,11 +12,14 @@ import { Toaster } from "sonner";
 import App from "./App";
 import { ApiError } from "./lib/api";
 
+// Every API call costs database egress on the server, so cached views are reused for a few
+// minutes and are not refetched on each tab switch. Writes refresh what they change
+// (invalidatePlan), and useDayRollover refreshes everything when the date changes.
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 20_000,
-      refetchOnWindowFocus: true,
+      staleTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
       retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
     },
   },
