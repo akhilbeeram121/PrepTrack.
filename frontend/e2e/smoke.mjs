@@ -36,6 +36,17 @@ const api = (path) => page.waitForResponse((r) => r.url().includes(path) && r.re
 const shot = (name, full = true) => page.screenshot({ path: `${OUT}${name}.png`, fullPage: full });
 const settle = () => page.waitForLoadState("networkidle").catch(() => {});
 
+// Every /api/ call costs database egress on the server, so a few flows have a request budget.
+// A failure here means a page or action started fetching more than it needs.
+const apiCalls = [];
+const trackApi = (p, calls) => p.on("request", (r) => r.url().includes("/api/") && calls.push(`${r.method()} ${new URL(r.url()).pathname}`));
+trackApi(page, apiCalls);
+const budgets = [];
+const expectCalls = (label, calls, max) => {
+  budgets.push(`  ${label}: ${calls.length} API call${calls.length === 1 ? "" : "s"} (budget ${max})${calls.length ? "\n      " + calls.join("\n      ") : ""}`);
+  if (calls.length > max) throw new Error(`${label}: ${calls.length} API calls, budget ${max}:\n${calls.join("\n")}`);
+};
+
 await step("Dashboard renders KPIs, charts and today's plan", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.getByText("Today's plan").first().waitFor();
@@ -43,6 +54,8 @@ await step("Dashboard renders KPIs, charts and today's plan", async () => {
   await page.locator(".recharts-surface").first().waitFor();
   await page.waitForTimeout(1300);
   if (await page.getByTestId("trial-banner").count()) throw new Error("no trial banner while Pro is switched off");
+  // auth config, meta, dashboard and the top bar's /today/ (+1 margin).
+  expectCalls("First load of the dashboard", apiCalls.slice(), 5);
   await shot("desktop-dashboard");
 });
 
@@ -70,10 +83,14 @@ await step("Dashboard: streak calendar with emojis and the sidebar contest card"
 await step("Checkbox completes a task and persists after reload", async () => {
   const box = page.locator('[role="checkbox"][aria-checked="false"]').first();
   const label = await box.getAttribute("aria-label");
+  const before = apiCalls.length;
   const done = api("/complete/");
   await box.click();
   const res = await done;
   if (res.status() !== 200) throw new Error(`complete returned ${res.status()}`);
+  await settle();
+  // The POST, then the dashboard and the top bar refresh; meta and the rest stay cached (+1 margin).
+  expectCalls("Ticking a task on the dashboard", apiCalls.slice(before), 4);
   await page.reload({ waitUntil: "networkidle" });
   const title = label.replace(/^Complete "/, "").replace(/"$/, "");
   const after = page.locator(`[role="checkbox"][aria-label='Mark "${title}" as not done']`).first();
@@ -102,15 +119,18 @@ await step("Planner: Study more +60 extends today and pulls tasks", async () => 
 });
 
 await step("Planner: move a task to tomorrow from its menu", async () => {
-  const before = await page.locator('[data-testid="task-item"]').count();
-  await page.locator('[data-testid="task-item"]').first().getByRole("button", { name: /More actions/ }).click();
+  const todays = page.getByTestId("day-tasks").locator('[data-testid="task-item"]');
+  await todays.first().getByRole("button", { name: /More actions/ }).click();
   const res = api("/move/");
   await page.getByRole("menuitem", { name: "Move to tomorrow" }).click();
-  if ((await res).status() !== 200) throw new Error("move failed");
+  const response = await res;
+  if (response.status() !== 200) throw new Error("move failed");
+  const moved = await response.json();
   await page.getByText(/Moved to Tomorrow|Scheduled for/).first().waitFor();
   await settle();
-  const after = await page.locator('[data-testid="task-item"]').count();
-  if (after >= before + 1) throw new Error("task list did not shrink");
+  // The task has left today's list (it may show under "Next up"). Counting items across the
+  // page is not a reliable signal: freeing budget can bring a postponed task back into today.
+  await todays.filter({ hasText: moved.title }).waitFor({ state: "detached", timeout: 8000 });
 });
 
 await step("Planner: 'Do today' on a full day asks before extending", async () => {
@@ -163,9 +183,13 @@ await step("Planner: daily FAANG assignment, GFG links, videos and the optional 
   if (!gfg.startsWith("https://www.geeksforgeeks.org/")) throw new Error(`GFG link ${gfg}`);
   const box = card.locator('[role="checkbox"][aria-checked="false"]').first();
   const title = (await box.getAttribute("aria-label")).replace(/^Mark "/, "").replace(/" as solved$/, "");
+  const solveCalls = apiCalls.length;
   const saved = api("/api/practice/");
   await box.click();
   if ((await saved).status() !== 200) throw new Error("solving failed");
+  await settle();
+  // The PATCH and the day's refresh; the question bank and quizzes aren't open (+1 margin).
+  expectCalls("Solving an assignment question on the planner", apiCalls.slice(solveCalls), 3);
   await page.reload({ waitUntil: "networkidle" });
   await page.getByTestId("daily-assignment").getByRole("checkbox", { name: `Mark "${title}" as unsolved`, exact: true }).waitFor();
   const optional = page.getByTestId("optional-track");
@@ -173,11 +197,14 @@ await step("Planner: daily FAANG assignment, GFG links, videos and the optional 
   await optional.getByText("Optional · not counted").first().waitFor();
   await optional.getByTestId("optional-assignment").waitFor();
   const before = await page.getByText(/planned today/).first().textContent();
+  const calls = apiCalls.length;
   const done = api("/complete/");
   await optional.getByRole("checkbox", { name: /^Complete optional lesson/ }).first().click();
   if ((await done).status() !== 200) throw new Error("optional lesson failed");
   await page.getByText("Optional lesson done").first().waitFor();
   await settle();
+  // The POST, then the day and the top bar refresh (+1 margin).
+  expectCalls("Ticking a task on the planner", apiCalls.slice(calls), 4);
   const after = await page.getByText(/planned today/).first().textContent();
   if (before !== after) throw new Error(`optional work changed the budget: ${before} -> ${after}`);
   await optional.getByRole("checkbox", { name: /^Mark optional lesson .* as not done$/ }).first().waitFor();
@@ -393,9 +420,14 @@ globalThis.mobilePage = m;
 m.on("pageerror", (err) => consoleErrors.push(err.message));
 
 await step("Mobile: dashboard with bottom navigation", async () => {
+  const mobileCalls = [];
+  trackApi(m, mobileCalls);
   await m.goto(BASE + "/", { waitUntil: "networkidle" });
   await m.getByRole("navigation", { name: "Primary" }).waitFor();
   await m.waitForTimeout(1300);
+  // No top bar on small screens, so no /today/: auth config, meta, dashboard (+1 margin).
+  expectCalls("First load of the dashboard on mobile", mobileCalls.slice(), 4);
+  if (mobileCalls.some((c) => c.endsWith("/api/today/"))) throw new Error("the hidden top bar must not fetch /today/ on mobile");
   await m.screenshot({ path: `${OUT}mobile-dashboard.png`, fullPage: false });
   await m.screenshot({ path: `${OUT}mobile-dashboard-full.png`, fullPage: true });
 });
@@ -423,6 +455,7 @@ await step("Mobile: progress page", async () => {
 await browser.close();
 
 console.log(results.join("\n"));
+if (budgets.length) console.log("\nAPI request budgets:\n" + budgets.join("\n"));
 const realErrors = consoleErrors.filter((e) => !/Failed to load resource: the server responded with a status of (409|404)/.test(e));
 if (realErrors.length) console.log("\nConsole errors:\n" + [...new Set(realErrors)].join("\n"));
 console.log(`\n${results.length - problems.length}/${results.length} steps passed. Screenshots: ${OUT}`);

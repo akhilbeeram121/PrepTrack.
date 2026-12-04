@@ -154,7 +154,7 @@ export default function Planner() {
                 icon={<ListChecks className="size-4" />}
                 action={isFetching ? <span className="text-[12px] text-ink-400">Syncing…</span> : null}
               />
-              <div className={clsx("-mx-2 mt-3 space-y-0.5 transition-opacity", isFetching && "opacity-70")}>
+              <div className={clsx("-mx-2 mt-3 space-y-0.5 transition-opacity", isFetching && "opacity-70")} data-testid="day-tasks">
                 {day.tasks.length === 0 && (
                   <EmptyState
                     icon={<CalendarDays className="size-5" />}
