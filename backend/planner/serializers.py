@@ -70,6 +70,10 @@ def task_dict(task: Task) -> dict:
     }
 
 
+# The joined topic's text and JSON, which task_dict never shows (topic_brief has the rest).
+TOPIC_TEXT_ON_TASK = ("topic__summary", "topic__resources", "topic__practice_links")
+
+
 def hydrate(tasks) -> dict[int, dict]:
     """Full task dicts for a small subset of tasks, keyed by id, with one query.
 
@@ -80,7 +84,7 @@ def hydrate(tasks) -> dict[int, dict]:
     ids = list(dict.fromkeys(t if isinstance(t, int) else t.id for t in tasks))
     if not ids:
         return {}
-    rows = Task.all_objects.select_related("topic", "track").filter(id__in=ids)
+    rows = Task.all_objects.select_related("topic", "track").defer(*TOPIC_TEXT_ON_TASK).filter(id__in=ids)
     return {t.id: task_dict(t) for t in rows}
 
 

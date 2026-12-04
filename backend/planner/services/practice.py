@@ -10,7 +10,7 @@ from ..data.curriculum import OPTIONAL_TOPICS, STACK_TOPICS, canonical_slug, sta
 from ..data.interview_bank import TOPIC_INFO, TRACK_LABELS
 from ..data.topic_reading import BY_TOPIC
 from ..models import PLAN_WEEKS, PlanSettings, PracticeRecord, Task
-from ..serializers import task_dict
+from ..serializers import task_dicts
 from . import clock
 from . import question_catalog as catalog
 
@@ -59,8 +59,10 @@ def _daily(chosen: list[tuple[str, str]], offset: int, stack: str, avoid: frozen
 
 
 def _optional_lessons(plan: PlanSettings, day: date, offset: int) -> tuple[list[Task], str]:
+    """The day's optional lessons as light rows (the picks are hydrated by the caller)."""
     optional = list(Task.all_objects.filter(is_optional=True).exclude(status=Task.Status.SKIPPED)
-                    .select_related("topic", "track").order_by("planned_date", "sequence", "id"))
+                    .select_related("topic").only("id", "planned_date", "sequence", "source_attempt", "topic", "topic__slug", "topic__name")
+                    .order_by("planned_date", "sequence", "id"))
     picks = [t for t in optional if t.planned_date == day]
     reason = f"{TRACK_LABELS[plan.optional_stack]} lessons that match this plan day"
     lessons = [t for t in optional if t.source_attempt_id is None]
@@ -84,7 +86,8 @@ def day_work(plan: PlanSettings, day: date, tasks) -> dict:
     if review:
         start, _ = plan.week_range(plan.week_of(day))
         # Weekly review, assessment and buffer days revisit topics introduced this week.
-        recent = Task.objects.filter(planned_date__range=(start, day), topic__isnull=False).select_related("topic").order_by("-planned_date", "sequence")
+        recent = (Task.objects.filter(planned_date__range=(start, day), topic__isnull=False).select_related("topic")
+                  .only("id", "topic", "topic__slug", "topic__name").order_by("-planned_date", "sequence"))
         for t in recent:
             if t.topic.slug in TOPIC_INFO:
                 topics.setdefault(t.topic.slug, t.topic.name)
@@ -98,7 +101,7 @@ def day_work(plan: PlanSettings, day: date, tasks) -> dict:
     shown = frozenset(q["key"] for g in groups for q in g["questions"])
     optional_groups, optional_stats = _groups(plan, _daily(list(optional_topics.items())[:2], offset, plan.optional_stack, shown))
     return {**base, "assignments": groups, "assignment_stats": stats, "assignment_review": review,
-            "optional_lessons": [task_dict(t) for t in lessons], "optional_reason": reason,
+            "optional_lessons": task_dicts(lessons), "optional_reason": reason,
             "optional_assignments": optional_groups, "optional_assignment_stats": optional_stats}
 
 

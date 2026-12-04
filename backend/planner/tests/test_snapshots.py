@@ -51,21 +51,33 @@ ENDPOINTS = {
 BUDGETS: dict[str, int] = {
     "meta": 5,
     "dashboard": 20,
+    "day-today": 14,
+    "day-past": 14,
+    "day-future": 13,
     "progress": 15,
     "schedule": 12,
     "roadmap": 11,
+    "assessments": 14,
+    "assessment-1": 10,
 }
 
 # Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
-# hydration queries (the ones that build full task dicts for a small subset of rows).
+# queries (the ones that build full task dicts for the few rows a page lists).
 TASK_TEXT = [("planner_task", "description"), ("planner_task", "links"), ("planner_task", "notes")]
 TOPIC_TEXT = [("planner_topic", "summary"), ("planner_topic", "resources"), ("planner_topic", "practice_links")]
-FORBIDDEN_COLUMNS: dict[str, dict] = {
-    "dashboard": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
-    "progress": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
-    "schedule": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
+FORBIDDEN_COLUMNS: dict[str, list[dict]] = {
+    "dashboard": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1}],
+    "progress": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1}],
+    "schedule": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1}],
     # The roadmap shows each topic's summary, but never a task's text.
-    "roadmap": {"columns": TASK_TEXT + TOPIC_TEXT[1:], "allowed": 0},
+    "roadmap": [{"columns": TASK_TEXT + TOPIC_TEXT[1:], "allowed": 0}],
+    # A day lists its own tasks, missed/next-up tasks and optional lessons in full; never topic text.
+    "day-today": [{"columns": TASK_TEXT, "allowed": 3}, {"columns": TOPIC_TEXT, "allowed": 0}],
+    "day-past": [{"columns": TASK_TEXT, "allowed": 3}, {"columns": TOPIC_TEXT, "allowed": 0}],
+    "day-future": [{"columns": TASK_TEXT, "allowed": 2}, {"columns": TOPIC_TEXT, "allowed": 0}],
+    "assessments": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 0}],
+    # A quiz page lists its revision tasks and the covered topics' mock links.
+    "assessment-1": [{"columns": TASK_TEXT, "allowed": 1}, {"columns": TOPIC_TEXT[:2], "allowed": 0}],
 }
 
 VOLATILE_KEYS = {"id", "attempt_id", "csrf_token", "created_at", "completed_at", "submitted_at", "generated_at"}
@@ -183,14 +195,15 @@ class SnapshotTests(ScopedTestCase):
                 self.assertLessEqual(len(sql), budget, f"{url} ran {len(sql)} queries (budget {budget}):\n{listing}")
 
     def test_heavy_columns_are_not_fetched(self):
-        for name, rule in FORBIDDEN_COLUMNS.items():
+        for name, rules in FORBIDDEN_COLUMNS.items():
             url = ENDPOINTS[name]
-            with self.subTest(endpoint=url):
-                _, sql = self.fetch(url)
-                patterns = [column_pattern(table, column) for table, column in rule["columns"]]
-                offenders = [s for s in sql if any(p.search(s) for p in patterns)]
-                self.assertLessEqual(
-                    len(offenders), rule.get("allowed", 0),
-                    f"{url} fetched heavy columns in {len(offenders)} queries (allowed {rule.get('allowed', 0)}):\n"
-                    + "\n".join(f"  {s[:200]}" for s in offenders),
-                )
+            _, sql = self.fetch(url)
+            for rule in rules:
+                with self.subTest(endpoint=url, columns=[c for _, c in rule["columns"]]):
+                    patterns = [column_pattern(table, column) for table, column in rule["columns"]]
+                    offenders = [s for s in sql if any(p.search(s) for p in patterns)]
+                    self.assertLessEqual(
+                        len(offenders), rule["allowed"],
+                        f"{url} fetched heavy columns in {len(offenders)} queries (allowed {rule['allowed']}):\n"
+                        + "\n".join(f"  {s[:200]}" for s in offenders),
+                    )

@@ -29,6 +29,7 @@ from .models import (
     Track,
 )
 from .serializers import (
+    TOPIC_TEXT_ON_TASK,
     BudgetSerializer,
     CompleteSerializer,
     ExtendSerializer,
@@ -444,7 +445,7 @@ def _quiz_summaries(settings: PlanSettings, today: date, kind: str) -> tuple[lis
         attempts_by_week[attempt.assessment.week].append(attempt)
     generated = {a.week: a for a in Assessment.objects.filter(kind=kind)}
     topics_by_week: dict[int, list[dict]] = defaultdict(list)
-    topics = Topic.objects.select_related("track").order_by("order")
+    topics = Topic.objects.select_related("track").only("id", "name", "week", "track__slug").order_by("order")
     topics = topics.filter(track__slug=settings.optional_stack) if kind == OPTIONAL else topics.exclude(track__slug=settings.optional_stack)
     for topic in topics:
         topics_by_week[topic.week].append({"id": topic.id, "name": topic.name, "track": topic.track.slug})
@@ -540,7 +541,8 @@ def _assessment_payload(settings: PlanSettings, week: int, today: date, kind: st
         "interview_set": practice.week_set(settings, week, kind),
     }
     if state == "locked":
-        topics = Topic.objects.filter(week=week).select_related("track")
+        # The topic list and its mock links; the summary and reading list are not shown here.
+        topics = Topic.objects.filter(week=week).select_related("track").defer("summary", "resources")
         topics = list(topics.filter(track__slug=settings.optional_stack) if optional else topics.exclude(track__slug=settings.optional_stack))
         return {
             **base,
@@ -553,9 +555,14 @@ def _assessment_payload(settings: PlanSettings, week: int, today: date, kind: st
             "revision_tasks": [],
         }
     assessment = assessments.get_or_generate(settings, week, kind)
-    questions = {q.id: q for q in Question.objects.filter(id__in=assessment.question_ids).select_related("topic__track")}
-    covered = list(assessment.topics.select_related("track").order_by("order"))
-    revision = Task.all_objects.filter(source_attempt__assessment__week=week, source_attempt__assessment__kind=kind).select_related("topic", "track")
+    questions = {
+        q.id: q
+        for q in Question.objects.filter(id__in=assessment.question_ids).select_related("topic__track")
+        .only("id", "prompt", "options", "difficulty", "topic", "topic__name", "topic__track", "topic__track__slug")
+    }
+    covered = list(assessment.topics.select_related("track").defer("summary", "resources").order_by("order"))
+    revision = (Task.all_objects.filter(source_attempt__assessment__week=week, source_attempt__assessment__kind=kind)
+                .select_related("topic", "track").defer(*TOPIC_TEXT_ON_TASK))
     return {
         **base,
         "title": assessment.title,

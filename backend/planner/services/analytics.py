@@ -10,7 +10,7 @@ from ..data.curriculum import STACK_MONTHS, STACK_WEEK_THEMES, month_of_week
 from ..data.topic_reading import BY_TOPIC, reading
 from ..data.videos import for_topic as videos_for
 from ..models import PLAN_WEEKS, AssessmentAttempt, DaySnapshot, PlanSettings, Task, TaskEvent, Topic, Track
-from ..serializers import event_dict, hydrate, task_dict, task_dicts, topic_brief, track_dict
+from ..serializers import TOPIC_TEXT_ON_TASK, event_dict, hydrate, task_dict, task_dicts, topic_brief, track_dict
 from . import assessments
 from .clock import daterange
 from .scheduler import capacity_for, overrides_between, used_minutes
@@ -815,7 +815,8 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
 
 
 def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
-    tasks = Task.objects.select_related("topic", "track")
+    # Listed tasks are shown in full; their topic's text and links are not (topic_brief).
+    tasks = Task.objects.select_related("topic", "track").defer(*TOPIC_TEXT_ON_TASK)
     if day <= today:
         listed = list(
             tasks.filter(status=PENDING, scheduled_date=day) | tasks.filter(status=DONE, completed_on=day)
@@ -827,13 +828,16 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
     used = sum(t.estimated_minutes for t in listed if t.status == DONE) if day == today else 0
     scheduled = sum(t.estimated_minutes for t in listed if t.status == PENDING)
     missed_events = (
-        TaskEvent.objects.filter(type=TaskEvent.Type.MISSED, from_date=day, task__is_optional=False).select_related("task__track", "task__topic")
+        TaskEvent.objects.filter(type=TaskEvent.Type.MISSED, from_date=day, task__is_optional=False)
+        .select_related("task__track", "task__topic")
+        .defer(*(f"task__{f}" for f in TOPIC_TEXT_ON_TASK))
         if day < today
         else []
     )
     week = clamp_week(settings, day)
     week_start, week_end = settings.week_range(week)
-    strip = day_series(settings, week_start, week_end, today, list(tasks.filter(status__in=[PENDING, DONE])))
+    # The 7-day strip only sums minutes per day: light rows, not the full task list.
+    strip = day_series(settings, week_start, week_end, today, list(_light(Task.objects.filter(status__in=[PENDING, DONE]))))
     snapshot = DaySnapshot.objects.filter(date=day).first()
     from .practice import day_work
     extras = day_work(settings, day, [*listed, *(e.task for e in missed_events)])
