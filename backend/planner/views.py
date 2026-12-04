@@ -205,6 +205,13 @@ def dashboard(request):
 
 
 @api_view(["GET"])
+def today_summary(request):
+    """Today's budget line and streak for the app's top bar: about 1 KB instead of the dashboard."""
+    settings, today = _context()
+    return Response({"today": today, **analytics.today_summary(settings, today)})
+
+
+@api_view(["GET"])
 def day(request, day: str):
     settings, today = _context()
     return Response(analytics.day_detail(settings, _parse_day(day), today))

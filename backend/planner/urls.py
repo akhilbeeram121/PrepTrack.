@@ -36,6 +36,7 @@ urlpatterns = [
     path("tasks/<int:task_id>/skip/", views.task_skip),
     path("tasks/<int:task_id>/unskip/", views.task_unskip),
     path("tasks/<int:task_id>/move/", views.task_move),
+    path("today/", views.today_summary),
     path("today/budget/", views.today_budget),
     path("today/extend/", views.today_extend),
     path("today/pull-next/", views.today_pull_next),

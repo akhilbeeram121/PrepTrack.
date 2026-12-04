@@ -7,6 +7,8 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
+from django.db.models import Q
+
 from ..data.curriculum import STACK_MONTHS, STACK_WEEK_THEMES, month_of_week
 from ..data.topic_reading import BY_TOPIC, reading
 from ..data.videos import for_topic as videos_for
@@ -166,7 +168,12 @@ def status_counts(tasks: list[Task], today: date) -> dict:
 
 
 def streaks(tasks: list[Task], today: date) -> tuple[int, int]:
-    days = sorted({t.completed_on for t in tasks if t.status == DONE and t.completed_on})
+    return streaks_from_dates((t.completed_on for t in tasks if t.status == DONE and t.completed_on), today)
+
+
+def streaks_from_dates(study_days, today: date) -> tuple[int, int]:
+    """(current, best) run of consecutive days with at least one completed task."""
+    days = sorted(set(study_days))
     dayset = set(days)
     current = 0
     cursor = today if today in dayset else today - timedelta(days=1)
@@ -180,6 +187,29 @@ def streaks(tasks: list[Task], today: date) -> tuple[int, int]:
         best = max(best, run)
         previous = day
     return current, best
+
+
+def summarize_today(settings: PlanSettings, today: date, todays: list[Task], capacity: int) -> dict:
+    """Today's budget line: what's done, what's still scheduled and what's free.
+
+    ``todays`` are the required tasks completed today or still scheduled for today. The same
+    numbers appear on the dashboard and in the app's top bar (``today_summary``)."""
+    done = [t for t in todays if t.status == DONE and t.completed_on == today]
+    pending = [t for t in todays if t.status == PENDING and t.scheduled_date == today]
+    done_est = sum(t.estimated_minutes for t in done)
+    scheduled = sum(t.estimated_minutes for t in pending)
+    return {
+        "capacity": capacity,
+        "default_limit": settings.daily_limit_minutes,
+        "is_extended": capacity > settings.daily_limit_minutes,
+        "planned_minutes": done_est + scheduled,
+        "completed_minutes": sum(_spent(t) for t in done),
+        "completed_planned_minutes": done_est,
+        "scheduled_minutes": scheduled,
+        "completed_tasks": len(done),
+        "pending_tasks": len(pending),
+        "free_minutes": max(capacity - done_est - scheduled, 0),
+    }
 
 
 def day_series(settings: PlanSettings, start: date, end: date, today: date, tasks: list[Task], *,
@@ -695,6 +725,18 @@ def insights(settings: PlanSettings, today: date, tasks: list[Task], proj: dict,
 # --------------------------------------------------------------------------- page payloads
 
 
+def today_summary(settings: PlanSettings, today: date) -> dict:
+    """The app's top bar: today's budget line and the current streak, in three small queries
+    (today's tasks, the days with completed work, today's budget override)."""
+    todays = list(
+        Task.objects.filter(Q(status=PENDING, scheduled_date=today) | Q(status=DONE, completed_on=today))
+        .only("id", "status", "estimated_minutes", "actual_minutes", "scheduled_date", "completed_on")
+    )
+    study_days = Task.objects.filter(status=DONE, completed_on__isnull=False).values_list("completed_on", flat=True).distinct()
+    current, _ = streaks_from_dates(study_days, today)
+    return {**summarize_today(settings, today, todays, capacity_for(settings, today)), "streak_days": current}
+
+
 def dashboard(settings: PlanSettings, today: date) -> dict:
     data = load_plan()
     tasks, attempts, accuracy = data.tasks, data.attempts, data.accuracy
@@ -729,18 +771,7 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
         "plan": plan_info(settings, today),
         "completion": completion(tasks),
         "counts": status_counts(tasks, today),
-        "today_summary": {
-            "capacity": capacity,
-            "default_limit": settings.daily_limit_minutes,
-            "is_extended": capacity > settings.daily_limit_minutes,
-            "planned_minutes": today_row["planned"],
-            "completed_minutes": today_row["completed"],
-            "completed_planned_minutes": today_row["completed_planned"],
-            "scheduled_minutes": today_row["scheduled"],
-            "completed_tasks": today_row["completed_count"],
-            "pending_tasks": today_row["scheduled_count"],
-            "free_minutes": max(capacity - today_row["completed_planned"] - today_row["scheduled"], 0),
-        },
+        "today_summary": summarize_today(settings, today, today_tasks, capacity),
         "study": {
             "today_minutes": today_row["completed"],
             "avg_7d": round(sum(d["completed"] for d in last7) / max(len(last7), 1)),

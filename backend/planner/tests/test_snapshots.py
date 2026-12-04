@@ -45,6 +45,7 @@ ENDPOINTS = {
     "assessments": "/api/assessments/",
     "assessment-1": "/api/assessments/1/",
     "practice": "/api/practice/",
+    "today": "/api/today/",
 }
 
 # Maximum SQL statements per endpoint (steady state: the daily sync already ran today).
@@ -61,6 +62,7 @@ BUDGETS: dict[str, int] = {
     "assessments": 12,
     "assessment-1": 10,
     "practice": 5,
+    "today": 6,
 }
 
 # Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
@@ -156,6 +158,28 @@ class SnapshotTests(ScopedTestCase):
                     lines = list(diff)
                     shown = "\n".join(lines[:80]) + ("\n…" if len(lines) > 80 else "")
                     self.fail(f"{url} changed. Rerun with PREPTRACK_UPDATE_SNAPSHOTS=1 if this is intended.\n{shown}")
+
+    def test_today_matches_the_dashboard(self):
+        """The top bar's small endpoint and the dashboard describe today identically, before and
+        after a task is completed and after the day's budget is extended."""
+        token = self.client.get("/api/meta/").json()["csrf_token"]
+
+        def check():
+            today, _ = self.fetch("/api/today/")
+            dashboard, _ = self.fetch("/api/dashboard/")
+            expected = {**dashboard["today_summary"], "streak_days": dashboard["study"]["streak_days"], "today": dashboard["today"]}
+            self.assertEqual(today, expected)
+            self.assertLess(len(json.dumps(today)), 400)
+
+        check()
+        pending = next(t for t in self.client.get("/api/dashboard/").json()["today_tasks"] if t["status"] == "pending")
+        done = self.client.post(f"/api/tasks/{pending['id']}/complete/", "{}", content_type="application/json", HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(done.status_code, 200, done.content[:200])
+        check()
+        extended = self.client.post("/api/today/extend/", json.dumps({"extra_minutes": 60, "pull": True}),
+                                    content_type="application/json", HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(extended.status_code, 200, extended.content[:200])
+        check()
 
     # ------------------------------------------------------------------ SQL
 
