@@ -10,7 +10,7 @@ from ..data.curriculum import STACK_MONTHS, STACK_WEEK_THEMES, month_of_week
 from ..data.topic_reading import BY_TOPIC, reading
 from ..data.videos import for_topic as videos_for
 from ..models import PLAN_WEEKS, AssessmentAttempt, DaySnapshot, PlanSettings, Task, TaskEvent, Topic, Track
-from ..serializers import event_dict, task_dict, topic_brief, track_dict
+from ..serializers import event_dict, hydrate, task_dict, task_dicts, topic_brief, track_dict
 from . import assessments
 from .clock import daterange
 from .scheduler import capacity_for, overrides_between, used_minutes
@@ -20,10 +20,34 @@ PENDING = Task.Status.PENDING
 SKIPPED = Task.Status.SKIPPED
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 FULL_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+# Newest history rows scanned for the Schedule page's 40-entry log (latest change per task per day).
+EVENT_LOG_WINDOW = 120
+
+# The task columns the read models below use. Everything else (description, links, notes,
+# the topic's text and JSON) is fetched only for the few tasks a page lists in full, through
+# ``serializers.hydrate``. Reading another attribute on a light row costs one query per row;
+# the SQL budgets in tests/test_snapshots.py catch that.
+LIGHT_FIELDS = (
+    "id", "status", "kind", "title", "priority", "sequence", "estimated_minutes", "actual_minutes",
+    "planned_date", "scheduled_date", "completed_on", "not_before", "missed_count", "reschedule_count",
+    "assessment_week", "topic", "track", "source_attempt",
+)
+
+
+def _light(qs):
+    return qs.select_related("track").only(*LIGHT_FIELDS, "track__slug")
 
 
 def _tasks() -> list[Task]:
-    return list(Task.objects.select_related("topic", "track").order_by("sequence", "id"))
+    """Every required task of the plan as a light row, in plan order."""
+    return list(_light(Task.objects).order_by("sequence", "id"))
+
+
+def topic_catalog(*fields: str):
+    """The shared topics with their track, in curriculum order, without the reading list,
+    practice links and summary (about 550 bytes per topic) unless named in ``fields``."""
+    heavy = {"summary", "resources", "practice_links"} - set(fields)
+    return Topic.objects.select_related("track").defer(*heavy).order_by("order")
 
 
 def _active(tasks: list[Task]) -> list[Task]:
@@ -246,7 +270,7 @@ def topic_progress(tasks: list[Task], today: date, accuracy: dict[int, dict]) ->
         if task.topic_id:
             grouped[task.topic_id].append(task)
     rows = []
-    for topic in Topic.objects.select_related("track").order_by("order"):
+    for topic in topic_catalog():
         mine = grouped.get(topic.id, [])
         if not mine:
             continue
@@ -680,7 +704,7 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
         "weekly_trend": weeks[-8:],
         "tracks": tracks,
         "week_topics": week_topics,
-        "today_tasks": [task_dict(t) for t in sorted(today_tasks, key=lambda t: (t.status == DONE, t.priority, t.sequence))],
+        "today_tasks": task_dicts(sorted(today_tasks, key=lambda t: (t.status == DONE, t.priority, t.sequence))),
         "upcoming": upcoming,
         "assessment": {
             "week": week,
@@ -723,7 +747,7 @@ def progress(settings: PlanSettings, today: date) -> dict:
         "burndown": burndown(settings, today, tasks, proj["pace_daily_minutes"]),
         "focus": focus_areas(topics, tasks, today),
         "insights": insights(settings, today, tasks, proj, tracks, topics, weekdays),
-        "leftover_tasks": [task_dict(t) for t in postponed[:40]],
+        "leftover_tasks": task_dicts(postponed[:40]),
         "quiz_history": [
             {
                 "week": a.assessment.week,
@@ -742,9 +766,18 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
     days = day_series(settings, today, end, today, tasks) if today <= settings.deadline else []
     pending = [t for t in tasks if t.status == PENDING]
     # Rescheduling log: only schedule changes, and only the latest change per task per day.
-    raw = TaskEvent.objects.filter(task__is_optional=False).select_related("task__track").exclude(
-        type__in=[TaskEvent.Type.CREATED, TaskEvent.Type.COMPLETED, TaskEvent.Type.REOPENED]
-    )[:400]
+    # Each row carries just what event_dict shows (the task's title, size, priority and track).
+    raw = (
+        TaskEvent.objects.filter(task__is_optional=False)
+        .exclude(type__in=[TaskEvent.Type.CREATED, TaskEvent.Type.COMPLETED, TaskEvent.Type.REOPENED])
+        .select_related("task__track")
+        .only(
+            "id", "type", "from_date", "to_date", "occurred_on", "created_at", "note", "task",
+            "task__title", "task__estimated_minutes", "task__priority", "task__track",
+            "task__track__slug", "task__track__name", "task__track__short_name", "task__track__color",
+            "task__track__icon", "task__track__description",
+        )[:EVENT_LOG_WINDOW]
+    )
     events, seen = [], set()
     for event in raw:
         key = (event.task_id, event.occurred_on)
@@ -757,6 +790,10 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
     capacity = capacity_for(settings, today)
     used = used_minutes(today)
     scheduled_today = sum(t.estimated_minutes for t in pending if t.scheduled_date == today)
+    overflow = [t for t in pending if t.scheduled_date is None]
+    backlog = sorted((t for t in pending if t.missed_count > 0), key=lambda t: (t.scheduled_date or date.max, t.priority))
+    postponed = [t for t in pending if t.not_before and t.not_before > today]
+    full = hydrate([*overflow, *backlog, *postponed])
     return {
         "today": today,
         "plan": plan_info(settings, today),
@@ -770,9 +807,9 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
         },
         "days": days,
         "health": projection(settings, today, tasks),
-        "overflow": [task_dict(t) for t in pending if t.scheduled_date is None],
-        "backlog": [task_dict(t) for t in sorted((t for t in pending if t.missed_count > 0), key=lambda t: (t.scheduled_date or date.max, t.priority))],
-        "postponed": [task_dict(t) for t in pending if t.not_before and t.not_before > today],
+        "overflow": [full[t.id] for t in overflow],
+        "backlog": [full[t.id] for t in backlog],
+        "postponed": [full[t.id] for t in postponed],
         "events": [event_dict(e) for e in events],
     }
 
@@ -851,7 +888,7 @@ def roadmap(settings: PlanSettings, today: date) -> dict:
     accuracy = assessments.topic_accuracy(assessments.MAIN)
     topics = {row["id"]: row for row in topic_progress(tasks, today, accuracy)}
     by_week: dict[int, list[dict]] = defaultdict(list)
-    for topic in Topic.objects.select_related("track").order_by("order"):
+    for topic in Topic.objects.only("id", "week", "summary").order_by("order"):
         row = topics.get(topic.id)
         if row is None:
             continue
@@ -908,34 +945,36 @@ def roadmap(settings: PlanSettings, today: date) -> dict:
                 "weeks": weeks,
             }
         )
+    tracks = list(Track.objects.all())
     return {
         "today": today,
         "plan": plan_info(settings, today),
-        "tracks": [track_dict(t) for t in Track.objects.exclude(slug=settings.optional_stack)],
-        "optional_tracks": [track_dict(t) for t in Track.objects.filter(slug=settings.optional_stack)],
+        "tracks": [track_dict(t) for t in tracks if t.slug != settings.optional_stack],
+        "optional_tracks": [track_dict(t) for t in tracks if t.slug == settings.optional_stack],
         "months": months,
     }
 
 
 def optional_topics(settings: PlanSettings, today: date) -> dict[int, list[dict]]:
     """The other stack's lessons by week. They never count toward plan progress."""
-    grouped: dict[int, list[Task]] = defaultdict(list)
-    for task in Task.all_objects.filter(is_optional=True, topic__isnull=False).exclude(status=SKIPPED):
-        grouped[task.topic_id].append(task)
+    grouped: dict[int, list[dict]] = defaultdict(list)
+    lessons = Task.all_objects.filter(is_optional=True, topic__isnull=False).exclude(status=SKIPPED)
+    for task in lessons.values("topic_id", "estimated_minutes", "status", "planned_date"):
+        grouped[task["topic_id"]].append(task)
     accuracy = assessments.topic_accuracy(assessments.OPTIONAL)
     by_week: dict[int, list[dict]] = defaultdict(list)
-    for topic in Topic.objects.filter(track__slug=settings.optional_stack).select_related("track").order_by("order"):
+    for topic in topic_catalog("summary").filter(track__slug=settings.optional_stack):
         mine = grouped.get(topic.id)
         if not mine:
             continue
-        total = sum(t.estimated_minutes for t in mine)
-        done = sum(t.estimated_minutes for t in mine if t.status == DONE)
-        first = min(t.planned_date for t in mine)
+        total = sum(t["estimated_minutes"] for t in mine)
+        done = sum(t["estimated_minutes"] for t in mine if t["status"] == DONE)
+        first = min(t["planned_date"] for t in mine)
         by_week[topic.week].append({
             "id": topic.id, "slug": topic.slug, "name": topic.name, "week": topic.week, "month": topic.month,
             "track": track_dict(topic.track), "summary": topic.summary, "optional": True,
-            "total_tasks": len(mine), "completed_tasks": sum(1 for t in mine if t.status == DONE),
-            "pending_tasks": sum(1 for t in mine if t.status != DONE), "total_minutes": total, "completed_minutes": done,
+            "total_tasks": len(mine), "completed_tasks": sum(1 for t in mine if t["status"] == DONE),
+            "pending_tasks": sum(1 for t in mine if t["status"] != DONE), "total_minutes": total, "completed_minutes": done,
             "percent": round(100 * done / total, 1) if total else 0.0, "lag_minutes": 0, "missed_events": 0,
             "open_missed": 0, "postponed_by_you": 0, "overflow_minutes": 0,
             "quiz_accuracy": accuracy.get(topic.id, {}).get("percent"), "quiz_questions": accuracy.get(topic.id, {}).get("total", 0),

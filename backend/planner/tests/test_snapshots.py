@@ -50,11 +50,23 @@ ENDPOINTS = {
 # Filled in task by task as each loader is slimmed down.
 BUDGETS: dict[str, int] = {
     "meta": 5,
+    "dashboard": 20,
+    "progress": 15,
+    "schedule": 12,
+    "roadmap": 11,
 }
 
 # Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
 # hydration queries (the ones that build full task dicts for a small subset of rows).
-FORBIDDEN_COLUMNS: dict[str, dict] = {}
+TASK_TEXT = [("planner_task", "description"), ("planner_task", "links"), ("planner_task", "notes")]
+TOPIC_TEXT = [("planner_topic", "summary"), ("planner_topic", "resources"), ("planner_topic", "practice_links")]
+FORBIDDEN_COLUMNS: dict[str, dict] = {
+    "dashboard": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
+    "progress": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
+    "schedule": {"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1},
+    # The roadmap shows each topic's summary, but never a task's text.
+    "roadmap": {"columns": TASK_TEXT + TOPIC_TEXT[1:], "allowed": 0},
+}
 
 VOLATILE_KEYS = {"id", "attempt_id", "csrf_token", "created_at", "completed_at", "submitted_at", "generated_at"}
 
@@ -129,13 +141,25 @@ class SnapshotTests(ScopedTestCase):
     # ------------------------------------------------------------------ SQL
 
     def test_print_query_report(self):
-        """Diagnostic: PREPTRACK_PRINT_QUERIES=1 prints statements and SQL text size per endpoint."""
+        """Diagnostic: PREPTRACK_PRINT_QUERIES=1 prints statements and the size of the rows the
+        database returned per endpoint (a proxy for Supabase egress; the sum of every value's
+        text length). PREPTRACK_PRINT_QUERIES_SQL=1 also lists the statements."""
         if os.environ.get("PREPTRACK_PRINT_QUERIES") != "1":
             self.skipTest("set PREPTRACK_PRINT_QUERIES=1 to print the per-endpoint query report")
         print()
         for name, url in ENDPOINTS.items():
             _, sql = self.fetch(url)
-            print(f"{name:14s} {len(sql):3d} queries  {sum(len(s) for s in sql):7d} SQL chars")
+            returned = 0
+            with connection.cursor() as cursor:
+                for statement in sql:
+                    if not statement.upper().startswith("SELECT"):
+                        continue
+                    try:
+                        cursor.execute(statement)
+                        returned += sum(len(str(value)) for row in cursor.fetchall() for value in row if value is not None)
+                    except Exception as exc:  # noqa: BLE001 - diagnostic only; the captured text may not re-run
+                        print(f"   (could not re-run a statement: {exc}) {statement[:120]}")
+            print(f"{name:14s} {len(sql):3d} queries  {returned / 1024:8.1f} KB returned")
             if os.environ.get("PREPTRACK_PRINT_QUERIES_SQL") == "1":
                 for i, statement in enumerate(sql, 1):
                     print(f"   {i:2d}. {statement[:220]}")

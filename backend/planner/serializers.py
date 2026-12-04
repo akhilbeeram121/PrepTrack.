@@ -70,6 +70,26 @@ def task_dict(task: Task) -> dict:
     }
 
 
+def hydrate(tasks) -> dict[int, dict]:
+    """Full task dicts for a small subset of tasks, keyed by id, with one query.
+
+    Analytics work on light task rows (a handful of scalar columns, see ``analytics.LIGHT_FIELDS``).
+    The few tasks a page lists in full are loaded here with their topic and track instead of
+    fetching every column of every task. Accepts task instances or ids.
+    """
+    ids = list(dict.fromkeys(t if isinstance(t, int) else t.id for t in tasks))
+    if not ids:
+        return {}
+    rows = Task.all_objects.select_related("topic", "track").filter(id__in=ids)
+    return {t.id: task_dict(t) for t in rows}
+
+
+def task_dicts(tasks) -> list[dict]:
+    """``task_dict`` for each task, in the given order, with one query (see ``hydrate``)."""
+    full = hydrate(tasks)
+    return [full[i] for i in (t if isinstance(t, int) else t.id for t in tasks) if i in full]
+
+
 def event_dict(event: TaskEvent) -> dict:
     task = event.task
     return {
