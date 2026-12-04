@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install PostgreSQL 17 client
         run: |
@@ -43,7 +43,8 @@ jobs:
           test -n "$BACKUP_DATABASE_URL" || { echo "BACKUP_DATABASE_URL secret is not set"; exit 1; }
           stamp=$(date -u +%Y-%m-%dT%H%MZ)
           echo "stamp=$stamp" >> "$GITHUB_ENV"
-          pg_dump "$BACKUP_DATABASE_URL" --schema=preptrack --no-owner --no-privileges --format=custom \
+          # The runner ships pg_dump 16 on PATH; the server is PostgreSQL 17, so call 17's binary.
+          /usr/lib/postgresql/17/bin/pg_dump "$BACKUP_DATABASE_URL" --schema=preptrack --no-owner --no-privileges --format=custom \
             --file="../preptrack-$stamp.dump"
           ls -l "../preptrack-$stamp.dump"
 
@@ -56,7 +57,7 @@ jobs:
             --passphrase "$BACKUP_PASSPHRASE" --output "preptrack-$stamp.dump.gpg" "preptrack-$stamp.dump"
           shred -u "preptrack-$stamp.dump"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: preptrack-db-${{ env.stamp }}
           path: preptrack-${{ env.stamp }}.dump.gpg
