@@ -1,10 +1,12 @@
 from django.urls import path
 
-from . import account_views, billing_views, feedback_views, practice_views, tutor_views, views
+from . import account_views, auth_proxy, billing_views, feedback_views, practice_views, tutor_views, views
 
 urlpatterns = [
     path("health/", views.health),
     path("auth/config/", views.auth_config),
+    # Browser → PrepTrack → Supabase Auth, so sign-in works where ISPs block supabase.co.
+    path("auth/v1/<slug:endpoint>", auth_proxy.forward),
     path("auth/signup/", account_views.signup),
     path("auth/questions/", account_views.questions),
     path("auth/recovery/question/", account_views.recovery_question),

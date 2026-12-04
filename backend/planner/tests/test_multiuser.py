@@ -78,11 +78,13 @@ class SignInTests(ScopedTestCase):
         self.assertEqual(data, {"mode": "supabase", "supabase_url": SUPABASE["SUPABASE_URL"], "supabase_anon_key": "public-anon-key", "login_domain": "users.preptrack.invalid"})
         self.assertNotIn(SUPABASE["SUPABASE_JWT_SECRET"], str(data))
 
-    def test_csp_allows_supabase_sign_in_only_in_hosted_mode(self):
+    def test_csp_keeps_the_browser_on_this_origin(self):
+        """Sign-in goes through the same-origin relay, so even hosted mode never allows supabase.co."""
         policy = Client().get("/api/auth/config/")["Content-Security-Policy"]
-        self.assertIn("connect-src 'self' https://project.supabase.co", policy)
+        self.assertIn("connect-src 'self';", policy)
+        self.assertNotIn("supabase", policy)
         self.assertNotIn("razorpay", policy)
-        self.assertNotIn("supabase", content_security_policy())
+        self.assertEqual(content_security_policy(), policy)
 
 
 @override_settings(**SUPABASE)

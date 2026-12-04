@@ -155,7 +155,12 @@ PrepTrack stays in local mode:
 
 Every API request must carry a valid Supabase access token (signature, expiry, audience and
 issuer are verified); each learner only ever reaches their own plan, tasks, quizzes, notes,
-AI settings and payments. Run `manage.py migrate` against the new database once before
+AI settings and payments. The browser never talks to Supabase directly: sign-in, token
+refresh, sign-out and password changes go to `/api/auth/v1/…` on PrepTrack's own domain and
+`planner/auth_proxy.py` relays them to Supabase Auth from the server (some Indian ISPs block
+`supabase.co`, which otherwise shows up as "network error" on the sign-in page). The relay only
+knows the four sign-in endpoints, forwards JSON only, always uses the server's public key and
+is rate-limited per address; the browser's security policy allows no other origin. Run `manage.py migrate` against the new database once before
 starting. `start.sh` / `start.cmd` load a `.env` in the project folder automatically.
 
 ### Accounts: username, password and a security question

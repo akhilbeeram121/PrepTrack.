@@ -49,8 +49,12 @@ export function authSetup() {
     }
     if (config.mode !== "supabase" || !config.supabase_url || !config.supabase_anon_key) return { config, client: null };
     const { createClient } = await import("@supabase/supabase-js");
-    const client = createClient(config.supabase_url, config.supabase_anon_key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    // Sign-in traffic goes to PrepTrack's own domain (/api/auth/v1/…), which relays it to
+    // Supabase Auth: some ISPs block supabase.co in the browser. The session is stored under
+    // the key Supabase would have used for the real project URL, so existing sign-ins survive.
+    const projectRef = new URL(config.supabase_url).hostname.split(".")[0];
+    const client = createClient(`${window.location.origin}/api`, config.supabase_anon_key, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: `sb-${projectRef}-auth-token` },
     });
     return { config, client };
   })();

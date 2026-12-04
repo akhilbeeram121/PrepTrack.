@@ -16,12 +16,11 @@ RAZORPAY_CONNECT = ("https://api.razorpay.com", "https://lumberjack.razorpay.com
 
 
 @lru_cache(maxsize=8)
-def content_security_policy(supabase_url: str = "", razorpay: bool = False) -> str:
+def content_security_policy(razorpay: bool = False) -> str:
+    # Sign-in calls go to PrepTrack's own /api/auth/v1/ relay (see auth_proxy), so the
+    # browser never needs to reach Supabase itself.
     script, connect, img = ["'self'"], ["'self'"], ["'self'", "data:"]
     frame: list[str] = []
-    if supabase_url:
-        # Sign-in calls go from the browser straight to Supabase Auth.
-        connect.append(supabase_url)
     if razorpay:
         script += RAZORPAY_SCRIPT
         frame += RAZORPAY_FRAMES
@@ -52,10 +51,7 @@ class SecurityHeadersMiddleware:
     def __call__(self, request):
         response = self.get_response(request)
         if not request.path.startswith("/admin/"):
-            policy = content_security_policy(
-                settings.SUPABASE_URL if settings.PREPTRACK_AUTH == "supabase" else "",
-                access.payments_enabled() and billing.configured(),
-            )
+            policy = content_security_policy(access.payments_enabled() and billing.configured())
             response.setdefault("Content-Security-Policy", policy)
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         return response
