@@ -18,11 +18,11 @@ from __future__ import annotations
 
 import bisect
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 from django.db import transaction
-from django.db.models import Count, Sum
+from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 
 from ..models import (
@@ -40,6 +40,19 @@ from .clock import now as clock_now
 # plan row so separate processes (and SQLite's serialized writes) stay consistent.
 _LOCK = threading.RLock()
 MIN_USEFUL_SLOT = 5
+
+# Task history (TaskEvent) records what the learner did and what the scheduler did to each
+# task. The scheduler writes one row per miss (with the day the task landed on), one per
+# return of a pulled task, and one per overflow/restore; a task that merely shifts because
+# another task moved only has its reschedule_count bumped.
+USER_MOVE_NOTE = "Moved by you"
+AUTOMATIC_TYPES = (TaskEvent.Type.MISSED, TaskEvent.Type.RETURNED, TaskEvent.Type.OVERFLOW, TaskEvent.Type.RESTORED)
+
+
+def automatic_events(queryset):
+    """History rows written by the scheduler, not by the learner (including legacy knock-on
+    RESCHEDULED rows from before the scheduler stopped logging them)."""
+    return queryset.filter(Q(type__in=AUTOMATIC_TYPES) | (Q(type=TaskEvent.Type.RESCHEDULED) & ~Q(note=USER_MOVE_NOTE)))
 
 
 class SchedulerError(Exception):
@@ -60,6 +73,8 @@ class ReplanResult:
     moved: int = 0
     overflow: int = 0
     restored: int = 0
+    # Where each task whose day changed ended up (None = doesn't fit before the deadline).
+    moved_to: dict[int, date | None] = field(default_factory=dict)
 
     def as_dict(self) -> dict:
         return {"moved": self.moved, "overflow": self.overflow, "restored": self.restored}
@@ -222,7 +237,9 @@ def replan(today: date, settings: PlanSettings | None = None, *, note: str = "")
         else:
             dropped.add(task.id)
 
-    # 5. Persist only what changed and record why.
+    # 5. Persist only what changed and record why. Overflow and restores get a history row;
+    #    a task that shifts between two days only has its reschedule_count bumped (the miss or
+    #    the learner's own change that caused the shift has its own row).
     stamp = clock_now()
     changed: list[Task] = []
     events: list[TaskEvent] = []
@@ -233,6 +250,7 @@ def replan(today: date, settings: PlanSettings | None = None, *, note: str = "")
         if new_day == old_day and new_pin == task.pinned:
             continue
         if new_day != old_day:
+            result.moved_to[task.id] = new_day
             if new_day is None:
                 events.append(TaskEvent(task=task, type=TaskEvent.Type.OVERFLOW, from_date=old_day, occurred_on=today, note=note))
                 result.overflow += 1
@@ -240,9 +258,6 @@ def replan(today: date, settings: PlanSettings | None = None, *, note: str = "")
                 events.append(TaskEvent(task=task, type=TaskEvent.Type.RESTORED, to_date=new_day, occurred_on=today, note=note))
                 result.restored += 1
             else:
-                events.append(
-                    TaskEvent(task=task, type=TaskEvent.Type.RESCHEDULED, from_date=old_day, to_date=new_day, occurred_on=today, note=note)
-                )
                 task.reschedule_count += 1
                 result.moved += 1
         task.scheduled_date = new_day
@@ -327,6 +342,7 @@ def sync(today: date, *, force: bool = False, settings: PlanSettings | None = No
 
         overdue = list(Task.objects.filter(status=Task.Status.PENDING, scheduled_date__lt=today))
         events: list[TaskEvent] = []
+        missed: list[TaskEvent] = []
         for task in overdue:
             if task.pinned and task.planned_date >= today:
                 # You pulled it forward but didn't get to it: send it back, no penalty.
@@ -343,15 +359,21 @@ def sync(today: date, *, force: bool = False, settings: PlanSettings | None = No
                 task.scheduled_date = task.planned_date
                 result.returned += 1
             else:
-                events.append(TaskEvent(task=task, type=TaskEvent.Type.MISSED, from_date=task.scheduled_date, occurred_on=today))
+                missed.append(TaskEvent(task=task, type=TaskEvent.Type.MISSED, from_date=task.scheduled_date, occurred_on=today))
                 task.missed_count += 1
                 result.missed += 1
             task.pinned = False
         if overdue:
             Task.objects.bulk_update(overdue, ["scheduled_date", "pinned", "missed_count"], batch_size=200)
-            TaskEvent.objects.bulk_create(events, batch_size=200)
+            TaskEvent.objects.bulk_create([*events, *missed], batch_size=200)
 
         result.replan = replan(today, settings, note="Daily auto-reschedule")
+        if missed:
+            # The one row per miss also says where the task landed (None: it overflowed, and
+            # the replan's own OVERFLOW row, written after it, is the newer entry in the log).
+            for event in missed:
+                event.to_date = result.replan.moved_to.get(event.task_id)
+            TaskEvent.objects.bulk_update(missed, ["to_date"], batch_size=200)
         settings.last_synced_on = today
         settings.save(update_fields=["last_synced_on", "updated_at"])
         return result
@@ -476,7 +498,7 @@ def move_task(today: date, task: Task, target: date, *, extend: bool = False) ->
             task.not_before = None
             task.save()
             kind = TaskEvent.Type.PULLED if target == today else TaskEvent.Type.RESCHEDULED
-            _event(task, kind, today, from_date=current, to_date=target, note="Moved by you")
+            _event(task, kind, today, from_date=current, to_date=target, note=USER_MOVE_NOTE)
         else:
             task.not_before = target
             task.pinned = False

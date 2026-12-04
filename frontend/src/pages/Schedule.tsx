@@ -269,7 +269,7 @@ export default function Schedule() {
 
       <FadeIn delay={0.16}>
         <Card className="p-5 sm:p-6">
-          <CardHeader title="Rescheduling activity" subtitle="Every automatic and manual change, newest first" icon={<History className="size-4" />} />
+          <CardHeader title="Rescheduling activity" subtitle="Misses, your moves and deadline overflow, newest first" icon={<History className="size-4" />} />
           {data.events.length === 0 ? (
             <div className="mt-4">
               <EmptyState icon={<History className="size-5" />} title="No activity yet" />

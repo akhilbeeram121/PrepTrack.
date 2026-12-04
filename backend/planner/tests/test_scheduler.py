@@ -58,6 +58,69 @@ class SchedulerTestCase(ScopedTestCase):
         self.assertFalse(again.ran)
         self.assertEqual(TaskEvent.objects.filter(type=TaskEvent.Type.MISSED).values("task").distinct().count(), TaskEvent.objects.filter(type=TaskEvent.Type.MISSED).count())
 
+    # ------------------------------------------------------------------ task history
+
+    def test_a_miss_writes_one_history_row_that_says_where_the_task_landed(self):
+        first_day = list(Task.objects.filter(scheduled_date=START))
+        tomorrow = START + timedelta(days=1)
+        scheduler.sync(tomorrow)
+        for task in first_day:
+            task.refresh_from_db()
+            rows = list(TaskEvent.objects.filter(task=task))
+            self.assertEqual([r.type for r in rows], [TaskEvent.Type.MISSED], f"{task.title}: {[r.type for r in rows]}")
+            self.assertEqual((rows[0].from_date, rows[0].to_date, rows[0].occurred_on), (START, task.scheduled_date, tomorrow))
+        # Tasks that only shifted to make room are counted, not logged.
+        shifted = Task.objects.filter(reschedule_count__gt=0).exclude(id__in=[t.id for t in first_day])
+        self.assertTrue(shifted.exists())
+        self.assertFalse(TaskEvent.objects.filter(task__in=shifted).exists())
+        self.assertFalse(TaskEvent.objects.filter(type=TaskEvent.Type.RESCHEDULED).exists())
+
+    def test_your_own_moves_are_still_logged(self):
+        day1, day3, day5 = (START + timedelta(days=n) for n in (1, 3, 5))
+        # Postponing frees room on day 1; pulling a day-3 task into it is a move by the learner.
+        victim = Task.objects.filter(scheduled_date=day1).order_by("-sequence").first()
+        scheduler.move_task(START, victim, day5)
+        postponed = TaskEvent.objects.get(task=victim, type=TaskEvent.Type.POSTPONED)
+        self.assertEqual((postponed.from_date, postponed.to_date), (day1, day5))
+        future = Task.objects.filter(scheduled_date=day3, estimated_minutes__lte=victim.estimated_minutes).order_by("sequence").first()
+        self.assertIsNotNone(future)
+        scheduler.move_task(START, future, day1)
+        moved = TaskEvent.objects.get(task=future, type=TaskEvent.Type.RESCHEDULED)
+        self.assertEqual((moved.from_date, moved.to_date, moved.note), (day3, day1, scheduler.USER_MOVE_NOTE))
+        self.assertFalse(scheduler.automatic_events(TaskEvent.objects.filter(id__in=[moved.id, postponed.id])).exists())
+        # Everything that merely shifted around these moves is counted, not logged.
+        self.assertEqual(set(TaskEvent.objects.values_list("type", flat=True)), {TaskEvent.Type.POSTPONED, TaskEvent.Type.RESCHEDULED})
+
+    def test_schedule_log_and_day_history_show_the_miss(self):
+        from planner.services import analytics
+
+        first_day = {t.id for t in Task.objects.filter(scheduled_date=START)}
+        tomorrow = START + timedelta(days=1)
+        scheduler.sync(tomorrow)
+        settings = PlanSettings.load()
+        log = analytics.schedule_overview(settings, tomorrow)["events"]
+        self.assertEqual({e["type"] for e in log}, {TaskEvent.Type.MISSED})
+        self.assertEqual({e["task"]["id"] for e in log}, first_day)
+        self.assertTrue(all(e["from_date"] == START and e["to_date"] >= tomorrow for e in log))
+        missed = analytics.day_detail(settings, START, tomorrow)["missed"]
+        self.assertEqual({t["id"] for t in missed}, first_day)
+        self.assertTrue(all(t["missed_on"] == START for t in missed))
+
+    def test_overflow_is_the_newer_row_when_a_missed_task_does_not_fit(self):
+        # No room anywhere: the plan ends tomorrow and tomorrow's budget is zero.
+        tomorrow = START + timedelta(days=1)
+        self.settings.deadline = tomorrow
+        self.settings.save()
+        DayCapacity.objects.create(date=tomorrow, minutes=0)
+        scheduler.sync(tomorrow)
+        overflowed = Task.objects.filter(status=Task.Status.PENDING, scheduled_date__isnull=True, missed_count=1).first()
+        self.assertIsNotNone(overflowed)
+        rows = list(TaskEvent.objects.filter(task=overflowed).order_by("id"))
+        self.assertEqual([r.type for r in rows], [TaskEvent.Type.MISSED, TaskEvent.Type.OVERFLOW])
+        self.assertIsNone(rows[0].to_date)
+        # Newest first (the task drawer and the log's per-day dedup): "won't fit", not "rescheduled".
+        self.assertEqual(overflowed.events.all()[0].type, TaskEvent.Type.OVERFLOW)
+
     def test_missing_a_whole_week_never_breaks_the_limit_or_deadline(self):
         later = START + timedelta(days=9)
         scheduler.sync(later)
