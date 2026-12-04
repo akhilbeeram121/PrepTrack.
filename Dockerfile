@@ -1,5 +1,6 @@
 # PrepTrack: one image that builds the React app and serves it with Django (Waitress).
-# Used by the hosting platform (Koyeb). Local development keeps using start.sh / dev.sh.
+# Used by the hosting platform (Render, see render.yaml). Local development keeps using
+# start.sh / dev.sh.
 
 # --- 1. Build the web app ---------------------------------------------------------------
 FROM node:22-alpine AS web
@@ -23,8 +24,15 @@ RUN pip install -r backend/requirements.txt
 COPY backend/ backend/
 COPY --from=web /app/frontend/dist frontend/dist
 COPY deploy/entrypoint.sh /entrypoint.sh
+# Static files and the FAANG company-tagged question dataset are prepared here, at build
+# time, so a container start never waits for a download (the free host's disk is wiped on
+# every restart). Pushing to main rebuilds the image and refreshes the dataset; the
+# entrypoint also refreshes it in the background once it is a month old.
 RUN chmod +x /entrypoint.sh \
- && cd backend && DJANGO_SECRET_KEY=build-only-not-used-at-runtime python manage.py collectstatic --noinput --clear \
+ && cd backend && export DJANGO_SECRET_KEY=build-only-not-used-at-runtime \
+ && python manage.py collectstatic --noinput --clear \
+ && (python manage.py import_question_dataset \
+     || echo "warning: question dataset download failed; the server will retry in the background") \
  && chown -R preptrack:preptrack /app
 
 USER preptrack

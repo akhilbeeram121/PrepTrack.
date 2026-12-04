@@ -260,9 +260,39 @@ allow Razorpay's scripts at all.
 (Singapore region, health check on `/api/health/`, redeploys on every push to `main`). In the
 Render Dashboard choose **New → Blueprint**, pick this repository and paste the secret values
 it asks for (the same ones as in your private `.env`). Render sets `RENDER_EXTERNAL_HOSTNAME`,
-which PrepTrack uses as its allowed host and HTTPS origin. Free services sleep after 15 idle
-minutes and take about a minute to wake; moving the service to a paid compute plan removes
-that. Commercial use is allowed on the free plan.
+which PrepTrack uses as its allowed host and HTTPS origin. Commercial use is allowed on the
+free plan.
+
+The image is built with the static files and the FAANG company-tagged question dataset
+already in it, so a container start only runs the migrations and then serves: nothing is
+downloaded while a learner waits. Every push to `main` rebuilds the image and refreshes the
+dataset (in the Render Dashboard, **Manual Deploy → Clear build cache & deploy** does the
+same without a commit); a running container also refreshes it in the background once the
+copy is a month old.
+
+### Keeping the free server awake
+
+Free Render services sleep after about 15 idle minutes and take tens of seconds to wake, so
+the first learner of the morning waits. A free uptime monitor keeps it awake:
+
+1. Create a free account at [UptimeRobot](https://uptimerobot.com) and add an **HTTP(s)**
+   monitor for `https://<your-render-host>/api/health/` with a 5-minute interval.
+   `/api/health/` is public and unthrottled and runs `select 1` against the database, so each
+   check also counts as activity for the Supabase project (free projects pause after a week
+   without any).
+2. Check the two allowances the ping relies on, which the providers may change: Render's free
+   plan gives 750 instance-hours a month, enough for one service that never sleeps (31 days
+   is 744 hours), and UptimeRobot's free plan allows 5-minute intervals.
+3. The monitor's page doubles as an uptime history; a red check means the health endpoint
+   could not reach the database.
+
+**Measuring.** Compare **Supabase → Project → Usage → Egress** week over week (expect
+several times less per active learner after this version), and time a page's API call from
+your computer before and after a change:
+
+```bash
+curl -o /dev/null -s -w "%{time_total}s\n" -H "Authorization: Bearer <access token>" https://<your-render-host>/api/dashboard/
+```
 
 ## Your data
 
