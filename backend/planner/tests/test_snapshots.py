@@ -50,12 +50,12 @@ ENDPOINTS = {
 # Filled in task by task as each loader is slimmed down.
 BUDGETS: dict[str, int] = {
     "meta": 5,
-    "dashboard": 20,
-    "day-today": 14,
-    "day-past": 14,
-    "day-future": 13,
-    "progress": 15,
-    "schedule": 12,
+    "dashboard": 10,
+    "day-today": 12,
+    "day-past": 12,
+    "day-future": 11,
+    "progress": 10,
+    "schedule": 8,
     "roadmap": 11,
     "assessments": 14,
     "assessment-1": 10,

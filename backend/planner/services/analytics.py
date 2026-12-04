@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from ..data.curriculum import STACK_MONTHS, STACK_WEEK_THEMES, month_of_week
 from ..data.topic_reading import BY_TOPIC, reading
 from ..data.videos import for_topic as videos_for
-from ..models import PLAN_WEEKS, AssessmentAttempt, DaySnapshot, PlanSettings, Task, TaskEvent, Topic, Track
+from ..models import PLAN_WEEKS, AssessmentAttempt, DayCapacity, DaySnapshot, PlanSettings, Task, TaskEvent, Topic, Track
 from ..serializers import TOPIC_TEXT_ON_TASK, event_dict, hydrate, task_dict, task_dicts, topic_brief, track_dict
 from . import assessments
 from .clock import daterange
@@ -41,6 +42,48 @@ def _light(qs):
 def _tasks() -> list[Task]:
     """Every required task of the plan as a light row, in plan order."""
     return list(_light(Task.objects).order_by("sequence", "id"))
+
+
+def _attempts(kind: str) -> list[AssessmentAttempt]:
+    """One quiz kind's attempts with the fields the pages read (never the answers)."""
+    return list(
+        AssessmentAttempt.objects.filter(assessment__kind=kind).select_related("assessment")
+        .only("id", "assessment", "score_percent", "submitted_at", "submitted_on", "topic_breakdown", "assessment__week")
+    )
+
+
+@dataclass
+class PlanData:
+    """Everything a page reads about the plan, loaded once per request and shared by the
+    building blocks below (which otherwise each query their own slice)."""
+
+    tasks: list[Task]
+    snapshots: dict[date, DaySnapshot]
+    overrides: dict[date, int]
+    attempts: list[AssessmentAttempt] = field(default_factory=list)
+    accuracy: dict[int, dict] = field(default_factory=dict)
+
+    def used(self, day: date) -> int:
+        """Planned minutes of required tasks completed on ``day`` (same as scheduler.used_minutes)."""
+        return sum(t.estimated_minutes for t in self.tasks if t.status == DONE and t.completed_on == day)
+
+    def capacity(self, settings: PlanSettings, day: date) -> int:
+        return self.overrides.get(day, settings.daily_limit_minutes)
+
+
+def load_plan(*, attempts: bool = True) -> PlanData:
+    data = PlanData(
+        tasks=_tasks(),
+        snapshots={s.date: s for s in DaySnapshot.objects.only(*SNAPSHOT_FIELDS)},
+        overrides=dict(DayCapacity.objects.values_list("date", "minutes")),
+    )
+    if attempts:
+        data.attempts = _attempts(assessments.MAIN)
+        data.accuracy = assessments.topic_accuracy(assessments.MAIN, attempts=data.attempts)
+    return data
+
+
+SNAPSHOT_FIELDS = ("date", "planned_minutes", "planned_count", "completed_minutes", "completed_count", "missed_minutes", "missed_count")
 
 
 def topic_catalog(*fields: str):
@@ -139,9 +182,10 @@ def streaks(tasks: list[Task], today: date) -> tuple[int, int]:
     return current, best
 
 
-def day_series(settings: PlanSettings, start: date, end: date, today: date, tasks: list[Task]) -> list[dict]:
-    snaps = {s.date: s for s in DaySnapshot.objects.filter(date__range=(start, end))}
-    overrides = overrides_between(start, end)
+def day_series(settings: PlanSettings, start: date, end: date, today: date, tasks: list[Task], *,
+               snapshots: dict[date, DaySnapshot] | None = None, overrides: dict[date, int] | None = None) -> list[dict]:
+    snaps = snapshots if snapshots is not None else {s.date: s for s in DaySnapshot.objects.filter(date__range=(start, end))}
+    overrides = overrides if overrides is not None else overrides_between(start, end)
     spent = defaultdict(int)
     done_est = defaultdict(int)
     done_count = defaultdict(int)
@@ -192,15 +236,15 @@ def day_series(settings: PlanSettings, start: date, end: date, today: date, task
     return series
 
 
-def projection(settings: PlanSettings, today: date, tasks: list[Task]) -> dict:
+def projection(settings: PlanSettings, today: date, tasks: list[Task], *, data: PlanData | None = None) -> dict:
     pending = [t for t in tasks if t.status == PENDING]
     remaining = sum(t.estimated_minutes for t in pending)
     days_left = max((settings.deadline - today).days + 1, 0)
     available = 0
     if days_left:
-        overrides = overrides_between(today, settings.deadline)
+        overrides = data.overrides if data is not None else overrides_between(today, settings.deadline)
         available = sum(overrides.get(d, settings.daily_limit_minutes) for d in daterange(today, settings.deadline))
-        available -= used_minutes(today)
+        available -= data.used(today) if data is not None else used_minutes(today)
     window_start = max(settings.start_date, today - timedelta(days=13))
     window_days = max((today - window_start).days + 1, 1)
     recent = sum(
@@ -384,9 +428,10 @@ def focus_areas(topics: list[dict], tasks: list[Task], today: date) -> list[dict
     return areas[:6]
 
 
-def weekly_stats(settings: PlanSettings, tasks: list[Task], today: date, attempts: list[AssessmentAttempt]) -> list[dict]:
+def weekly_stats(settings: PlanSettings, tasks: list[Task], today: date, attempts: list[AssessmentAttempt], *,
+                 snapshots: dict[date, DaySnapshot] | None = None) -> list[dict]:
     current = clamp_week(settings, today)
-    snaps = {s.date: s for s in DaySnapshot.objects.all()}
+    snaps = snapshots if snapshots is not None else {s.date: s for s in DaySnapshot.objects.all()}
     best_quiz: dict[int, float] = {}
     for attempt in attempts:
         week = attempt.assessment.week
@@ -463,8 +508,9 @@ def monthly_stats(weeks: list[dict], stack: str = "python") -> list[dict]:
     return sorted(result, key=lambda e: e["month"])
 
 
-def heatmap(settings: PlanSettings, today: date, tasks: list[Task]) -> list[dict]:
-    series = day_series(settings, settings.start_date, settings.deadline, today, tasks)
+def heatmap(settings: PlanSettings, today: date, tasks: list[Task], *, data: PlanData | None = None) -> list[dict]:
+    series = day_series(settings, settings.start_date, settings.deadline, today, tasks,
+                        snapshots=data.snapshots if data else None, overrides=data.overrides if data else None)
     cells = []
     for day in series:
         minutes = day["completed"]
@@ -493,9 +539,10 @@ def heatmap(settings: PlanSettings, today: date, tasks: list[Task]) -> list[dict
     return cells
 
 
-def weekday_pattern(today: date) -> list[dict]:
+def weekday_pattern(today: date, *, snapshots: dict[date, DaySnapshot] | None = None) -> list[dict]:
     buckets = {i: {"planned": 0, "missed": 0, "days": 0, "missed_count": 0} for i in range(7)}
-    for snap in DaySnapshot.objects.filter(date__lt=today):
+    past = [s for d, s in snapshots.items() if d < today] if snapshots is not None else DaySnapshot.objects.filter(date__lt=today)
+    for snap in past:
         bucket = buckets[snap.date.weekday()]
         bucket["planned"] += snap.planned_minutes
         bucket["missed"] += snap.missed_minutes
@@ -649,21 +696,24 @@ def insights(settings: PlanSettings, today: date, tasks: list[Task], proj: dict,
 
 
 def dashboard(settings: PlanSettings, today: date) -> dict:
-    tasks = _tasks()
-    attempts = list(AssessmentAttempt.objects.filter(assessment__kind=assessments.MAIN).select_related("assessment"))
-    accuracy = assessments.topic_accuracy(assessments.MAIN)
+    data = load_plan()
+    tasks, attempts, accuracy = data.tasks, data.attempts, data.accuracy
+    series = dict(snapshots=data.snapshots, overrides=data.overrides)
     week = clamp_week(settings, today)
     week_start, week_end = settings.week_range(week)
-    this_week = day_series(settings, week_start, week_end, today, tasks)
-    last7 = day_series(settings, max(settings.start_date, today - timedelta(days=6)), today, today, tasks)
-    today_row = next((d for d in this_week if d["is_today"]), None) or day_series(settings, today, today, today, tasks)[0]
+    this_week = day_series(settings, week_start, week_end, today, tasks, **series)
+    last7 = day_series(settings, max(settings.start_date, today - timedelta(days=6)), today, today, tasks, **series)
+    today_row = next((d for d in this_week if d["is_today"]), None) or day_series(settings, today, today, today, tasks, **series)[0]
     current_streak, best_streak = streaks(tasks, today)
-    proj = projection(settings, today, tasks)
+    proj = projection(settings, today, tasks, data=data)
     tracks = track_progress(settings, tasks, today, accuracy)
     topics = topic_progress(tasks, today, accuracy)
-    weeks = weekly_stats(settings, tasks, today, attempts)
+    weeks = weekly_stats(settings, tasks, today, attempts, snapshots=data.snapshots)
     today_tasks = [t for t in tasks if (t.status == PENDING and t.scheduled_date == today) or (t.status == DONE and t.completed_on == today)]
-    upcoming = day_series(settings, today + timedelta(days=1), min(today + timedelta(days=6), settings.deadline), today, tasks) if today < settings.deadline else []
+    upcoming = (
+        day_series(settings, today + timedelta(days=1), min(today + timedelta(days=6), settings.deadline), today, tasks, **series)
+        if today < settings.deadline else []
+    )
     week_topics = [
         {"id": t["id"], "name": t["name"], "track": t["track"], "percent": t["percent"], "status": t["status"]}
         for t in topics
@@ -671,7 +721,7 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
     ]
     week_attempts = [a for a in attempts if a.assessment.week == week]
     assessment_task = next((t for t in tasks if t.kind == Task.Kind.ASSESSMENT and t.assessment_week == week), None)
-    capacity = capacity_for(settings, today)
+    capacity = data.capacity(settings, today)
     studied_total = sum(_spent(t) for t in tasks if t.status == DONE)
     days_active = len({t.completed_on for t in tasks if t.status == DONE and t.completed_on})
     return {
@@ -714,19 +764,18 @@ def dashboard(settings: PlanSettings, today: date) -> dict:
         },
         "projection": proj,
         "focus": focus_areas(topics, tasks, today)[:3],
-        "insights": insights(settings, today, tasks, proj, tracks, topics, weekday_pattern(today))[:4],
+        "insights": insights(settings, today, tasks, proj, tracks, topics, weekday_pattern(today, snapshots=data.snapshots))[:4],
     }
 
 
 def progress(settings: PlanSettings, today: date) -> dict:
-    tasks = _tasks()
-    attempts = list(AssessmentAttempt.objects.filter(assessment__kind=assessments.MAIN).select_related("assessment"))
-    accuracy = assessments.topic_accuracy(assessments.MAIN)
-    proj = projection(settings, today, tasks)
+    data = load_plan()
+    tasks, attempts, accuracy = data.tasks, data.attempts, data.accuracy
+    proj = projection(settings, today, tasks, data=data)
     tracks = track_progress(settings, tasks, today, accuracy)
     topics = topic_progress(tasks, today, accuracy)
-    weeks = weekly_stats(settings, tasks, today, attempts)
-    weekdays = weekday_pattern(today)
+    weeks = weekly_stats(settings, tasks, today, attempts, snapshots=data.snapshots)
+    weekdays = weekday_pattern(today, snapshots=data.snapshots)
     pending = [t for t in tasks if t.status == PENDING]
     postponed = sorted(
         [t for t in pending if t.scheduled_date is None or (t.not_before and t.not_before > today) or t.missed_count > 0],
@@ -740,7 +789,7 @@ def progress(settings: PlanSettings, today: date) -> dict:
         "projection": proj,
         "weekly": weeks,
         "monthly": monthly_stats(weeks, settings.stack),
-        "heatmap": heatmap(settings, today, tasks),
+        "heatmap": heatmap(settings, today, tasks, data=data),
         "tracks": tracks,
         "topics": topics,
         "weekday": weekdays,
@@ -761,9 +810,13 @@ def progress(settings: PlanSettings, today: date) -> dict:
 
 
 def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) -> dict:
-    tasks = _tasks()
+    data = load_plan(attempts=False)
+    tasks = data.tasks
     end = min(today + timedelta(days=horizon - 1), settings.deadline)
-    days = day_series(settings, today, end, today, tasks) if today <= settings.deadline else []
+    days = (
+        day_series(settings, today, end, today, tasks, snapshots=data.snapshots, overrides=data.overrides)
+        if today <= settings.deadline else []
+    )
     pending = [t for t in tasks if t.status == PENDING]
     # Rescheduling log: only schedule changes, and only the latest change per task per day.
     # Each row carries just what event_dict shows (the task's title, size, priority and track).
@@ -787,8 +840,8 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
         events.append(event)
         if len(events) >= 40:
             break
-    capacity = capacity_for(settings, today)
-    used = used_minutes(today)
+    capacity = data.capacity(settings, today)
+    used = data.used(today)
     scheduled_today = sum(t.estimated_minutes for t in pending if t.scheduled_date == today)
     overflow = [t for t in pending if t.scheduled_date is None]
     backlog = sorted((t for t in pending if t.missed_count > 0), key=lambda t: (t.scheduled_date or date.max, t.priority))
@@ -806,7 +859,7 @@ def schedule_overview(settings: PlanSettings, today: date, horizon: int = 21) ->
             "is_extended": capacity > settings.daily_limit_minutes,
         },
         "days": days,
-        "health": projection(settings, today, tasks),
+        "health": projection(settings, today, tasks, data=data),
         "overflow": [full[t.id] for t in overflow],
         "backlog": [full[t.id] for t in backlog],
         "postponed": [full[t.id] for t in postponed],
@@ -824,7 +877,13 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
     else:
         listed = list(tasks.filter(status=PENDING, scheduled_date=day))
     listed.sort(key=lambda t: (t.status == DONE, t.priority, t.sequence))
-    capacity = capacity_for(settings, day)
+    week = clamp_week(settings, day)
+    week_start, week_end = settings.week_range(week)
+    # One read of the snapshots and budget overrides covers the day, its strip and the summary.
+    span = (min(week_start, day), max(week_end, day))
+    snapshots = {s.date: s for s in DaySnapshot.objects.filter(date__range=span).only(*SNAPSHOT_FIELDS)}
+    overrides = overrides_between(*span)
+    capacity = overrides.get(day, settings.daily_limit_minutes)
     used = sum(t.estimated_minutes for t in listed if t.status == DONE) if day == today else 0
     scheduled = sum(t.estimated_minutes for t in listed if t.status == PENDING)
     missed_events = (
@@ -834,11 +893,10 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
         if day < today
         else []
     )
-    week = clamp_week(settings, day)
-    week_start, week_end = settings.week_range(week)
     # The 7-day strip only sums minutes per day: light rows, not the full task list.
-    strip = day_series(settings, week_start, week_end, today, list(_light(Task.objects.filter(status__in=[PENDING, DONE]))))
-    snapshot = DaySnapshot.objects.filter(date=day).first()
+    strip = day_series(settings, week_start, week_end, today, list(_light(Task.objects.filter(status__in=[PENDING, DONE]))),
+                       snapshots=snapshots, overrides=overrides)
+    snapshot = snapshots.get(day)
     from .practice import day_work
     extras = day_work(settings, day, [*listed, *(e.task for e in missed_events)])
     next_up = []
@@ -889,7 +947,7 @@ def day_detail(settings: PlanSettings, day: date, today: date) -> dict:
 
 def roadmap(settings: PlanSettings, today: date) -> dict:
     tasks = _tasks()
-    accuracy = assessments.topic_accuracy(assessments.MAIN)
+    accuracy = assessments.topic_accuracy(assessments.MAIN, attempts=_attempts(assessments.MAIN))
     topics = {row["id"]: row for row in topic_progress(tasks, today, accuracy)}
     by_week: dict[int, list[dict]] = defaultdict(list)
     for topic in Topic.objects.only("id", "week", "summary").order_by("order"):
@@ -965,7 +1023,7 @@ def optional_topics(settings: PlanSettings, today: date) -> dict[int, list[dict]
     lessons = Task.all_objects.filter(is_optional=True, topic__isnull=False).exclude(status=SKIPPED)
     for task in lessons.values("topic_id", "estimated_minutes", "status", "planned_date"):
         grouped[task["topic_id"]].append(task)
-    accuracy = assessments.topic_accuracy(assessments.OPTIONAL)
+    accuracy = assessments.topic_accuracy(assessments.OPTIONAL, attempts=_attempts(assessments.OPTIONAL))
     by_week: dict[int, list[dict]] = defaultdict(list)
     for topic in topic_catalog("summary").filter(track__slug=settings.optional_stack):
         mine = grouped.get(topic.id)

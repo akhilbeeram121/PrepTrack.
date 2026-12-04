@@ -328,12 +328,17 @@ def attempt_results(attempt: AssessmentAttempt) -> list[dict]:
     return results
 
 
-def topic_accuracy(kind: str | None = None) -> dict[int, dict]:
-    """Accuracy per topic using the latest attempt of each weekly assessment."""
+def topic_accuracy(kind: str | None = None, *, attempts=None) -> dict[int, dict]:
+    """Accuracy per topic using the latest attempt of each weekly assessment.
+
+    Pass ``attempts`` (that kind's attempts, already loaded) to reuse them instead of querying."""
     latest: dict[int, AssessmentAttempt] = {}
-    attempts = AssessmentAttempt.objects.select_related("assessment").order_by("submitted_at", "id")
-    if kind:
-        attempts = attempts.filter(assessment__kind=kind)
+    if attempts is None:
+        attempts = AssessmentAttempt.objects.select_related("assessment").order_by("submitted_at", "id")
+        if kind:
+            attempts = attempts.filter(assessment__kind=kind)
+    else:
+        attempts = sorted(attempts, key=lambda a: (a.submitted_at, a.id))
     for attempt in attempts:
         latest[attempt.assessment_id] = attempt
     totals: dict[int, list[int]] = defaultdict(lambda: [0, 0])
