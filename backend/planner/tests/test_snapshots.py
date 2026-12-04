@@ -47,8 +47,10 @@ ENDPOINTS = {
 }
 
 # Maximum SQL statements per endpoint (steady state: the daily sync already ran today).
-# Filled in task by task as each loader is slimmed down; an empty dict enforces nothing.
-BUDGETS: dict[str, int] = {}
+# Filled in task by task as each loader is slimmed down.
+BUDGETS: dict[str, int] = {
+    "meta": 5,
+}
 
 # Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
 # hydration queries (the ones that build full task dicts for a small subset of rows).
@@ -125,6 +127,28 @@ class SnapshotTests(ScopedTestCase):
                     self.fail(f"{url} changed. Rerun with PREPTRACK_UPDATE_SNAPSHOTS=1 if this is intended.\n{shown}")
 
     # ------------------------------------------------------------------ SQL
+
+    def test_print_query_report(self):
+        """Diagnostic: PREPTRACK_PRINT_QUERIES=1 prints statements and SQL text size per endpoint."""
+        if os.environ.get("PREPTRACK_PRINT_QUERIES") != "1":
+            self.skipTest("set PREPTRACK_PRINT_QUERIES=1 to print the per-endpoint query report")
+        print()
+        for name, url in ENDPOINTS.items():
+            _, sql = self.fetch(url)
+            print(f"{name:14s} {len(sql):3d} queries  {sum(len(s) for s in sql):7d} SQL chars")
+            if os.environ.get("PREPTRACK_PRINT_QUERIES_SQL") == "1":
+                for i, statement in enumerate(sql, 1):
+                    print(f"   {i:2d}. {statement[:220]}")
+
+    def test_steady_state_requests_take_no_lock_or_transaction(self):
+        """Once today's close has run, a page view must not open a transaction or lock the plan row."""
+        for url in ("/api/meta/", "/api/dashboard/", f"/api/day/{FIXED_TODAY.isoformat()}/"):
+            with self.subTest(endpoint=url):
+                _, sql = self.fetch(url)
+                locking = [s for s in sql if "FOR UPDATE" in s.upper() or s.upper().startswith(("SAVEPOINT", "RELEASE SAVEPOINT", "BEGIN"))]
+                self.assertEqual(locking, [], f"{url} opened a transaction or row lock on a steady-state request")
+                plan_loads = [s for s in sql if '"planner_plansettings"' in s]
+                self.assertLessEqual(len(plan_loads), 2, f"{url} loaded the plan row {len(plan_loads)} times")
 
     def test_query_budgets(self):
         for name, budget in BUDGETS.items():

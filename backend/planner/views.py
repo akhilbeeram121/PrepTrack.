@@ -56,10 +56,11 @@ OPTIONAL_ONLY = "Optional lessons stay on their plan day and never change your s
 
 def _context() -> tuple[PlanSettings, date]:
     """The learner's plan (409 until they choose a stack) with today's auto-reschedule done."""
-    planning.current_plan()
+    plan = planning.current_plan()
     today = clock.today()
-    scheduler.sync(today)
-    return PlanSettings.load(), today
+    if scheduler.sync(today, settings=plan).ran:
+        plan.last_synced_on = today  # the only plan field the daily close changes
+    return plan, today
 
 
 def _parse_day(value: str) -> date:
@@ -103,7 +104,7 @@ def spa_index(request):
 
 def _account(request) -> dict:
     user = request.user
-    account = Account.objects.filter(user=user).first()
+    account = Account.objects.filter(user=user).only("username").first()
     return {
         "mode": django_settings.PREPTRACK_AUTH,
         "username": account.username if account else None,
@@ -156,18 +157,20 @@ def meta(request):
     }
     if django_settings.PREPTRACK_AUTH == "local":
         base["csrf_token"] = get_token(request._request)
-    if PlanSettings.load() is None:
+    try:
+        settings, today = _context()
+    except planning.OnboardingRequired:
         return Response({**base, "needs_onboarding": True, "today": clock.today(), "plan": None,
                          "tracks": [], "optional_tracks": []})
-    settings, today = _context()
+    tracks = list(Track.objects.all())
     return Response(
         {
             **base,
             "needs_onboarding": False,
             "today": today,
             "plan": analytics.plan_info(settings, today),
-            "tracks": [track_dict(t) for t in Track.objects.exclude(slug=settings.optional_stack)],
-            "optional_tracks": [track_dict(t) for t in Track.objects.filter(slug=settings.optional_stack)],
+            "tracks": [track_dict(t) for t in tracks if t.slug != settings.optional_stack],
+            "optional_tracks": [track_dict(t) for t in tracks if t.slug == settings.optional_stack],
         }
     )
 

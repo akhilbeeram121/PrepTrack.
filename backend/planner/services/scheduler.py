@@ -306,12 +306,19 @@ def _snapshot_closed_days(settings: PlanSettings, today: date) -> int:
     return created
 
 
-def sync(today: date, *, force: bool = False) -> SyncResult:
-    """Close finished days, reschedule missed work and refresh the plan (idempotent per day)."""
+def sync(today: date, *, force: bool = False, settings: PlanSettings | None = None) -> SyncResult:
+    """Close finished days, reschedule missed work and refresh the plan (idempotent per day).
+
+    Pass the plan row the request already loaded: when it shows today's close has run, this
+    returns at once without a transaction or row lock, which is every request but the first
+    of the day. The lock below still re-checks the row, so two servers never close twice.
+    """
+    if settings is not None and not force and settings.last_synced_on == today:
+        return SyncResult(ran=False)
     with _LOCK, transaction.atomic():
-        settings = get_settings()
+        pk = settings.pk if settings is not None else get_settings().pk
         # Several app servers may serve one learner: the row lock makes the daily close run once.
-        settings = PlanSettings.unscoped.select_for_update().get(pk=settings.pk)
+        settings = PlanSettings.unscoped.select_for_update().get(pk=pk)
         if not force and settings.last_synced_on == today:
             return SyncResult(ran=False)
         result = SyncResult(ran=True)
