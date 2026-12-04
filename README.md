@@ -304,6 +304,38 @@ a.user.username = new_id; a.user.save(update_fields=["username"])
   learner's Python plan. `backend/.ai_settings.json` from older versions is no longer used
   and can be deleted.
 
+### Housekeeping: task history
+
+Task history (`planner_taskevent`) is what the Schedule page's log, the planner's "Missed on
+this day" card and each task's History timeline read. The scheduler writes one row per miss
+(with the day the task landed on), one per overflow or restore, and one per return of a
+pulled task; tasks that merely shift because another task moved are only counted
+(`reschedule_count`), not logged. The daily close deletes automatic rows older than 90 days
+(`EVENT_RETENTION_DAYS` in `backend/planner/services/scheduler.py`); everything the learner
+did (completed, reopened, skipped, their own moves, pulls, postpones, custom tasks) is kept
+for good.
+
+Older versions logged a row for every knock-on move and never pruned, so a database that ran
+before this change can hold thousands of such rows per learner. Clean them up once, by hand,
+from a computer with the `.env` secrets:
+
+1. Trigger the **Nightly database backup** workflow in GitHub → Actions and wait for it to go
+   green (the dump is your way back if anything looks wrong).
+2. Dry run, through the session pooler: it only reports counts and deletes nothing.
+
+   ```bash
+   set -a; . ./.env; set +a
+   DATABASE_URL="$MIGRATE_DATABASE_URL" backend/.venv/bin/python backend/manage.py prune_task_events --cascades
+   ```
+
+3. If the numbers look right, run the same command with `--yes`. It deletes in batches of
+   5,000 rows (`--batch`); `--older-than DAYS` changes the window for automatic rows, and
+   `--cascades` is what removes the legacy knock-on rows (any age). Learners' own actions are
+   never deleted.
+
+Postgres reuses the freed space for new rows straight away; the table size shown in the
+Supabase dashboard only shrinks after a `VACUUM`, which Supabase runs on its own schedule.
+
 ## Security
 
 Local mode has no login because it's single-user and bound to `127.0.0.1`; it refuses to

@@ -44,15 +44,22 @@ MIN_USEFUL_SLOT = 5
 # Task history (TaskEvent) records what the learner did and what the scheduler did to each
 # task. The scheduler writes one row per miss (with the day the task landed on), one per
 # return of a pulled task, and one per overflow/restore; a task that merely shifts because
-# another task moved only has its reschedule_count bumped.
+# another task moved only has its reschedule_count bumped. Automatic rows are kept for
+# EVENT_RETENTION_DAYS (the daily close prunes older ones); the learner's own actions stay.
 USER_MOVE_NOTE = "Moved by you"
 AUTOMATIC_TYPES = (TaskEvent.Type.MISSED, TaskEvent.Type.RETURNED, TaskEvent.Type.OVERFLOW, TaskEvent.Type.RESTORED)
+EVENT_RETENTION_DAYS = 90
 
 
 def automatic_events(queryset):
     """History rows written by the scheduler, not by the learner (including legacy knock-on
     RESCHEDULED rows from before the scheduler stopped logging them)."""
     return queryset.filter(Q(type__in=AUTOMATIC_TYPES) | (Q(type=TaskEvent.Type.RESCHEDULED) & ~Q(note=USER_MOVE_NOTE)))
+
+
+def expired_events(queryset, today: date):
+    """Automatic history rows past the retention window."""
+    return automatic_events(queryset).filter(occurred_on__lt=today - timedelta(days=EVENT_RETENTION_DAYS))
 
 
 class SchedulerError(Exception):
@@ -374,6 +381,8 @@ def sync(today: date, *, force: bool = False, settings: PlanSettings | None = No
             for event in missed:
                 event.to_date = result.replan.moved_to.get(event.task_id)
             TaskEvent.objects.bulk_update(missed, ["to_date"], batch_size=200)
+        # Once a day: automatic history past the retention window goes (this plan's rows only).
+        expired_events(TaskEvent.objects, today).delete()
         settings.last_synced_on = today
         settings.save(update_fields=["last_synced_on", "updated_at"])
         return result
