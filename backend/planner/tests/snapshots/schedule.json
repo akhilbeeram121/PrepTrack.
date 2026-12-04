@@ -1,0 +1,1503 @@
+{
+  "backlog": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Iterators, Generators & Type Hints · reference",
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "missed_count": 1,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-08",
+      "priority": 3,
+      "priority_label": "Medium",
+      "reschedule_count": 4,
+      "scheduled_date": "2025-03-12",
+      "status": "pending",
+      "title": "Type an Iterable input and test it with a one-shot generator",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/generators-in-python/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Iterators, Generators & Type Hints",
+        "slug": "python-iteration",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Iterators and Iterables - What Are They and How Do They Work?",
+            "url": "https://www.youtube.com/watch?v=jTYiNjvnHZY"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+            "url": "https://www.youtube.com/watch?v=bD05uGo_sVI"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "The REAL Reason You Should Use Type Hints in Python",
+            "url": "https://www.youtube.com/watch?v=0oBLMwHdZ2Y"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    }
+  ],
+  "budget": {
+    "capacity": 180,
+    "default_limit": 180,
+    "free_minutes": 15,
+    "is_extended": false,
+    "scheduled_minutes": 105,
+    "used_minutes": 60
+  },
+  "days": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 75,
+      "completed_count": 1,
+      "completed_planned": 60,
+      "date": "2025-03-10",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": true,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-11",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-12",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 75,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-13",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 135,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-14",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-15",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "dsa": 75,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-16",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sun"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-17",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "dsa": 105,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-18",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "core": 90,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-19",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-20",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 150,
+      "scheduled": 150,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-21",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 135,
+      "scheduled": 135,
+      "scheduled_count": 2,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "dsa": 45,
+        "python": 30
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-22",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 75,
+      "scheduled": 75,
+      "scheduled_count": 2,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-23",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 105,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Sun"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 60,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-24",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-25",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 180
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-26",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 2,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "python": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-27",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-28",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 90,
+      "scheduled": 90,
+      "scheduled_count": 1,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-29",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 90,
+      "scheduled": 90,
+      "scheduled_count": 2,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-30",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 105,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Sun"
+    }
+  ],
+  "events": [
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-18",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 30,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Denormalization trade-offs",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-19",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-15",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Stack & Monotonic Stack · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-18",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-12",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Stack & Monotonic Stack · Core set II",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-13",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-10",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Revise Iterators, Generators & Type Hints: fix weak spots from the Week 3 quiz",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-12",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-15",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-14",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Type an Iterable input and test it with a one-shot generator",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-12",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-14",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-15",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-13",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-15",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-09",
+      "task": {
+        "estimated_minutes": 75,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Stack & Monotonic Stack · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-16",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-15",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Stack & Monotonic Stack · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-16",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-14",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Implement a context manager that always releases its resource",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-15",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-14",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Views, stored procedures and triggers",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-15",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-09",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Type an Iterable input and test it with a one-shot generator",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-13",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-08",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 60,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Practice: LeetCode SQL 50 (problems 1-10)",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-09",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-07",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Relational algebra and SQL logical execution order",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-07",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Sliding Window · Core set II",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-08",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-08",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-13",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-14",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 75,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Stack & Monotonic Stack · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-15",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-13",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Views, stored procedures and triggers",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-13",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-08",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-13",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-07",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 60,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Practice: LeetCode SQL 50 (problems 1-10)",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-06",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Sliding Window · Core set II",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-07",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-05",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-03-06",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 1,
+        "title": "Sliding Window · Core set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-06",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-13",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Implement a context manager that always releases its resource",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-14",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-08",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-13",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-08",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Type an Iterable input and test it with a one-shot generator",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-09",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-07",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Sliding Window · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-06",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 60,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Practice: LeetCode SQL 50 (problems 1-10)",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-07",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-06",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Relational algebra and SQL logical execution order",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-07",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-05",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Sliding Window · Core set II",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-06",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-03",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Revise OOPS: SOLID & Object Relationships: fix weak spots from the Week 2 quiz",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-05",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-07",
+      "id": "<id>",
+      "note": "Revision tasks from your quiz",
+      "occurred_on": "2025-03-02",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-08",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-02",
+      "id": "<id>",
+      "note": "Today's budget extended",
+      "occurred_on": "2025-03-01",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-01",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-01",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-02-27",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Revise: timed re-solve + pattern notes",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-02",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-03-01",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-02-27",
+      "task": {
+        "estimated_minutes": 90,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Two Pointers & Prefix Sums · Challenge set",
+        "track": {
+          "color": "#C2693E",
+          "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+          "icon": "braces",
+          "name": "DSA & Problem Solving",
+          "short_name": "DSA",
+          "slug": "dsa"
+        }
+      },
+      "to_date": "2025-03-07",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-02-28",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-02-27",
+      "task": {
+        "estimated_minutes": 60,
+        "id": "<id>",
+        "priority": 3,
+        "title": "Hands-on: refactor a God class using SOLID",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-03-01",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-02-28",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-02-27",
+      "task": {
+        "estimated_minutes": 60,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Use deque and heapq for queue and priority operations",
+        "track": {
+          "color": "#437452",
+          "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+          "icon": "terminal",
+          "name": "Python & Django",
+          "short_name": "Python",
+          "slug": "python"
+        }
+      },
+      "to_date": "2025-03-01",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    },
+    {
+      "created_at": "<id>",
+      "from_date": "2025-02-27",
+      "id": "<id>",
+      "note": "Daily auto-reschedule",
+      "occurred_on": "2025-02-27",
+      "task": {
+        "estimated_minutes": 45,
+        "id": "<id>",
+        "priority": 2,
+        "title": "Association, aggregation, composition; composition over inheritance",
+        "track": {
+          "color": "#5A7BA6",
+          "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+          "icon": "cpu",
+          "name": "CS Fundamentals",
+          "short_name": "CS Core",
+          "slug": "core"
+        }
+      },
+      "to_date": "2025-02-28",
+      "type": "rescheduled",
+      "type_label": "Rescheduled"
+    }
+  ],
+  "health": {
+    "available_minutes": 28920,
+    "buffer_minutes": 7590,
+    "days_left": 161,
+    "deadline": "2025-08-17",
+    "overflow_count": 0,
+    "overflow_minutes": 0,
+    "pace_daily_minutes": 116,
+    "projected_finish": "2025-09-10",
+    "remaining_minutes": 21330,
+    "required_daily_minutes": 132,
+    "scheduled_finish": "2025-08-17",
+    "status": "tight"
+  },
+  "overflow": [],
+  "plan": {
+    "current_month": 1,
+    "current_week": 4,
+    "daily_limit": 180,
+    "day_number": 22,
+    "days_left": 160,
+    "deadline": "2025-08-17",
+    "display_name": "Anuushh",
+    "is_demo": true,
+    "month_title": "Foundations",
+    "not_started": false,
+    "optional_stack": "java",
+    "plan_over": false,
+    "stack": "python",
+    "start_date": "2025-02-17",
+    "time_elapsed_percent": 12.1,
+    "total_days": 182,
+    "total_weeks": 26,
+    "week_theme": "Stacks, advanced SQL & Python exceptions"
+  },
+  "postponed": [],
+  "today": "2025-03-10"
+}

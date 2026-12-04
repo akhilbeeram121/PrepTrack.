@@ -1,0 +1,117 @@
+{
+  "account": {
+    "access": {
+      "days_left": null,
+      "enforced": false,
+      "locked": false,
+      "status": "free",
+      "trial_days": 7,
+      "trial_ends_at": null
+    },
+    "email": null,
+    "mode": "local",
+    "username": null
+  },
+  "app": {
+    "name": "PrepTrack.",
+    "tagline": "FAANG-targeted SDE interview preparation planner"
+  },
+  "csrf_token": "<id>",
+  "limits": {
+    "max_daily": 180,
+    "max_extended_day": 480,
+    "min_daily": 60
+  },
+  "needs_onboarding": false,
+  "optional_tracks": [
+    {
+      "color": "#5E8C61",
+      "description": "Core Java, concurrency, JVM, Spring Boot and backend development.",
+      "icon": "coffee",
+      "name": "Java & Spring Boot",
+      "short_name": "Java",
+      "slug": "java"
+    }
+  ],
+  "plan": {
+    "current_month": 1,
+    "current_week": 4,
+    "daily_limit": 180,
+    "day_number": 22,
+    "days_left": 160,
+    "deadline": "2025-08-17",
+    "display_name": "Anuushh",
+    "is_demo": true,
+    "month_title": "Foundations",
+    "not_started": false,
+    "optional_stack": "java",
+    "plan_over": false,
+    "stack": "python",
+    "start_date": "2025-02-17",
+    "time_elapsed_percent": 12.1,
+    "total_days": 182,
+    "total_weeks": 26,
+    "week_theme": "Stacks, advanced SQL & Python exceptions"
+  },
+  "stacks": [
+    {
+      "id": "<id>",
+      "label": "Python full stack"
+    },
+    {
+      "id": "<id>",
+      "label": "Java full stack"
+    }
+  ],
+  "today": "2025-03-10",
+  "tracks": [
+    {
+      "color": "#C2693E",
+      "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+      "icon": "braces",
+      "name": "DSA & Problem Solving",
+      "short_name": "DSA",
+      "slug": "dsa"
+    },
+    {
+      "color": "#5A7BA6",
+      "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+      "icon": "cpu",
+      "name": "CS Fundamentals",
+      "short_name": "CS Core",
+      "slug": "core"
+    },
+    {
+      "color": "#437452",
+      "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+      "icon": "terminal",
+      "name": "Python & Django",
+      "short_name": "Python",
+      "slug": "python"
+    },
+    {
+      "color": "#8A6FB0",
+      "description": "Design patterns, low-level design and high-level system design.",
+      "icon": "layers",
+      "name": "LLD, HLD & Design Patterns",
+      "short_name": "Design",
+      "slug": "design"
+    },
+    {
+      "color": "#B98A1E",
+      "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+      "icon": "sparkles",
+      "name": "AI, LLMs, RAG & Agents",
+      "short_name": "AI",
+      "slug": "ai"
+    },
+    {
+      "color": "#B0577A",
+      "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+      "icon": "mic",
+      "name": "Interview Preparation",
+      "short_name": "Interview",
+      "slug": "interview"
+    }
+  ]
+}

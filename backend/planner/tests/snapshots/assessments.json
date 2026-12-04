@@ -1,0 +1,1611 @@
+{
+  "current_week": 4,
+  "items": [
+    {
+      "attempts": 1,
+      "best_score": 100.0,
+      "end": "2025-02-23",
+      "interview_set": {
+        "solved": 0,
+        "total": 7
+      },
+      "kind": "main",
+      "last_attempt_id": "<id>",
+      "last_score": 100.0,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-02-23",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-02-17",
+        "status": "open",
+        "theme": "Arrays, hashing & the four pillars of OOP",
+        "title": "Week 1: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java Fundamentals & OOP in Java",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 1
+      },
+      "question_count": 10,
+      "start": "2025-02-17",
+      "status": "completed",
+      "theme": "Arrays, hashing & the four pillars of OOP",
+      "title": "Week 1: Arrays, hashing & the four pillars of OOP",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Arrays & Hashing",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Fundamentals & Objects",
+          "track": "python"
+        },
+        {
+          "id": "<id>",
+          "name": "OOPS: Four Pillars",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Kickoff: Goals & Setup",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 1
+    },
+    {
+      "attempts": 1,
+      "best_score": 60.0,
+      "end": "2025-03-02",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": "<id>",
+      "last_score": 60.0,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-03-02",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-02-24",
+        "status": "open",
+        "theme": "Two pointers, prefix sums, Python collections & SOLID",
+        "title": "Week 2: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java Collections Framework",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 2
+      },
+      "question_count": 10,
+      "start": "2025-02-24",
+      "status": "completed",
+      "theme": "Two pointers, prefix sums, Python collections & SOLID",
+      "title": "Week 2: Two pointers, prefix sums, Python collections & SOLID",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Two Pointers & Prefix Sums",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Collections",
+          "track": "python"
+        },
+        {
+          "id": "<id>",
+          "name": "OOPS: SOLID & Object Relationships",
+          "track": "core"
+        }
+      ],
+      "weak_topics": [
+        "OOPS: SOLID & Object Relationships"
+      ],
+      "week": 2
+    },
+    {
+      "attempts": 1,
+      "best_score": 70.0,
+      "end": "2025-03-09",
+      "interview_set": {
+        "solved": 0,
+        "total": 8
+      },
+      "kind": "main",
+      "last_attempt_id": "<id>",
+      "last_score": 70.0,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-03-09",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-03-03",
+        "status": "open",
+        "theme": "Sliding windows, generators & relational databases",
+        "title": "Week 3: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Generics, Lambdas & Streams",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 3
+      },
+      "question_count": 10,
+      "start": "2025-03-03",
+      "status": "completed",
+      "theme": "Sliding windows, generators & relational databases",
+      "title": "Week 3: Sliding windows, generators & relational databases",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Sliding Window",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Iterators, Generators & Type Hints",
+          "track": "python"
+        },
+        {
+          "id": "<id>",
+          "name": "DBMS: Relational Model & SQL",
+          "track": "core"
+        }
+      ],
+      "weak_topics": [
+        "Iterators, Generators & Type Hints"
+      ],
+      "week": 3
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-03-16",
+      "interview_set": {
+        "solved": 0,
+        "total": 9
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-03-16",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-03-10",
+        "status": "open",
+        "theme": "Stacks, advanced SQL & Python exceptions",
+        "title": "Week 4: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Exceptions, Strings & Modern Java",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 4
+      },
+      "question_count": 10,
+      "start": "2025-03-10",
+      "status": "open",
+      "theme": "Stacks, advanced SQL & Python exceptions",
+      "title": "Week 4: Stacks, advanced SQL & Python exceptions",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Stack & Monotonic Stack",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Exceptions & Context Managers",
+          "track": "python"
+        },
+        {
+          "id": "<id>",
+          "name": "DBMS: Joins & Advanced SQL",
+          "track": "core"
+        }
+      ],
+      "weak_topics": [],
+      "week": 4
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-03-23",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-03-23",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-03-17",
+        "status": "locked",
+        "theme": "Binary search, normalization & threads",
+        "title": "Week 5: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java Concurrency I: Threads & Synchronization",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 5
+      },
+      "question_count": 10,
+      "start": "2025-03-17",
+      "status": "locked",
+      "theme": "Binary search, normalization & threads",
+      "title": "Week 5: Binary search, normalization & threads",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Binary Search",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "DBMS: Normalization & Indexing",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Threads & Synchronization",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 5
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-03-30",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-03-30",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-03-24",
+        "status": "locked",
+        "theme": "Linked lists, transactions & async Python",
+        "title": "Week 6: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java Concurrency II: Executors & Async",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 6
+      },
+      "question_count": 10,
+      "start": "2025-03-24",
+      "status": "locked",
+      "theme": "Linked lists, transactions & async Python",
+      "title": "Week 6: Linked lists, transactions & async Python",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Linked List & Fast/Slow Pointers",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "DBMS: Transactions & Concurrency Control",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Async Python & Executors",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 6
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-04-06",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-04-06",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-03-31",
+        "status": "locked",
+        "theme": "Backtracking, NoSQL, Python memory & your resume",
+        "title": "Week 7: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "JVM Internals & Garbage Collection",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 7
+      },
+      "question_count": 10,
+      "start": "2025-03-31",
+      "status": "locked",
+      "theme": "Backtracking, NoSQL, Python memory & your resume",
+      "title": "Week 7: Backtracking, NoSQL, Python memory & your resume",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Recursion & Backtracking",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "DBMS: NoSQL, Replication & Sharding",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Memory & Profiling",
+          "track": "python"
+        },
+        {
+          "id": "<id>",
+          "name": "Resume v1 & Online Presence",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 7
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-04-13",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-04-13",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-04-07",
+        "status": "locked",
+        "theme": "Heaps, processes & CPU scheduling",
+        "title": "Week 8: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java Revision & Clean Code",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 8
+      },
+      "question_count": 10,
+      "start": "2025-04-07",
+      "status": "locked",
+      "theme": "Heaps, processes & CPU scheduling",
+      "title": "Week 8: Heaps, processes & CPU scheduling",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Heaps & Priority Queues",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "OS: Processes, Threads & CPU Scheduling",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Python Interview Revision",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 8
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-04-20",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-04-20",
+        "interview_set": {
+          "solved": 0,
+          "total": 2
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-04-14",
+        "status": "locked",
+        "theme": "Binary trees, synchronization & Django views",
+        "title": "Week 9: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Spring Core: IoC & Dependency Injection",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 9
+      },
+      "question_count": 10,
+      "start": "2025-04-14",
+      "status": "locked",
+      "theme": "Binary trees, synchronization & Django views",
+      "title": "Week 9: Binary trees, synchronization & Django views",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Binary Trees",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "OS: Synchronization & Deadlocks",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Django Requests, Views & URLs",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 9
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-04-27",
+      "interview_set": {
+        "solved": 0,
+        "total": 4
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-04-27",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-04-21",
+        "status": "locked",
+        "theme": "BSTs, tries, virtual memory & REST APIs",
+        "title": "Week 10: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Spring Boot: Building REST APIs",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 10
+      },
+      "question_count": 10,
+      "start": "2025-04-21",
+      "status": "locked",
+      "theme": "BSTs, tries, virtual memory & REST APIs",
+      "title": "Week 10: BSTs, tries, virtual memory & REST APIs",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "BST & Tries",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "OS: Memory Management & Virtual Memory",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Django REST APIs & Serializers",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 10
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-05-04",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-05-04",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-04-28",
+        "status": "locked",
+        "theme": "Graph traversal, file systems & the Django ORM",
+        "title": "Week 11: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Spring Data JPA & Hibernate",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 11
+      },
+      "question_count": 10,
+      "start": "2025-04-28",
+      "status": "locked",
+      "theme": "Graph traversal, file systems & the Django ORM",
+      "title": "Week 11: Graph traversal, file systems & the Django ORM",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Graphs I: BFS, DFS & Topological Sort",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "OS: File Systems, I/O & Linux",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Django Models, QuerySets & Transactions",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 11
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-05-11",
+      "interview_set": {
+        "solved": 0,
+        "total": 4
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-05-11",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-05-05",
+        "status": "locked",
+        "theme": "Union-Find, shortest paths, TCP/IP & security",
+        "title": "Week 12: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Spring Boot: Validation, Errors & Security",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 12
+      },
+      "question_count": 10,
+      "start": "2025-05-05",
+      "status": "locked",
+      "theme": "Union-Find, shortest paths, TCP/IP & security",
+      "title": "Week 12: Union-Find, shortest paths, TCP/IP & security",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Graphs II: Union-Find, Dijkstra & MST",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "CN: OSI, TCP/IP & Transport Layer",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Django Validation & Permissions",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 12
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-05-18",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-05-18",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-05-12",
+        "status": "locked",
+        "theme": "Intervals, greedy, HTTP/DNS/TLS & testing",
+        "title": "Week 13: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Testing & Containerization",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 13
+      },
+      "question_count": 10,
+      "start": "2025-05-12",
+      "status": "locked",
+      "theme": "Intervals, greedy, HTTP/DNS/TLS & testing",
+      "title": "Week 13: Intervals, greedy, HTTP/DNS/TLS & testing",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Intervals & Greedy",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "CN: HTTP, DNS & TLS",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Testing Django Applications",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 13
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-05-25",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-05-25",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-05-19",
+        "status": "locked",
+        "theme": "1-D DP, creational patterns & your Django project",
+        "title": "Week 14: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Mini Project: Spring Boot Service",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 14
+      },
+      "question_count": 10,
+      "start": "2025-05-19",
+      "status": "locked",
+      "theme": "1-D DP, creational patterns & your Django project",
+      "title": "Week 14: 1-D DP, creational patterns & your Django project",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Dynamic Programming I: 1-D",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Design Patterns: Creational",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "Django Project: Interview Tracker",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 14
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-06-01",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-06-01",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-05-26",
+        "status": "locked",
+        "theme": "2-D DP, structural patterns & STAR stories",
+        "title": "Week 15: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 15
+      },
+      "question_count": 10,
+      "start": "2025-05-26",
+      "status": "locked",
+      "theme": "2-D DP, structural patterns & STAR stories",
+      "title": "Week 15: 2-D DP, structural patterns & STAR stories",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Dynamic Programming II: 2-D & Knapsack",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Design Patterns: Structural",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "CN: Networking for System Design",
+          "track": "core"
+        },
+        {
+          "id": "<id>",
+          "name": "Behavioral Foundations: STAR Story Bank",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 15
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-06-08",
+      "interview_set": {
+        "solved": 0,
+        "total": 4
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-06-08",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-06-02",
+        "status": "locked",
+        "theme": "Hard DP & behavioral design patterns",
+        "title": "Week 16: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Java & Spring Interview Revision",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 16
+      },
+      "question_count": 10,
+      "start": "2025-06-02",
+      "status": "locked",
+      "theme": "Hard DP & behavioral design patterns",
+      "title": "Week 16: Hard DP & behavioral design patterns",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Dynamic Programming III: Hard DP",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Design Patterns: Behavioral",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "Python & Django Interview Revision",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 16
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-06-15",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-06-15",
+        "interview_set": {
+          "solved": 0,
+          "total": 1
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-06-09",
+        "status": "locked",
+        "theme": "Bits & math, LLD fundamentals & microservices",
+        "title": "Week 17: optional Java & Spring Boot quiz",
+        "topics": [
+          {
+            "id": "<id>",
+            "name": "Microservices Basics",
+            "track": "java"
+          }
+        ],
+        "weak_topics": [],
+        "week": 17
+      },
+      "question_count": 10,
+      "start": "2025-06-09",
+      "status": "locked",
+      "theme": "Bits & math, LLD fundamentals & microservices",
+      "title": "Week 17: Bits & math, LLD fundamentals & microservices",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Bit Manipulation & Math",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "LLD Fundamentals & Parking Lot",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "Django Service Boundaries",
+          "track": "python"
+        }
+      ],
+      "weak_topics": [],
+      "week": 17
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-06-22",
+      "interview_set": {
+        "solved": 0,
+        "total": 7
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-06-22",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-06-16",
+        "status": "locked",
+        "theme": "Advanced graphs & LLD case studies",
+        "title": "Week 18: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 18
+      },
+      "question_count": 10,
+      "start": "2025-06-16",
+      "status": "locked",
+      "theme": "Advanced graphs & LLD case studies",
+      "title": "Week 18: Advanced graphs & LLD case studies",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Advanced Graph Algorithms",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "LLD Case Studies",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "LLD: Caches, Rate Limiters & Thread-safety",
+          "track": "design"
+        }
+      ],
+      "weak_topics": [],
+      "week": 18
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-06-29",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-06-29",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-06-23",
+        "status": "locked",
+        "theme": "Segment trees, HLD fundamentals & ML basics",
+        "title": "Week 19: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 19
+      },
+      "question_count": 10,
+      "start": "2025-06-23",
+      "status": "locked",
+      "theme": "Segment trees, HLD fundamentals & ML basics",
+      "title": "Week 19: Segment trees, HLD fundamentals & ML basics",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Advanced Data Structures",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "HLD Fundamentals: Scalability & Caching",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "ML & Deep Learning Essentials",
+          "track": "ai"
+        }
+      ],
+      "weak_topics": [],
+      "week": 19
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-07-06",
+      "interview_set": {
+        "solved": 0,
+        "total": 10
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-07-06",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-06-30",
+        "status": "locked",
+        "theme": "Blind 75 sweep, databases at scale & transformers",
+        "title": "Week 20: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 20
+      },
+      "question_count": 10,
+      "start": "2025-06-30",
+      "status": "locked",
+      "theme": "Blind 75 sweep, databases at scale & transformers",
+      "title": "Week 20: Blind 75 sweep, databases at scale & transformers",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Mixed Practice: Blind 75 Sweep",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "HLD: Databases at Scale",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "Transformers, Tokens & Embeddings",
+          "track": "ai"
+        },
+        {
+          "id": "<id>",
+          "name": "Mock Interview #1: DSA",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 20
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-07-13",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-07-13",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-07-07",
+        "status": "locked",
+        "theme": "Company-tagged practice, messaging & prompt engineering",
+        "title": "Week 21: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 21
+      },
+      "question_count": 10,
+      "start": "2025-07-07",
+      "status": "locked",
+      "theme": "Company-tagged practice, messaging & prompt engineering",
+      "title": "Week 21: Company-tagged practice, messaging & prompt engineering",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Mixed Practice: Company-tagged Sets",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "HLD: Messaging, Microservices & Rate Limiting",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "LLM APIs & Prompt Engineering",
+          "track": "ai"
+        }
+      ],
+      "weak_topics": [],
+      "week": 21
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-07-20",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-07-20",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-07-14",
+        "status": "locked",
+        "theme": "Hard problems, HLD case studies & RAG",
+        "title": "Week 22: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 22
+      },
+      "question_count": 10,
+      "start": "2025-07-14",
+      "status": "locked",
+      "theme": "Hard problems, HLD case studies & RAG",
+      "title": "Week 22: Hard problems, HLD case studies & RAG",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Hard Problems & Timed Practice",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "HLD Case Studies I",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "RAG: Retrieval-Augmented Generation",
+          "track": "ai"
+        }
+      ],
+      "weak_topics": [],
+      "week": 22
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-07-27",
+      "interview_set": {
+        "solved": 0,
+        "total": 7
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-07-27",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-07-21",
+        "status": "locked",
+        "theme": "DSA mock rounds, HLD case studies & advanced RAG",
+        "title": "Week 23: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 23
+      },
+      "question_count": 10,
+      "start": "2025-07-21",
+      "status": "locked",
+      "theme": "DSA mock rounds, HLD case studies & advanced RAG",
+      "title": "Week 23: DSA mock rounds, HLD case studies & advanced RAG",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "DSA Mock Rounds",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "HLD Case Studies II",
+          "track": "design"
+        },
+        {
+          "id": "<id>",
+          "name": "Advanced RAG & Evaluation",
+          "track": "ai"
+        },
+        {
+          "id": "<id>",
+          "name": "Behavioral Interview Mastery",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 23
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-08-03",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-08-03",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-07-28",
+        "status": "locked",
+        "theme": "AI agents, revision sprint & mock interviews",
+        "title": "Week 24: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 24
+      },
+      "question_count": 10,
+      "start": "2025-07-28",
+      "status": "locked",
+      "theme": "AI agents, revision sprint & mock interviews",
+      "title": "Week 24: AI agents, revision sprint & mock interviews",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "DSA Revision Sprint",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "AI Agents: Tool Calling, ReAct & Memory",
+          "track": "ai"
+        },
+        {
+          "id": "<id>",
+          "name": "Mock Interviews: DSA, LLD & HLD",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 24
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-08-10",
+      "interview_set": {
+        "solved": 0,
+        "total": 6
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-08-10",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-08-04",
+        "status": "locked",
+        "theme": "Multi-agent systems & company-wise preparation",
+        "title": "Week 25: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 25
+      },
+      "question_count": 10,
+      "start": "2025-08-04",
+      "status": "locked",
+      "theme": "Multi-agent systems & company-wise preparation",
+      "title": "Week 25: Multi-agent systems & company-wise preparation",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Final DSA Mocks",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Multi-Agent Systems, MCP & Production AI",
+          "track": "ai"
+        },
+        {
+          "id": "<id>",
+          "name": "Company-wise Preparation",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 25
+    },
+    {
+      "attempts": 0,
+      "best_score": null,
+      "end": "2025-08-17",
+      "interview_set": {
+        "solved": 0,
+        "total": 5
+      },
+      "kind": "main",
+      "last_attempt_id": null,
+      "last_score": null,
+      "optional": {
+        "attempts": 0,
+        "best_score": null,
+        "end": "2025-08-17",
+        "interview_set": {
+          "solved": 0,
+          "total": 0
+        },
+        "kind": "optional",
+        "last_attempt_id": null,
+        "last_score": null,
+        "question_count": 6,
+        "start": "2025-08-11",
+        "status": "locked",
+        "theme": "Final revision & full mock loops",
+        "title": "Week 26: optional Java & Spring Boot quiz",
+        "topics": [],
+        "weak_topics": [],
+        "week": 26
+      },
+      "question_count": 10,
+      "start": "2025-08-11",
+      "status": "locked",
+      "theme": "Final revision & full mock loops",
+      "title": "Week 26: Final revision & full mock loops",
+      "topics": [
+        {
+          "id": "<id>",
+          "name": "Final DSA Revision",
+          "track": "dsa"
+        },
+        {
+          "id": "<id>",
+          "name": "Final Revision & Mock Marathon",
+          "track": "interview"
+        }
+      ],
+      "weak_topics": [],
+      "week": 26
+    }
+  ],
+  "optional_stack": "java",
+  "optional_stats": {
+    "average": null,
+    "best": null,
+    "taken": 0,
+    "weak_topics": []
+  },
+  "stack": "python",
+  "stats": {
+    "average": 76.7,
+    "best": 100.0,
+    "taken": 3,
+    "weak_topics": [
+      {
+        "correct": 2,
+        "name": "OOPS: SOLID & Object Relationships",
+        "percent": 33,
+        "topic_id": "<id>",
+        "total": 6
+      },
+      {
+        "correct": 1,
+        "name": "Iterators, Generators & Type Hints",
+        "percent": 50,
+        "topic_id": "<id>",
+        "total": 2
+      }
+    ]
+  },
+  "today": "2025-03-10"
+}

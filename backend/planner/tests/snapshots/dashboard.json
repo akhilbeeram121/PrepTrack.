@@ -1,0 +1,1041 @@
+{
+  "assessment": {
+    "best_score": null,
+    "due_date": "2025-03-16",
+    "status": "open",
+    "week": 4
+  },
+  "completion": {
+    "completed_minutes": 2835,
+    "completed_tasks": 48,
+    "percent": 11.7,
+    "total_minutes": 24165,
+    "total_tasks": 395
+  },
+  "counts": {
+    "completed": 48,
+    "missed": 7,
+    "missed_events": 8,
+    "missed_open": 1,
+    "overdue": 0,
+    "pending": 347,
+    "postponed": 0,
+    "postponed_by_you": 0,
+    "postponed_minutes": 0,
+    "rescheduled": 24,
+    "skipped": 0
+  },
+  "focus": [
+    {
+      "reasons": [
+        "90 min behind plan",
+        "1 missed task still open",
+        "quiz accuracy 50%"
+      ],
+      "score": 6.5,
+      "severity": 100,
+      "suggestion": "Do “Revise Iterators, Generators & Type Hints: fix weak spots from the Week 3 quiz” on Wed, Mar 12.",
+      "topic": "Iterators, Generators & Type Hints",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 3
+    },
+    {
+      "reasons": [
+        "135 min behind plan",
+        "quiz accuracy 67%"
+      ],
+      "score": 4.8,
+      "severity": 74,
+      "suggestion": "Add +60 min on 3 days (Planner → Study more) to catch up.",
+      "topic": "Sliding Window",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 3
+    },
+    {
+      "reasons": [
+        "quiz accuracy 33%"
+      ],
+      "score": 3.7,
+      "severity": 57,
+      "suggestion": "Re-read your notes and retake the Week 2 quiz.",
+      "topic": "OOPS: SOLID & Object Relationships",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 2
+    }
+  ],
+  "insights": [
+    {
+      "action": {
+        "label": "See projection",
+        "to": "/progress"
+      },
+      "detail": "At your 14-day pace of 116 min/day you'd finish around Sep 10, 24 days after your Aug 17 deadline. Following the daily plan keeps you on time.",
+      "id": "<id>",
+      "title": "Pick up the pace: aim for 132 min/day",
+      "tone": "warning"
+    },
+    {
+      "action": {
+        "label": "Plan extra time",
+        "to": "/planner"
+      },
+      "detail": "Completed 10.4% vs 12.4% expected by today. Overdue tasks are already rescheduled; a +30 min session would close the gap faster.",
+      "id": "<id>",
+      "title": "DSA is 225 min behind plan",
+      "tone": "warning"
+    },
+    {
+      "action": {
+        "label": "Review quiz",
+        "to": "/assessments/2"
+      },
+      "detail": "Revision tasks were added to your schedule automatically. Retake the quiz after revising.",
+      "id": "<id>",
+      "title": "Weak quiz topic: OOPS: SOLID & Object Relationships (33%)",
+      "tone": "warning"
+    },
+    {
+      "action": null,
+      "detail": "You've missed 3 task(s) on Wednesdays. Consider setting a lighter budget on Wednesdays.",
+      "id": "<id>",
+      "title": "Wednesdays are your hardest day (48% done on time)",
+      "tone": "info"
+    }
+  ],
+  "last_7_days": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 185,
+      "completed_count": 3,
+      "completed_planned": 165,
+      "date": "2025-03-04",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "core": 45
+      },
+      "capacity": 180,
+      "completed": 65,
+      "completed_count": 1,
+      "completed_planned": 45,
+      "date": "2025-03-05",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 90,
+      "missed_count": 1,
+      "planned": 135,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 160,
+      "completed_count": 2,
+      "completed_planned": 150,
+      "date": "2025-03-06",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 150,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {},
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-07",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 135,
+      "missed_count": 2,
+      "planned": 135,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 150,
+      "completed_count": 2,
+      "completed_planned": 135,
+      "date": "2025-03-08",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 45,
+      "missed_count": 1,
+      "planned": 180,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 129,
+      "completed_count": 3,
+      "completed_planned": 165,
+      "date": "2025-03-09",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Sun"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 75,
+      "completed_count": 1,
+      "completed_planned": 60,
+      "date": "2025-03-10",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": true,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Mon"
+    }
+  ],
+  "plan": {
+    "current_month": 1,
+    "current_week": 4,
+    "daily_limit": 180,
+    "day_number": 22,
+    "days_left": 160,
+    "deadline": "2025-08-17",
+    "display_name": "Anuushh",
+    "is_demo": true,
+    "month_title": "Foundations",
+    "not_started": false,
+    "optional_stack": "java",
+    "plan_over": false,
+    "stack": "python",
+    "start_date": "2025-02-17",
+    "time_elapsed_percent": 12.1,
+    "total_days": 182,
+    "total_weeks": 26,
+    "week_theme": "Stacks, advanced SQL & Python exceptions"
+  },
+  "projection": {
+    "available_minutes": 28920,
+    "buffer_minutes": 7590,
+    "days_left": 161,
+    "deadline": "2025-08-17",
+    "overflow_count": 0,
+    "overflow_minutes": 0,
+    "pace_daily_minutes": 116,
+    "projected_finish": "2025-09-10",
+    "remaining_minutes": 21330,
+    "required_daily_minutes": 132,
+    "scheduled_finish": "2025-08-17",
+    "status": "tight"
+  },
+  "study": {
+    "active_days": 20,
+    "avg_7d": 109,
+    "best_streak": 9,
+    "streak_days": 3,
+    "today_minutes": 75,
+    "total_minutes": 2776
+  },
+  "this_week": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 75,
+      "completed_count": 1,
+      "completed_planned": 60,
+      "date": "2025-03-10",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": true,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-11",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-12",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 75,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-13",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 135,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-14",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-15",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "dsa": 75,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-16",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sun"
+    }
+  ],
+  "today": "2025-03-10",
+  "today_summary": {
+    "capacity": 180,
+    "completed_minutes": 75,
+    "completed_planned_minutes": 60,
+    "completed_tasks": 1,
+    "default_limit": 180,
+    "free_minutes": 15,
+    "is_extended": false,
+    "pending_tasks": 2,
+    "planned_minutes": 165,
+    "scheduled_minutes": 105
+  },
+  "today_tasks": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "pending",
+      "title": "Joins: inner, left, right, full, self and cross",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+        "id": "<id>",
+        "month": 1,
+        "name": "DBMS: Joins & Advanced SQL",
+        "slug": "dbms-advanced-sql",
+        "videos": [
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-43: Introduction to Joins and its types | Need of Joins with example | DBMS",
+            "url": "https://www.youtube.com/watch?v=zYH-e6tUYbw"
+          },
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Nested Query vs JOIN in SQL",
+            "url": "https://www.youtube.com/watch?v=am-uqbQxczo"
+          },
+          {
+            "channel": "techTFQ",
+            "site": "YouTube",
+            "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK, LEAD/LAG | SQL Queries Tutorial",
+            "url": "https://www.youtube.com/watch?v=Ww71knvhQ-s"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Python Exceptions & Context Managers · reference",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "pending",
+      "title": "Catch specific exceptions and preserve the original cause",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/python-exception-handling/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Python Exceptions & Context Managers",
+        "slug": "python-errors",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Using Try/Except Blocks for Error Handling",
+            "url": "https://www.youtube.com/watch?v=NIWwJbo-9_8"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Context Managers - Efficiently Managing Resources",
+            "url": "https://www.youtube.com/watch?v=-aKFBoZpiqA"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "Building A Custom Context Manager In Python: A Closer Look",
+            "url": "https://www.youtube.com/watch?v=14z_Tf3p2Mw"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "actual_minutes": 75,
+      "assessment_week": null,
+      "completed_at": "<id>",
+      "completed_on": "2025-03-10",
+      "description": "",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "completed",
+      "title": "Learn Stack & Monotonic Stack: stacks, queues & monotonic stack templates",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Stack and Queue | Implementation using Data Structures",
+            "url": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L5. Next Greater Element | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=e7XQLtOQM3I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Largest Rectangle in Histogram | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=Bzat9vgD0fs"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "ahead_minutes": 0,
+      "color": "#C2693E",
+      "completed_minutes": 1140,
+      "completed_tasks": 16,
+      "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+      "expected_minutes": 1365,
+      "expected_percent": 12.4,
+      "icon": "braces",
+      "lag_minutes": 225,
+      "missed_events": 4,
+      "name": "DSA & Problem Solving",
+      "overflow_minutes": 0,
+      "percent": 10.4,
+      "quiz_accuracy": 91,
+      "short_name": "DSA",
+      "slug": "dsa",
+      "total_minutes": 10965,
+      "total_tasks": 152
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#5A7BA6",
+      "completed_minutes": 750,
+      "completed_tasks": 14,
+      "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+      "expected_minutes": 810,
+      "expected_percent": 28.9,
+      "icon": "cpu",
+      "lag_minutes": 60,
+      "missed_events": 1,
+      "name": "CS Fundamentals",
+      "overflow_minutes": 0,
+      "percent": 26.7,
+      "quiz_accuracy": 58,
+      "short_name": "CS Core",
+      "slug": "core",
+      "total_minutes": 2805,
+      "total_tasks": 53
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#437452",
+      "completed_minutes": 600,
+      "completed_tasks": 11,
+      "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+      "expected_minutes": 735,
+      "expected_percent": 25.5,
+      "icon": "terminal",
+      "lag_minutes": 135,
+      "missed_events": 3,
+      "name": "Python & Django",
+      "overflow_minutes": 0,
+      "percent": 20.8,
+      "quiz_accuracy": 86,
+      "short_name": "Python",
+      "slug": "python",
+      "total_minutes": 2880,
+      "total_tasks": 54
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#8A6FB0",
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "description": "Design patterns, low-level design and high-level system design.",
+      "expected_minutes": 0,
+      "expected_percent": 0.0,
+      "icon": "layers",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "LLD, HLD & Design Patterns",
+      "overflow_minutes": 0,
+      "percent": 0.0,
+      "quiz_accuracy": null,
+      "short_name": "Design",
+      "slug": "design",
+      "total_minutes": 2250,
+      "total_tasks": 39
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#B98A1E",
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+      "expected_minutes": 0,
+      "expected_percent": 0.0,
+      "icon": "sparkles",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "AI, LLMs, RAG & Agents",
+      "overflow_minutes": 0,
+      "percent": 0.0,
+      "quiz_accuracy": null,
+      "short_name": "AI",
+      "slug": "ai",
+      "total_minutes": 1305,
+      "total_tasks": 23
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#B0577A",
+      "completed_minutes": 30,
+      "completed_tasks": 1,
+      "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+      "expected_minutes": 30,
+      "expected_percent": 2.4,
+      "icon": "mic",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "Interview Preparation",
+      "overflow_minutes": 0,
+      "percent": 2.4,
+      "quiz_accuracy": null,
+      "short_name": "Interview",
+      "slug": "interview",
+      "total_minutes": 1230,
+      "total_tasks": 22
+    }
+  ],
+  "upcoming": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-11",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-12",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 75,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-13",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 135,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-14",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-15",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "dsa": 75,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-16",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sun"
+    }
+  ],
+  "week_topics": [
+    {
+      "id": "<id>",
+      "name": "Stack & Monotonic Stack",
+      "percent": 14.3,
+      "status": "in_progress",
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    },
+    {
+      "id": "<id>",
+      "name": "Python Exceptions & Context Managers",
+      "percent": 0.0,
+      "status": "behind",
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "id": "<id>",
+      "name": "DBMS: Joins & Advanced SQL",
+      "percent": 0.0,
+      "status": "behind",
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    }
+  ],
+  "weekly_trend": [
+    {
+      "adherence_percent": 96,
+      "baseline_minutes": 1035,
+      "by_track": {
+        "core": 245,
+        "dsa": 405,
+        "interview": 15,
+        "python": 205,
+        "weekly": 78
+      },
+      "coverage_percent": 100,
+      "covered_minutes": 1035,
+      "end": "2025-02-23",
+      "is_current": false,
+      "label": "W1",
+      "missed_count": 1,
+      "missed_minutes": 45,
+      "quiz_score": 100.0,
+      "start": "2025-02-17",
+      "studied_minutes": 948,
+      "theme": "Arrays, hashing & the four pillars of OOP",
+      "week": 1
+    },
+    {
+      "adherence_percent": 81,
+      "baseline_minutes": 990,
+      "by_track": {
+        "core": 210,
+        "dsa": 355,
+        "python": 215,
+        "weekly": 94
+      },
+      "coverage_percent": 91,
+      "covered_minutes": 900,
+      "end": "2025-03-02",
+      "is_current": false,
+      "label": "W2",
+      "missed_count": 3,
+      "missed_minutes": 210,
+      "quiz_score": 60.0,
+      "start": "2025-02-24",
+      "studied_minutes": 874,
+      "theme": "Two pointers, prefix sums, Python collections & SOLID",
+      "week": 2
+    },
+    {
+      "adherence_percent": 76,
+      "baseline_minutes": 1020,
+      "by_track": {
+        "core": 305,
+        "dsa": 340,
+        "python": 155,
+        "weekly": 79
+      },
+      "coverage_percent": 82,
+      "covered_minutes": 840,
+      "end": "2025-03-09",
+      "is_current": false,
+      "label": "W3",
+      "missed_count": 4,
+      "missed_minutes": 270,
+      "quiz_score": 70.0,
+      "start": "2025-03-03",
+      "studied_minutes": 879,
+      "theme": "Sliding windows, generators & relational databases",
+      "week": 3
+    },
+    {
+      "adherence_percent": null,
+      "baseline_minutes": 990,
+      "by_track": {
+        "dsa": 75
+      },
+      "coverage_percent": 6,
+      "covered_minutes": 60,
+      "end": "2025-03-16",
+      "is_current": true,
+      "label": "W4",
+      "missed_count": 0,
+      "missed_minutes": 0,
+      "quiz_score": null,
+      "start": "2025-03-10",
+      "studied_minutes": 75,
+      "theme": "Stacks, advanced SQL & Python exceptions",
+      "week": 4
+    }
+  ]
+}

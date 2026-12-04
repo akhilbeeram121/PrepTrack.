@@ -1,0 +1,645 @@
+{
+  "assignment_review": false,
+  "assignment_stats": {
+    "solved": 0,
+    "total": 4
+  },
+  "assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+      "questions": [
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Meta"
+          ],
+          "company_scores": {
+            "Meta": 3.0
+          },
+          "difficulty": "Easy",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 3.0,
+          "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+          "hint": null,
+          "key": "lc-combine-two-tables",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Meta": "older"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "Database"
+          ],
+          "title": "Combine Two Tables",
+          "topic": "DBMS: Relational Model & SQL",
+          "topic_slug": "dbms-sql-basics",
+          "topics": [
+            "dbms-sql-basics"
+          ],
+          "track": "core",
+          "url": "https://leetcode.com/problems/combine-two-tables/"
+        },
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Amazon"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Candidate report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+          "hint": "Distinguish a request from a completed trip before choosing cardinalities.",
+          "key": "schema",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": true,
+          "prompt": "Sketch a schema for ride requests, drivers and trips. Identify keys, relationships and the queries that should drive the indexes.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Model a ride-hailing database",
+          "topic": "DBMS: Relational Model & SQL",
+          "topic_slug": "dbms-sql-basics",
+          "topics": [
+            "dbms-sql-basics",
+            "lld-case-studies",
+            "django-project"
+          ],
+          "track": "core",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-2019-sde-de-se/"
+        }
+      ],
+      "topic_name": "DBMS: Relational Model & SQL",
+      "topic_slug": "dbms-sql-basics"
+    },
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon",
+            "Netflix"
+          ],
+          "company_scores": {
+            "Amazon": 39.5,
+            "Netflix": 2.0
+          },
+          "difficulty": "Medium",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 39.5,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+          "hint": null,
+          "key": "lc-longest-substring-without-repeating-characters",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Amazon": "30d",
+            "Netflix": "older"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "Hash Table",
+            "String",
+            "Sliding Window"
+          ],
+          "title": "Longest Substring Without Repeating Characters",
+          "topic": "Sliding Window",
+          "topic_slug": "sliding-window",
+          "topics": [
+            "sliding-window",
+            "arrays-hashing"
+          ],
+          "track": "dsa",
+          "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Apple"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Community interview report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+          "hint": "For each right endpoint, count the valid starts after shrinking from the left.",
+          "key": "product-window",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": true,
+          "prompt": "Count contiguous ranges of positive integers whose product is below k. Explain why zeros or negative values would change the algorithm.",
+          "recency": {},
+          "site": "Hello Interview",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Count windows below a product limit",
+          "topic": "Sliding Window",
+          "topic_slug": "sliding-window",
+          "topics": [
+            "sliding-window",
+            "two-pointers-prefix"
+          ],
+          "track": "dsa",
+          "url": "https://www.hellointerview.com/community/questions/subarray-product-k/cm5eguhac02k7838ovf9r0lhk"
+        }
+      ],
+      "topic_name": "Sliding Window",
+      "topic_slug": "sliding-window"
+    }
+  ],
+  "capacity": 180,
+  "date": "2025-03-07",
+  "deadline": "2025-08-17",
+  "default_limit": 180,
+  "free_minutes": 0,
+  "in_plan": true,
+  "is_extended": false,
+  "is_future": false,
+  "is_past": true,
+  "is_today": false,
+  "missed": [
+    {
+      "actual_minutes": 55,
+      "assessment_week": null,
+      "completed_at": "<id>",
+      "completed_on": "2025-03-08",
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 1,
+      "missed_on": "2025-03-07",
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-06",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 2,
+      "scheduled_date": "2025-03-08",
+      "status": "completed",
+      "title": "Relational algebra and SQL logical execution order",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+        "id": "<id>",
+        "month": 1,
+        "name": "DBMS: Relational Model & SQL",
+        "slug": "dbms-sql-basics",
+        "videos": [
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-2: Introduction to DBMS (Database Management System) With Real life examples | What is DBMS",
+            "url": "https://www.youtube.com/watch?v=3EJlovevfcA"
+          },
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-9: What is CANDIDATE KEY and PRIMARY key | Full Concept | Most suitable examples | DBMS",
+            "url": "https://www.youtube.com/watch?v=mMxjKFiIKxs"
+          },
+          {
+            "channel": "Programming with Mosh",
+            "site": "YouTube",
+            "title": "SQL Course for Beginners [Full Course]",
+            "url": "https://www.youtube.com/watch?v=7S_tz1z_5bA"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    },
+    {
+      "actual_minutes": 95,
+      "assessment_week": null,
+      "completed_at": "<id>",
+      "completed_on": "2025-03-08",
+      "description": "Solve: Find All Anagrams in a String (Medium); Fruit Into Baskets (Medium); Max Consecutive Ones III (Medium)",
+      "estimated_minutes": 90,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Find All Anagrams in a String",
+          "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Fruit Into Baskets",
+          "url": "https://leetcode.com/problems/fruit-into-baskets/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Max Consecutive Ones III",
+          "url": "https://leetcode.com/problems/max-consecutive-ones-iii/"
+        }
+      ],
+      "missed_count": 1,
+      "missed_on": "2025-03-07",
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-05",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 3,
+      "scheduled_date": "2025-03-08",
+      "status": "completed",
+      "title": "Sliding Window · Core set II",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Sliding Window",
+        "slug": "sliding-window",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Sliding Window and 2 Pointers | Templates | Patterns",
+            "url": "https://www.youtube.com/watch?v=9kdHxplyl5I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L3. Longest Substring Without Repeating Characters | 2 Pointers and Sliding Window Playlist",
+            "url": "https://www.youtube.com/watch?v=-zSxTJkcdAo"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Minimum Window Substring | 2 Pointers and Sliding Window Playlist",
+            "url": "https://www.youtube.com/watch?v=WJaij9ffOIY"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    }
+  ],
+  "next_up": [],
+  "optional_assignment_stats": {
+    "solved": 0,
+    "total": 2
+  },
+  "optional_assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/java/java-collection-tutorial/",
+      "questions": [
+        {
+          "category": "System design",
+          "companies": [
+            "Amazon",
+            "Google"
+          ],
+          "company_scores": {},
+          "difficulty": "Hard",
+          "evidence": "Publisher company tag",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/lru-cache-implementation/",
+          "hint": "Separate the lookup index from the structure that maintains recency.",
+          "key": "lru",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Support reads and writes in average constant time. At capacity, evict the item least recently accessed.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Build an LRU cache",
+          "topic": "LLD: Caches, Rate Limiters & Thread-safety",
+          "topic_slug": "lld-concurrency",
+          "topics": [
+            "lld-concurrency",
+            "linked-list",
+            "java-collections",
+            "hld-fundamentals",
+            "advanced-ds"
+          ],
+          "track": "design",
+          "url": "https://www.geeksforgeeks.org/problems/lru-cache/1"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon",
+            "Google"
+          ],
+          "company_scores": {},
+          "difficulty": "Easy",
+          "evidence": "Publisher company tag",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+          "hint": "Check the complement before adding the current value to a set.",
+          "key": "pair-sum",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Given unsorted integers and a target, decide whether two distinct positions sum to the target. What happens with [4, 4] and target 8?",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Pair with a target sum",
+          "topic": "Arrays & Hashing",
+          "topic_slug": "arrays-hashing",
+          "topics": [
+            "arrays-hashing",
+            "java-collections",
+            "java-fundamentals",
+            "mixed-blind75"
+          ],
+          "track": "dsa",
+          "url": "https://www.geeksforgeeks.org/problems/key-pair5616/1"
+        }
+      ],
+      "topic_name": "Java Collections Framework",
+      "topic_slug": "java-collections"
+    }
+  ],
+  "optional_label": "Java & Spring Boot",
+  "optional_lessons": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "The Collections Framework · dev.java",
+          "url": "https://dev.java/learn/api/collections-framework/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "LRU Cache",
+          "url": "https://leetcode.com/problems/lru-cache/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": true,
+      "pinned": false,
+      "planned_date": "2025-03-01",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-01",
+      "status": "pending",
+      "title": "Practice: frequency counter + LRU cache with LinkedHashMap",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/java/java-collection-tutorial/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Java Collections Framework",
+        "slug": "java-collections",
+        "videos": [
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "LinkedList vs ArrayList in Java Tutorial - Which Should You Use?",
+            "url": "https://www.youtube.com/watch?v=5dscMs2hnDI"
+          },
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Map and HashMap in Java - Full Tutorial",
+            "url": "https://www.youtube.com/watch?v=H62Jfv1DJlU"
+          },
+          {
+            "channel": "Concept && Coding - by Shrayansh",
+            "site": "YouTube",
+            "title": "12. Hashmap Internal Implementation in java (Hindi) | Implementing your HashMap in Java",
+            "url": "https://www.youtube.com/watch?v=AsAymWn7D40"
+          }
+        ],
+        "week": 2
+      },
+      "track": {
+        "color": "#5E8C61",
+        "description": "Core Java, concurrency, JVM, Spring Boot and backend development.",
+        "icon": "coffee",
+        "name": "Java & Spring Boot",
+        "short_name": "Java",
+        "slug": "java"
+      }
+    }
+  ],
+  "optional_reason": "Optional revisit of an earlier lesson",
+  "optional_stack": "java",
+  "plan_start": "2025-02-17",
+  "scheduled_minutes": 0,
+  "snapshot": {
+    "completed_count": 0,
+    "completed_minutes": 0,
+    "missed_count": 2,
+    "missed_minutes": 135,
+    "planned_count": 2,
+    "planned_minutes": 135
+  },
+  "tasks": [],
+  "today": "2025-03-10",
+  "used_minutes": 0,
+  "week": 3,
+  "week_strip": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 190,
+      "completed_count": 3,
+      "completed_planned": 180,
+      "date": "2025-03-03",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 185,
+      "completed_count": 3,
+      "completed_planned": 165,
+      "date": "2025-03-04",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "core": 45
+      },
+      "capacity": 180,
+      "completed": 65,
+      "completed_count": 1,
+      "completed_planned": 45,
+      "date": "2025-03-05",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 90,
+      "missed_count": 1,
+      "planned": 135,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 60
+      },
+      "capacity": 180,
+      "completed": 160,
+      "completed_count": 2,
+      "completed_planned": 150,
+      "date": "2025-03-06",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 150,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {},
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-07",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 135,
+      "missed_count": 2,
+      "planned": 135,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 150,
+      "completed_count": 2,
+      "completed_planned": 135,
+      "date": "2025-03-08",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 45,
+      "missed_count": 1,
+      "planned": 180,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 129,
+      "completed_count": 3,
+      "completed_planned": 165,
+      "date": "2025-03-09",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 0,
+      "scheduled_count": 0,
+      "weekday": "Sun"
+    }
+  ],
+  "week_theme": "Sliding windows, generators & relational databases",
+  "weekday": "Fri"
+}

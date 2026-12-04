@@ -1,0 +1,588 @@
+{
+  "attempts": [
+    {
+      "correct_count": 10,
+      "duration_seconds": 1380,
+      "id": "<id>",
+      "kind": "main",
+      "score_percent": 100.0,
+      "submitted_at": "<id>",
+      "submitted_on": "2025-02-23",
+      "topic_breakdown": [
+        {
+          "correct": 4,
+          "percent": 100,
+          "topic_id": "<id>",
+          "topic_name": "Arrays & Hashing",
+          "total": 4,
+          "track": "dsa"
+        },
+        {
+          "correct": 3,
+          "percent": 100,
+          "topic_id": "<id>",
+          "topic_name": "OOPS: Four Pillars",
+          "total": 3,
+          "track": "core"
+        },
+        {
+          "correct": 3,
+          "percent": 100,
+          "topic_id": "<id>",
+          "topic_name": "Python Fundamentals & Objects",
+          "total": 3,
+          "track": "python"
+        }
+      ],
+      "total_count": 10,
+      "weak_topics": [],
+      "week": 1
+    }
+  ],
+  "end": "2025-02-23",
+  "generated_at": "<id>",
+  "generation": 1,
+  "interview_set": {
+    "groups": [
+      {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+        "questions": [
+          {
+            "category": "DSA",
+            "companies": [
+              "Amazon",
+              "Google",
+              "Meta"
+            ],
+            "company_scores": {
+              "Amazon": 49.0,
+              "Google": 29.0,
+              "Meta": 4.0
+            },
+            "difficulty": "Easy",
+            "evidence": "Company-tagged problem (community dataset)",
+            "expected": 49.0,
+            "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+            "hint": null,
+            "key": "lc-two-sum",
+            "origin": "tagged",
+            "pick": "expected",
+            "premium": false,
+            "primary": true,
+            "prompt": null,
+            "recency": {
+              "Amazon": "30d",
+              "Google": "3m",
+              "Meta": "older"
+            },
+            "site": "LeetCode",
+            "solution": "",
+            "solved": false,
+            "tags": [
+              "Array",
+              "Hash Table"
+            ],
+            "title": "Two Sum",
+            "topic": "Arrays & Hashing",
+            "topic_slug": "arrays-hashing",
+            "topics": [
+              "arrays-hashing"
+            ],
+            "track": "dsa",
+            "url": "https://leetcode.com/problems/two-sum/"
+          },
+          {
+            "category": "DSA",
+            "companies": [
+              "Amazon",
+              "Google"
+            ],
+            "company_scores": {
+              "Amazon": 44.5,
+              "Google": 6.0
+            },
+            "difficulty": "Medium",
+            "evidence": "Company-tagged problem (community dataset)",
+            "expected": 44.5,
+            "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/",
+            "hint": null,
+            "key": "lc-number-of-islands",
+            "origin": "tagged",
+            "pick": "expected",
+            "premium": false,
+            "primary": false,
+            "prompt": null,
+            "recency": {
+              "Amazon": "30d",
+              "Google": "older"
+            },
+            "site": "LeetCode",
+            "solution": "",
+            "solved": false,
+            "tags": [
+              "Array",
+              "Depth-First Search",
+              "Breadth-First Search",
+              "Union-Find",
+              "Matrix"
+            ],
+            "title": "Number of Islands",
+            "topic": "Graphs II: Union-Find, Dijkstra & MST",
+            "topic_slug": "graphs-advanced-1",
+            "topics": [
+              "graphs-advanced-1",
+              "graphs-traversal",
+              "arrays-hashing"
+            ],
+            "track": "dsa",
+            "url": "https://leetcode.com/problems/number-of-islands/"
+          },
+          {
+            "category": "DSA",
+            "companies": [
+              "Amazon"
+            ],
+            "company_scores": {},
+            "difficulty": "Medium",
+            "evidence": "Publisher company tag",
+            "expected": null,
+            "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+            "hint": "Start expanding only at values whose predecessor is absent.",
+            "key": "consecutive",
+            "origin": "report",
+            "pick": "asked",
+            "premium": false,
+            "primary": true,
+            "prompt": "Find the maximum length of a consecutive integer sequence. Input order is arbitrary and duplicates are possible.",
+            "recency": {},
+            "site": "GeeksforGeeks",
+            "solution": "",
+            "solved": false,
+            "tags": [],
+            "title": "Longest consecutive set",
+            "topic": "Arrays & Hashing",
+            "topic_slug": "arrays-hashing",
+            "topics": [
+              "arrays-hashing",
+              "mixed-company"
+            ],
+            "track": "dsa",
+            "url": "https://www.geeksforgeeks.org/problems/longest-consecutive-subsequence2449/1"
+          },
+          {
+            "category": "DSA",
+            "companies": [
+              "Meta",
+              "Netflix"
+            ],
+            "company_scores": {},
+            "difficulty": "Medium",
+            "evidence": "Community interview report",
+            "expected": null,
+            "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+            "hint": "Check the next multiply-and-add against the limit before updating the accumulator.",
+            "key": "parse-int",
+            "origin": "report",
+            "pick": "asked",
+            "premium": false,
+            "primary": true,
+            "prompt": "Parse the leading decimal number after optional whitespace and a sign. Return zero if no digits appear and clamp overflow to the signed 32-bit limits.",
+            "recency": {},
+            "site": "Hello Interview",
+            "solution": "",
+            "solved": false,
+            "tags": [],
+            "title": "Parse a signed integer",
+            "topic": "Arrays & Hashing",
+            "topic_slug": "arrays-hashing",
+            "topics": [
+              "arrays-hashing",
+              "python-errors",
+              "bits-math"
+            ],
+            "track": "dsa",
+            "url": "https://www.hellointerview.com/community/questions/string-integer-atoi/cm5eh7nrh04n8838o7rsq3465"
+          }
+        ],
+        "topic_name": "Arrays & Hashing",
+        "topic_slug": "arrays-hashing"
+      },
+      {
+        "gfg_url": "https://www.geeksforgeeks.org/python/python-oops-concepts/",
+        "questions": [
+          {
+            "category": "DSA",
+            "companies": [
+              "Amazon",
+              "Google"
+            ],
+            "company_scores": {},
+            "difficulty": "Easy",
+            "evidence": "Publisher company tag",
+            "expected": null,
+            "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+            "hint": "Check the complement before adding the current value to a set.",
+            "key": "pair-sum",
+            "origin": "report",
+            "pick": "asked",
+            "premium": false,
+            "primary": false,
+            "prompt": "Given unsorted integers and a target, decide whether two distinct positions sum to the target. What happens with [4, 4] and target 8?",
+            "recency": {},
+            "site": "GeeksforGeeks",
+            "solution": "",
+            "solved": false,
+            "tags": [],
+            "title": "Pair with a target sum",
+            "topic": "Arrays & Hashing",
+            "topic_slug": "arrays-hashing",
+            "topics": [
+              "arrays-hashing",
+              "python-collections",
+              "python-basics",
+              "mixed-blind75"
+            ],
+            "track": "dsa",
+            "url": "https://www.geeksforgeeks.org/problems/key-pair5616/1"
+          }
+        ],
+        "topic_name": "Python Fundamentals & Objects",
+        "topic_slug": "python-basics"
+      },
+      {
+        "gfg_url": "https://www.geeksforgeeks.org/python/python-oops-concepts/",
+        "questions": [
+          {
+            "category": "Fundamentals",
+            "companies": [
+              "Amazon"
+            ],
+            "company_scores": {},
+            "difficulty": "Easy",
+            "evidence": "Candidate report",
+            "expected": null,
+            "gfg_url": "https://www.geeksforgeeks.org/python/python-oops-concepts/",
+            "hint": "Compare the public contract to the concrete method selected at runtime.",
+            "key": "abstraction",
+            "origin": "report",
+            "pick": "asked",
+            "premium": false,
+            "primary": true,
+            "prompt": "Use a small object model to explain abstraction and polymorphism. Demonstrate replacing an implementation without changing its caller.",
+            "recency": {},
+            "site": "GeeksforGeeks",
+            "solution": "",
+            "solved": false,
+            "tags": [],
+            "title": "Explain abstraction and polymorphism",
+            "topic": "OOPS: Four Pillars",
+            "topic_slug": "oops-pillars",
+            "topics": [
+              "oops-pillars",
+              "oops-solid",
+              "python-basics"
+            ],
+            "track": "core",
+            "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-2019-sde-de-se/"
+          }
+        ],
+        "topic_name": "OOPS: Four Pillars",
+        "topic_slug": "oops-pillars"
+      },
+      {
+        "gfg_url": "https://www.geeksforgeeks.org/blogs/interview-preparation-roadmap/",
+        "questions": [
+          {
+            "category": "Interview prep",
+            "companies": [
+              "Amazon"
+            ],
+            "company_scores": {},
+            "difficulty": "Medium",
+            "evidence": "Candidate report",
+            "expected": null,
+            "gfg_url": "https://www.geeksforgeeks.org/blogs/star-interview-method/",
+            "hint": "Use a real example; distinguish your own decisions from the team’s work.",
+            "key": "ambiguous-goal",
+            "origin": "report",
+            "pick": "asked",
+            "premium": false,
+            "primary": false,
+            "prompt": "Describe a time a requirement was ambiguous. How did you decide what to build, and what was the result?",
+            "recency": {},
+            "site": "GeeksforGeeks",
+            "solution": "",
+            "solved": false,
+            "tags": [],
+            "title": "Clarify a vague requirement",
+            "topic": "Behavioral Foundations: STAR Story Bank",
+            "topic_slug": "behavioral-star",
+            "topics": [
+              "behavioral-star",
+              "behavioral-mastery",
+              "kickoff",
+              "company-prep"
+            ],
+            "track": "interview",
+            "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-sde-1-14/"
+          }
+        ],
+        "topic_name": "Kickoff: Goals & Setup",
+        "topic_slug": "kickoff"
+      }
+    ],
+    "kind": "main",
+    "solved": 0,
+    "total": 7
+  },
+  "kind": "main",
+  "mock_links": [
+    {
+      "site": "LeetCode",
+      "title": "LeetCode · Hash Table problems",
+      "topic": "Arrays & Hashing",
+      "track": "dsa",
+      "url": "https://leetcode.com/problem-list/hash-table/"
+    },
+    {
+      "site": "LeetCode",
+      "title": "LeetCode · Array problems",
+      "topic": "Arrays & Hashing",
+      "track": "dsa",
+      "url": "https://leetcode.com/problem-list/array/"
+    },
+    {
+      "site": "LeetCode",
+      "title": "LeetCode 75 study plan",
+      "topic": "Arrays & Hashing",
+      "track": "dsa",
+      "url": "https://leetcode.com/studyplan/leetcode-75/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "OOPS interview questions",
+      "topic": "OOPS: Four Pillars",
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-prep/oops-interview-questions/"
+    },
+    {
+      "site": "LeetCode",
+      "title": "LeetCode weekly & biweekly contests (virtual allowed)",
+      "topic": "All topics",
+      "track": null,
+      "url": "https://leetcode.com/contest/"
+    },
+    {
+      "site": "Pramp",
+      "title": "Pramp free peer mock interviews",
+      "topic": "All topics",
+      "track": null,
+      "url": "https://www.pramp.com/"
+    },
+    {
+      "site": "HackerRank",
+      "title": "HackerRank free skills certification",
+      "topic": "All topics",
+      "track": null,
+      "url": "https://www.hackerrank.com/skills-verification"
+    }
+  ],
+  "optional_stack": "java",
+  "questions": [
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "prompt": "What is the average-case time complexity of a lookup in a well-distributed hash map?",
+      "topic_id": "<id>",
+      "topic_name": "Arrays & Hashing",
+      "track": "dsa"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "It exposes implementation details",
+        "It hides implementation details and exposes essential behaviour",
+        "It is only possible with interfaces",
+        "It is the same as inheritance"
+      ],
+      "prompt": "Which statement about abstraction is correct?",
+      "topic_id": "<id>",
+      "topic_name": "OOPS: Four Pillars",
+      "track": "core"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "Compile-time polymorphism",
+        "Runtime polymorphism",
+        "Encapsulation",
+        "Abstraction only"
+      ],
+      "prompt": "Method overriding is an example of:",
+      "topic_id": "<id>",
+      "topic_name": "OOPS: Four Pillars",
+      "track": "core"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "Inheritance",
+        "Polymorphism",
+        "Encapsulation",
+        "Abstraction"
+      ],
+      "prompt": "Which pillar bundles data with methods and restricts direct access to that data?",
+      "topic_id": "<id>",
+      "topic_name": "OOPS: Four Pillars",
+      "track": "core"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "A list of integers",
+        "A tuple of integers",
+        "A set of integers"
+      ],
+      "prompt": "Which dictionary key is valid?",
+      "topic_id": "<id>",
+      "topic_name": "Python Fundamentals & Objects",
+      "track": "python"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "Prefix and suffix products",
+        "A hash map of products",
+        "Sorting",
+        "Binary search"
+      ],
+      "prompt": "Product of Array Except Self without division is typically solved with:",
+      "topic_id": "<id>",
+      "topic_name": "Arrays & Hashing",
+      "track": "dsa"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "Its length",
+        "Its sorted characters or a 26-letter count signature",
+        "Its first character",
+        "Its memory address"
+      ],
+      "prompt": "Grouping anagrams efficiently uses which key per word?",
+      "topic_id": "<id>",
+      "topic_name": "Arrays & Hashing",
+      "track": "dsa"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "Sorting and binary searching each element",
+        "Storing each value's index in a hash map and looking up target − x",
+        "Checking every pair with nested loops",
+        "A min-heap of values"
+      ],
+      "prompt": "Two Sum on an unsorted array in a single pass relies on:",
+      "topic_id": "<id>",
+      "topic_name": "Arrays & Hashing",
+      "track": "dsa"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "It makes an independent list",
+        "It rebinds both names",
+        "Both names see the new element"
+      ],
+      "prompt": "When two names refer to one list, what does append do?",
+      "topic_id": "<id>",
+      "topic_name": "Python Fundamentals & Objects",
+      "track": "python"
+    },
+    {
+      "difficulty": "easy",
+      "id": "<id>",
+      "options": [
+        "When the definition executes",
+        "On each call",
+        "When the caller returns"
+      ],
+      "prompt": "When is a function's default list argument created?",
+      "topic_id": "<id>",
+      "topic_name": "Python Fundamentals & Objects",
+      "track": "python"
+    }
+  ],
+  "revision_tasks": [],
+  "stack": "python",
+  "start": "2025-02-17",
+  "status": "completed",
+  "theme": "Arrays, hashing & the four pillars of OOP",
+  "title": "Week 1: Arrays, hashing & the four pillars of OOP",
+  "today": "2025-03-10",
+  "topics": [
+    {
+      "id": "<id>",
+      "name": "Arrays & Hashing",
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    },
+    {
+      "id": "<id>",
+      "name": "Python Fundamentals & Objects",
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "id": "<id>",
+      "name": "OOPS: Four Pillars",
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    },
+    {
+      "id": "<id>",
+      "name": "Kickoff: Goals & Setup",
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      }
+    }
+  ],
+  "week": 1
+}

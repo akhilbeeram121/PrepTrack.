@@ -1,0 +1,148 @@
+"""Pins the JSON of every read endpoint and the number of SQL statements behind it.
+
+The data-loading optimizations (lighter querysets, shared per-request loads) must not change
+a single response field. Each endpoint's normalized JSON is committed under ``snapshots/``;
+any difference fails with a diff. After a deliberate change, regenerate with::
+
+    PREPTRACK_UPDATE_SNAPSHOTS=1 .venv/bin/python manage.py test planner.tests.test_snapshots
+
+Volatile values (row ids, timestamps, the CSRF token) are replaced by placeholders so the
+snapshots are stable across databases. ``BUDGETS`` caps the SQL statements per endpoint and
+``FORBIDDEN_COLUMNS`` lists heavy columns an endpoint must not fetch outside its hydration
+query, so an accidental ``select *`` is caught here instead of on the egress bill.
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import os
+import re
+from datetime import date, timedelta
+from pathlib import Path
+from unittest import mock
+
+from django.db import connection
+from django.test import Client, override_settings
+from django.test.utils import CaptureQueriesContext
+
+from planner.services import planning
+from planner.tests.base import ScopedTestCase
+
+FIXED_TODAY = date(2025, 3, 10)  # a Monday, three weeks into the demo plan
+FIXTURE_DATASET = Path(__file__).resolve().parents[3] / "e2e" / "fixtures" / "company_questions.json"
+SNAPSHOT_DIR = Path(__file__).parent / "snapshots"
+UPDATE = os.environ.get("PREPTRACK_UPDATE_SNAPSHOTS") == "1"
+
+ENDPOINTS = {
+    "meta": "/api/meta/",
+    "dashboard": "/api/dashboard/",
+    "day-today": f"/api/day/{FIXED_TODAY.isoformat()}/",
+    "day-past": f"/api/day/{(FIXED_TODAY - timedelta(days=3)).isoformat()}/",
+    "day-future": f"/api/day/{(FIXED_TODAY + timedelta(days=3)).isoformat()}/",
+    "schedule": "/api/schedule/",
+    "progress": "/api/progress/",
+    "roadmap": "/api/roadmap/",
+    "assessments": "/api/assessments/",
+    "assessment-1": "/api/assessments/1/",
+}
+
+# Maximum SQL statements per endpoint (steady state: the daily sync already ran today).
+# Filled in task by task as each loader is slimmed down; an empty dict enforces nothing.
+BUDGETS: dict[str, int] = {}
+
+# Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
+# hydration queries (the ones that build full task dicts for a small subset of rows).
+FORBIDDEN_COLUMNS: dict[str, dict] = {}
+
+VOLATILE_KEYS = {"id", "attempt_id", "csrf_token", "created_at", "completed_at", "submitted_at", "generated_at"}
+
+
+def normalize(value):
+    """Replace ids and timestamps with placeholders, recursively."""
+    if isinstance(value, dict):
+        out = {}
+        for key, inner in value.items():
+            if key in VOLATILE_KEYS or key.endswith("_id"):
+                out[key] = None if inner is None else "<id>"
+            elif key.endswith("_ids") and isinstance(inner, list):
+                out[key] = f"<{len(inner)} ids>"
+            else:
+                out[key] = normalize(inner)
+        return out
+    if isinstance(value, list):
+        return [normalize(v) for v in value]
+    return value
+
+
+def dumps(payload) -> str:
+    return json.dumps(normalize(payload), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def column_pattern(table: str, column: str) -> re.Pattern:
+    return re.compile(rf'"{table}"\."{column}"')
+
+
+@override_settings(PREPTRACK_DATASET_PATH=FIXTURE_DATASET, TIME_ZONE="Asia/Kolkata")
+class SnapshotTests(ScopedTestCase):
+    """Local single-learner mode against the committed demo plan and the small e2e dataset."""
+
+    def setUp(self):
+        patcher = mock.patch("planner.services.clock.today", return_value=FIXED_TODAY)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        planning.seed_demo(FIXED_TODAY)
+        self.client = Client(enforce_csrf_checks=True)
+        # Warm-up: the first request in a process also checks the shared curriculum version.
+        self.assertEqual(self.client.get("/api/meta/").status_code, 200)
+
+    def fetch(self, url: str):
+        with CaptureQueriesContext(connection) as ctx:
+            response = self.client.get(url)
+        self.assertEqual(response.status_code, 200, response.content[:300])
+        return response.json(), [q["sql"] for q in ctx.captured_queries]
+
+    # ------------------------------------------------------------------ responses
+
+    def test_responses_match_snapshots(self):
+        SNAPSHOT_DIR.mkdir(exist_ok=True)
+        for name, url in ENDPOINTS.items():
+            with self.subTest(endpoint=url):
+                payload, _ = self.fetch(url)
+                actual = dumps(payload)
+                path = SNAPSHOT_DIR / f"{name}.json"
+                if UPDATE or not path.exists():
+                    path.write_text(actual, encoding="utf-8")
+                    if not UPDATE:
+                        self.fail(f"Wrote a new snapshot {path.name}; commit it and rerun.")
+                    continue
+                expected = path.read_text(encoding="utf-8")
+                if actual != expected:
+                    diff = difflib.unified_diff(
+                        expected.splitlines(), actual.splitlines(), f"snapshots/{path.name}", "response", lineterm="", n=2
+                    )
+                    lines = list(diff)
+                    shown = "\n".join(lines[:80]) + ("\n…" if len(lines) > 80 else "")
+                    self.fail(f"{url} changed. Rerun with PREPTRACK_UPDATE_SNAPSHOTS=1 if this is intended.\n{shown}")
+
+    # ------------------------------------------------------------------ SQL
+
+    def test_query_budgets(self):
+        for name, budget in BUDGETS.items():
+            url = ENDPOINTS[name]
+            with self.subTest(endpoint=url):
+                _, sql = self.fetch(url)
+                listing = "\n".join(f"  {i + 1:2d}. {s[:160]}" for i, s in enumerate(sql))
+                self.assertLessEqual(len(sql), budget, f"{url} ran {len(sql)} queries (budget {budget}):\n{listing}")
+
+    def test_heavy_columns_are_not_fetched(self):
+        for name, rule in FORBIDDEN_COLUMNS.items():
+            url = ENDPOINTS[name]
+            with self.subTest(endpoint=url):
+                _, sql = self.fetch(url)
+                patterns = [column_pattern(table, column) for table, column in rule["columns"]]
+                offenders = [s for s in sql if any(p.search(s) for p in patterns)]
+                self.assertLessEqual(
+                    len(offenders), rule.get("allowed", 0),
+                    f"{url} fetched heavy columns in {len(offenders)} queries (allowed {rule.get('allowed', 0)}):\n"
+                    + "\n".join(f"  {s[:200]}" for s in offenders),
+                )

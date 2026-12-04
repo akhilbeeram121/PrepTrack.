@@ -1,0 +1,1187 @@
+{
+  "assignment_review": false,
+  "assignment_stats": {
+    "solved": 0,
+    "total": 6
+  },
+  "assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+      "questions": [
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Amazon",
+            "Apple"
+          ],
+          "company_scores": {
+            "Amazon": 17.5,
+            "Apple": 2.0
+          },
+          "difficulty": "Medium",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 17.5,
+          "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+          "hint": null,
+          "key": "lc-department-highest-salary",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Amazon": "3m",
+            "Apple": "older"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "Database"
+          ],
+          "title": "Department Highest Salary",
+          "topic": "DBMS: Joins & Advanced SQL",
+          "topic_slug": "dbms-advanced-sql",
+          "topics": [
+            "dbms-advanced-sql"
+          ],
+          "track": "core",
+          "url": "https://leetcode.com/problems/department-highest-salary/"
+        },
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Apple"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Community interview report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+          "hint": "Join each departmental maximum back to its employees or use a partitioned rank.",
+          "key": "top-salaries",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": true,
+          "prompt": "Return every employee earning the highest salary within their department, including ties.",
+          "recency": {},
+          "site": "Hello Interview",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Highest earners in each department",
+          "topic": "DBMS: Joins & Advanced SQL",
+          "topic_slug": "dbms-advanced-sql",
+          "topics": [
+            "dbms-advanced-sql",
+            "django-orm"
+          ],
+          "track": "core",
+          "url": "https://www.hellointerview.com/community/questions/department-highest-salary/cm5eh7nrh04s4838o3ze0ube8"
+        }
+      ],
+      "topic_name": "DBMS: Joins & Advanced SQL",
+      "topic_slug": "dbms-advanced-sql"
+    },
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/python/python-exception-handling/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Meta",
+            "Netflix"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Community interview report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+          "hint": "Check the next multiply-and-add against the limit before updating the accumulator.",
+          "key": "parse-int",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Parse the leading decimal number after optional whitespace and a sign. Return zero if no digits appear and clamp overflow to the signed 32-bit limits.",
+          "recency": {},
+          "site": "Hello Interview",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Parse a signed integer",
+          "topic": "Arrays & Hashing",
+          "topic_slug": "arrays-hashing",
+          "topics": [
+            "arrays-hashing",
+            "python-errors",
+            "bits-math"
+          ],
+          "track": "dsa",
+          "url": "https://www.hellointerview.com/community/questions/string-integer-atoi/cm5eh7nrh04n8838o7rsq3465"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon"
+          ],
+          "company_scores": {},
+          "difficulty": "Easy",
+          "evidence": "Candidate report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+          "hint": "On each close inspect the most recent unmatched opening.",
+          "key": "balanced-brackets",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Decide whether all opening delimiters are closed by the correct partner in the correct order. Include an unexpected closing token.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Check bracket nesting",
+          "topic": "Stack & Monotonic Stack",
+          "topic_slug": "stack-monotonic",
+          "topics": [
+            "stack-monotonic",
+            "python-errors"
+          ],
+          "track": "dsa",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+        }
+      ],
+      "topic_name": "Python Exceptions & Context Managers",
+      "topic_slug": "python-errors"
+    },
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon",
+            "Meta"
+          ],
+          "company_scores": {
+            "Amazon": 34.5,
+            "Meta": 19.5
+          },
+          "difficulty": "Easy",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 34.5,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+          "hint": null,
+          "key": "lc-valid-parentheses",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Amazon": "30d",
+            "Meta": "3m"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "String",
+            "Stack"
+          ],
+          "title": "Valid Parentheses",
+          "topic": "Stack & Monotonic Stack",
+          "topic_slug": "stack-monotonic",
+          "topics": [
+            "stack-monotonic",
+            "arrays-hashing"
+          ],
+          "track": "dsa",
+          "url": "https://leetcode.com/problems/valid-parentheses/"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Candidate report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+          "hint": "Discard indices outside the window and discard candidates dominated by a newer value.",
+          "key": "window-max",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "For each contiguous block of k elements emit its maximum, in input order. Aim to avoid rescanning each block.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Maximum in every fixed-size window",
+          "topic": "Sliding Window",
+          "topic_slug": "sliding-window",
+          "topics": [
+            "sliding-window",
+            "stack-monotonic"
+          ],
+          "track": "dsa",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-288-on-campus/"
+        }
+      ],
+      "topic_name": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic"
+    }
+  ],
+  "capacity": 180,
+  "date": "2025-03-10",
+  "deadline": "2025-08-17",
+  "default_limit": 180,
+  "free_minutes": 15,
+  "in_plan": true,
+  "is_extended": false,
+  "is_future": false,
+  "is_past": false,
+  "is_today": true,
+  "missed": [],
+  "next_up": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "Solve: Valid Parentheses (Easy); Implement Queue using Stacks (Easy); Next Greater Element I (Easy)",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "difficulty": "Easy",
+          "site": "LeetCode",
+          "title": "Valid Parentheses",
+          "url": "https://leetcode.com/problems/valid-parentheses/"
+        },
+        {
+          "difficulty": "Easy",
+          "site": "LeetCode",
+          "title": "Implement Queue using Stacks",
+          "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+        },
+        {
+          "difficulty": "Easy",
+          "site": "LeetCode",
+          "title": "Next Greater Element I",
+          "url": "https://leetcode.com/problems/next-greater-element-i/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-11",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-11",
+      "status": "pending",
+      "title": "Stack & Monotonic Stack · Warm-up set",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Stack and Queue | Implementation using Data Structures",
+            "url": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L5. Next Greater Element | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=e7XQLtOQM3I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Largest Rectangle in Histogram | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=Bzat9vgD0fs"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-11",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-11",
+      "status": "pending",
+      "title": "Subqueries, CTEs and window functions (ROW_NUMBER, RANK, LAG)",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+        "id": "<id>",
+        "month": 1,
+        "name": "DBMS: Joins & Advanced SQL",
+        "slug": "dbms-advanced-sql",
+        "videos": [
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-43: Introduction to Joins and its types | Need of Joins with example | DBMS",
+            "url": "https://www.youtube.com/watch?v=zYH-e6tUYbw"
+          },
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Nested Query vs JOIN in SQL",
+            "url": "https://www.youtube.com/watch?v=am-uqbQxczo"
+          },
+          {
+            "channel": "techTFQ",
+            "site": "YouTube",
+            "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK, LEAD/LAG | SQL Queries Tutorial",
+            "url": "https://www.youtube.com/watch?v=Ww71knvhQ-s"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Python Exceptions & Context Managers · reference",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-11",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-11",
+      "status": "pending",
+      "title": "Parse structured text with immutable strings and join",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/python-exception-handling/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Python Exceptions & Context Managers",
+        "slug": "python-errors",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Using Try/Except Blocks for Error Handling",
+            "url": "https://www.youtube.com/watch?v=NIWwJbo-9_8"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Context Managers - Efficiently Managing Resources",
+            "url": "https://www.youtube.com/watch?v=-aKFBoZpiqA"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "Building A Custom Context Manager In Python: A Closer Look",
+            "url": "https://www.youtube.com/watch?v=14z_Tf3p2Mw"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Iterators, Generators & Type Hints · reference",
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "missed_count": 1,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-08",
+      "priority": 3,
+      "priority_label": "Medium",
+      "reschedule_count": 4,
+      "scheduled_date": "2025-03-12",
+      "status": "pending",
+      "title": "Type an Iterable input and test it with a one-shot generator",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/generators-in-python/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Iterators, Generators & Type Hints",
+        "slug": "python-iteration",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Iterators and Iterables - What Are They and How Do They Work?",
+            "url": "https://www.youtube.com/watch?v=jTYiNjvnHZY"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+            "url": "https://www.youtube.com/watch?v=bD05uGo_sVI"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "The REAL Reason You Should Use Type Hints in Python",
+            "url": "https://www.youtube.com/watch?v=0oBLMwHdZ2Y"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "You scored 50% on Iterators, Generators & Type Hints in the Week 3 quiz. Revisit these concepts, then explain each one out loud:\n• What happens when a generator runs out of items?",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": true,
+      "kind": "revise",
+      "kind_label": "Revise",
+      "links": [
+        {
+          "site": "GeeksforGeeks",
+          "title": "GFG reading · Iterators, Generators & Type Hints",
+          "url": "https://www.geeksforgeeks.org/python/generators-in-python/"
+        },
+        {
+          "site": "Official documentation",
+          "title": "Iterators, Generators & Type Hints · reference",
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 1,
+      "scheduled_date": "2025-03-12",
+      "status": "pending",
+      "title": "Revise Iterators, Generators & Type Hints: fix weak spots from the Week 3 quiz",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/generators-in-python/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Iterators, Generators & Type Hints",
+        "slug": "python-iteration",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Iterators and Iterables - What Are They and How Do They Work?",
+            "url": "https://www.youtube.com/watch?v=jTYiNjvnHZY"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+            "url": "https://www.youtube.com/watch?v=bD05uGo_sVI"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "The REAL Reason You Should Use Type Hints in Python",
+            "url": "https://www.youtube.com/watch?v=0oBLMwHdZ2Y"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "Solve: Min Stack (Medium); Evaluate Reverse Polish Notation (Medium); Daily Temperatures (Medium)",
+      "estimated_minutes": 90,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Min Stack",
+          "url": "https://leetcode.com/problems/min-stack/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Evaluate Reverse Polish Notation",
+          "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Daily Temperatures",
+          "url": "https://leetcode.com/problems/daily-temperatures/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-12",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-12",
+      "status": "pending",
+      "title": "Stack & Monotonic Stack · Core set",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Stack and Queue | Implementation using Data Structures",
+            "url": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L5. Next Greater Element | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=e7XQLtOQM3I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Largest Rectangle in Histogram | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=Bzat9vgD0fs"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    }
+  ],
+  "optional_assignment_stats": {
+    "solved": 0,
+    "total": 2
+  },
+  "optional_assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/java/exceptions-in-java/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Meta",
+            "Netflix"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Community interview report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+          "hint": "Check the next multiply-and-add against the limit before updating the accumulator.",
+          "key": "parse-int",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Parse the leading decimal number after optional whitespace and a sign. Return zero if no digits appear and clamp overflow to the signed 32-bit limits.",
+          "recency": {},
+          "site": "Hello Interview",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Parse a signed integer",
+          "topic": "Arrays & Hashing",
+          "topic_slug": "arrays-hashing",
+          "topics": [
+            "arrays-hashing",
+            "java-exceptions-strings",
+            "bits-math"
+          ],
+          "track": "dsa",
+          "url": "https://www.hellointerview.com/community/questions/string-integer-atoi/cm5eh7nrh04n8838o7rsq3465"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon"
+          ],
+          "company_scores": {},
+          "difficulty": "Easy",
+          "evidence": "Candidate report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+          "hint": "On each close inspect the most recent unmatched opening.",
+          "key": "balanced-brackets",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Decide whether all opening delimiters are closed by the correct partner in the correct order. Include an unexpected closing token.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Check bracket nesting",
+          "topic": "Stack & Monotonic Stack",
+          "topic_slug": "stack-monotonic",
+          "topics": [
+            "stack-monotonic",
+            "java-exceptions-strings"
+          ],
+          "track": "dsa",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+        }
+      ],
+      "topic_name": "Exceptions, Strings & Modern Java",
+      "topic_slug": "java-exceptions-strings"
+    }
+  ],
+  "optional_label": "Java & Spring Boot",
+  "optional_lessons": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Exceptions · dev.java",
+          "url": "https://dev.java/learn/exceptions/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": true,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "pending",
+      "title": "Checked vs unchecked exceptions, try-with-resources, custom exceptions",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/java/exceptions-in-java/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Exceptions, Strings & Modern Java",
+        "slug": "java-exceptions-strings",
+        "videos": [
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Checked vs. Unchecked Exceptions in Java Tutorial - What's The Difference?",
+            "url": "https://www.youtube.com/watch?v=bCPClyGsVhc"
+          },
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Java Strings are Immutable - Here's What That Actually Means",
+            "url": "https://www.youtube.com/watch?v=Bj9Mx_Lx3q4"
+          },
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Records In Java - Full Tutorial - The Best New Java Feature You're Not Using",
+            "url": "https://www.youtube.com/watch?v=gJ9DYC-jswo"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5E8C61",
+        "description": "Core Java, concurrency, JVM, Spring Boot and backend development.",
+        "icon": "coffee",
+        "name": "Java & Spring Boot",
+        "short_name": "Java",
+        "slug": "java"
+      }
+    }
+  ],
+  "optional_reason": "Java & Spring Boot lessons that match this plan day",
+  "optional_stack": "java",
+  "plan_start": "2025-02-17",
+  "scheduled_minutes": 105,
+  "snapshot": null,
+  "tasks": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "pending",
+      "title": "Joins: inner, left, right, full, self and cross",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+        "id": "<id>",
+        "month": 1,
+        "name": "DBMS: Joins & Advanced SQL",
+        "slug": "dbms-advanced-sql",
+        "videos": [
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-43: Introduction to Joins and its types | Need of Joins with example | DBMS",
+            "url": "https://www.youtube.com/watch?v=zYH-e6tUYbw"
+          },
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Nested Query vs JOIN in SQL",
+            "url": "https://www.youtube.com/watch?v=am-uqbQxczo"
+          },
+          {
+            "channel": "techTFQ",
+            "site": "YouTube",
+            "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK, LEAD/LAG | SQL Queries Tutorial",
+            "url": "https://www.youtube.com/watch?v=Ww71knvhQ-s"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Python Exceptions & Context Managers · reference",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "pending",
+      "title": "Catch specific exceptions and preserve the original cause",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/python-exception-handling/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Python Exceptions & Context Managers",
+        "slug": "python-errors",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Using Try/Except Blocks for Error Handling",
+            "url": "https://www.youtube.com/watch?v=NIWwJbo-9_8"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Context Managers - Efficiently Managing Resources",
+            "url": "https://www.youtube.com/watch?v=-aKFBoZpiqA"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "Building A Custom Context Manager In Python: A Closer Look",
+            "url": "https://www.youtube.com/watch?v=14z_Tf3p2Mw"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    },
+    {
+      "actual_minutes": 75,
+      "assessment_week": null,
+      "completed_at": "<id>",
+      "completed_on": "2025-03-10",
+      "description": "",
+      "estimated_minutes": 60,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-10",
+      "priority": 1,
+      "priority_label": "Critical",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-10",
+      "status": "completed",
+      "title": "Learn Stack & Monotonic Stack: stacks, queues & monotonic stack templates",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Stack and Queue | Implementation using Data Structures",
+            "url": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L5. Next Greater Element | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=e7XQLtOQM3I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Largest Rectangle in Histogram | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=Bzat9vgD0fs"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    }
+  ],
+  "today": "2025-03-10",
+  "used_minutes": 60,
+  "week": 4,
+  "week_strip": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 75,
+      "completed_count": 1,
+      "completed_planned": 60,
+      "date": "2025-03-10",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": true,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-11",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-12",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 75,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-13",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 135,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-14",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-15",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "dsa": 75,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-16",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sun"
+    }
+  ],
+  "week_theme": "Stacks, advanced SQL & Python exceptions",
+  "weekday": "Mon"
+}

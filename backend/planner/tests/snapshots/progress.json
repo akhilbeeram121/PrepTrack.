@@ -1,0 +1,5697 @@
+{
+  "burndown": [
+    {
+      "actual": 24000,
+      "date": "2025-02-17",
+      "ideal": 24032,
+      "projected": null
+    },
+    {
+      "actual": 23850,
+      "date": "2025-02-18",
+      "ideal": 23899,
+      "projected": null
+    },
+    {
+      "actual": 23670,
+      "date": "2025-02-19",
+      "ideal": 23767,
+      "projected": null
+    },
+    {
+      "actual": 23460,
+      "date": "2025-02-20",
+      "ideal": 23634,
+      "projected": null
+    },
+    {
+      "actual": 23370,
+      "date": "2025-02-21",
+      "ideal": 23501,
+      "projected": null
+    },
+    {
+      "actual": 23280,
+      "date": "2025-02-22",
+      "ideal": 23368,
+      "projected": null
+    },
+    {
+      "actual": 23130,
+      "date": "2025-02-23",
+      "ideal": 23236,
+      "projected": null
+    },
+    {
+      "actual": 22950,
+      "date": "2025-02-24",
+      "ideal": 23103,
+      "projected": null
+    },
+    {
+      "actual": 22830,
+      "date": "2025-02-25",
+      "ideal": 22970,
+      "projected": null
+    },
+    {
+      "actual": 22830,
+      "date": "2025-02-26",
+      "ideal": 22837,
+      "projected": null
+    },
+    {
+      "actual": 22680,
+      "date": "2025-02-27",
+      "ideal": 22704,
+      "projected": null
+    },
+    {
+      "actual": 22545,
+      "date": "2025-02-28",
+      "ideal": 22572,
+      "projected": null
+    },
+    {
+      "actual": 22335,
+      "date": "2025-03-01",
+      "ideal": 22439,
+      "projected": null
+    },
+    {
+      "actual": 22230,
+      "date": "2025-03-02",
+      "ideal": 22306,
+      "projected": null
+    },
+    {
+      "actual": 22050,
+      "date": "2025-03-03",
+      "ideal": 22173,
+      "projected": null
+    },
+    {
+      "actual": 21885,
+      "date": "2025-03-04",
+      "ideal": 22041,
+      "projected": null
+    },
+    {
+      "actual": 21840,
+      "date": "2025-03-05",
+      "ideal": 21908,
+      "projected": null
+    },
+    {
+      "actual": 21690,
+      "date": "2025-03-06",
+      "ideal": 21775,
+      "projected": null
+    },
+    {
+      "actual": 21690,
+      "date": "2025-03-07",
+      "ideal": 21642,
+      "projected": null
+    },
+    {
+      "actual": 21555,
+      "date": "2025-03-08",
+      "ideal": 21510,
+      "projected": null
+    },
+    {
+      "actual": 21390,
+      "date": "2025-03-09",
+      "ideal": 21377,
+      "projected": null
+    },
+    {
+      "actual": 21330,
+      "date": "2025-03-10",
+      "ideal": 21244,
+      "projected": 21330
+    },
+    {
+      "actual": null,
+      "date": "2025-03-11",
+      "ideal": 21111,
+      "projected": 21214
+    },
+    {
+      "actual": null,
+      "date": "2025-03-12",
+      "ideal": 20978,
+      "projected": 21098
+    },
+    {
+      "actual": null,
+      "date": "2025-03-13",
+      "ideal": 20846,
+      "projected": 20982
+    },
+    {
+      "actual": null,
+      "date": "2025-03-14",
+      "ideal": 20713,
+      "projected": 20866
+    },
+    {
+      "actual": null,
+      "date": "2025-03-15",
+      "ideal": 20580,
+      "projected": 20750
+    },
+    {
+      "actual": null,
+      "date": "2025-03-16",
+      "ideal": 20447,
+      "projected": 20634
+    },
+    {
+      "actual": null,
+      "date": "2025-03-17",
+      "ideal": 20315,
+      "projected": 20518
+    },
+    {
+      "actual": null,
+      "date": "2025-03-18",
+      "ideal": 20182,
+      "projected": 20402
+    },
+    {
+      "actual": null,
+      "date": "2025-03-19",
+      "ideal": 20049,
+      "projected": 20286
+    },
+    {
+      "actual": null,
+      "date": "2025-03-20",
+      "ideal": 19916,
+      "projected": 20170
+    },
+    {
+      "actual": null,
+      "date": "2025-03-21",
+      "ideal": 19783,
+      "projected": 20054
+    },
+    {
+      "actual": null,
+      "date": "2025-03-22",
+      "ideal": 19651,
+      "projected": 19938
+    },
+    {
+      "actual": null,
+      "date": "2025-03-23",
+      "ideal": 19518,
+      "projected": 19822
+    },
+    {
+      "actual": null,
+      "date": "2025-03-24",
+      "ideal": 19385,
+      "projected": 19706
+    },
+    {
+      "actual": null,
+      "date": "2025-03-25",
+      "ideal": 19252,
+      "projected": 19590
+    },
+    {
+      "actual": null,
+      "date": "2025-03-26",
+      "ideal": 19120,
+      "projected": 19474
+    },
+    {
+      "actual": null,
+      "date": "2025-03-27",
+      "ideal": 18987,
+      "projected": 19358
+    },
+    {
+      "actual": null,
+      "date": "2025-03-28",
+      "ideal": 18854,
+      "projected": 19242
+    },
+    {
+      "actual": null,
+      "date": "2025-03-29",
+      "ideal": 18721,
+      "projected": 19126
+    },
+    {
+      "actual": null,
+      "date": "2025-03-30",
+      "ideal": 18588,
+      "projected": 19010
+    },
+    {
+      "actual": null,
+      "date": "2025-03-31",
+      "ideal": 18456,
+      "projected": 18894
+    },
+    {
+      "actual": null,
+      "date": "2025-04-01",
+      "ideal": 18323,
+      "projected": 18778
+    },
+    {
+      "actual": null,
+      "date": "2025-04-02",
+      "ideal": 18190,
+      "projected": 18662
+    },
+    {
+      "actual": null,
+      "date": "2025-04-03",
+      "ideal": 18057,
+      "projected": 18546
+    },
+    {
+      "actual": null,
+      "date": "2025-04-04",
+      "ideal": 17925,
+      "projected": 18430
+    },
+    {
+      "actual": null,
+      "date": "2025-04-05",
+      "ideal": 17792,
+      "projected": 18314
+    },
+    {
+      "actual": null,
+      "date": "2025-04-06",
+      "ideal": 17659,
+      "projected": 18198
+    },
+    {
+      "actual": null,
+      "date": "2025-04-07",
+      "ideal": 17526,
+      "projected": 18082
+    },
+    {
+      "actual": null,
+      "date": "2025-04-08",
+      "ideal": 17393,
+      "projected": 17966
+    },
+    {
+      "actual": null,
+      "date": "2025-04-09",
+      "ideal": 17261,
+      "projected": 17850
+    },
+    {
+      "actual": null,
+      "date": "2025-04-10",
+      "ideal": 17128,
+      "projected": 17734
+    },
+    {
+      "actual": null,
+      "date": "2025-04-11",
+      "ideal": 16995,
+      "projected": 17618
+    },
+    {
+      "actual": null,
+      "date": "2025-04-12",
+      "ideal": 16862,
+      "projected": 17502
+    },
+    {
+      "actual": null,
+      "date": "2025-04-13",
+      "ideal": 16730,
+      "projected": 17386
+    },
+    {
+      "actual": null,
+      "date": "2025-04-14",
+      "ideal": 16597,
+      "projected": 17270
+    },
+    {
+      "actual": null,
+      "date": "2025-04-15",
+      "ideal": 16464,
+      "projected": 17154
+    },
+    {
+      "actual": null,
+      "date": "2025-04-16",
+      "ideal": 16331,
+      "projected": 17038
+    },
+    {
+      "actual": null,
+      "date": "2025-04-17",
+      "ideal": 16199,
+      "projected": 16922
+    },
+    {
+      "actual": null,
+      "date": "2025-04-18",
+      "ideal": 16066,
+      "projected": 16806
+    },
+    {
+      "actual": null,
+      "date": "2025-04-19",
+      "ideal": 15933,
+      "projected": 16690
+    },
+    {
+      "actual": null,
+      "date": "2025-04-20",
+      "ideal": 15800,
+      "projected": 16574
+    },
+    {
+      "actual": null,
+      "date": "2025-04-21",
+      "ideal": 15667,
+      "projected": 16458
+    },
+    {
+      "actual": null,
+      "date": "2025-04-22",
+      "ideal": 15535,
+      "projected": 16342
+    },
+    {
+      "actual": null,
+      "date": "2025-04-23",
+      "ideal": 15402,
+      "projected": 16226
+    },
+    {
+      "actual": null,
+      "date": "2025-04-24",
+      "ideal": 15269,
+      "projected": 16110
+    },
+    {
+      "actual": null,
+      "date": "2025-04-25",
+      "ideal": 15136,
+      "projected": 15994
+    },
+    {
+      "actual": null,
+      "date": "2025-04-26",
+      "ideal": 15004,
+      "projected": 15878
+    },
+    {
+      "actual": null,
+      "date": "2025-04-27",
+      "ideal": 14871,
+      "projected": 15762
+    },
+    {
+      "actual": null,
+      "date": "2025-04-28",
+      "ideal": 14738,
+      "projected": 15646
+    },
+    {
+      "actual": null,
+      "date": "2025-04-29",
+      "ideal": 14605,
+      "projected": 15530
+    },
+    {
+      "actual": null,
+      "date": "2025-04-30",
+      "ideal": 14472,
+      "projected": 15414
+    },
+    {
+      "actual": null,
+      "date": "2025-05-01",
+      "ideal": 14340,
+      "projected": 15298
+    },
+    {
+      "actual": null,
+      "date": "2025-05-02",
+      "ideal": 14207,
+      "projected": 15182
+    },
+    {
+      "actual": null,
+      "date": "2025-05-03",
+      "ideal": 14074,
+      "projected": 15066
+    },
+    {
+      "actual": null,
+      "date": "2025-05-04",
+      "ideal": 13941,
+      "projected": 14950
+    },
+    {
+      "actual": null,
+      "date": "2025-05-05",
+      "ideal": 13809,
+      "projected": 14834
+    },
+    {
+      "actual": null,
+      "date": "2025-05-06",
+      "ideal": 13676,
+      "projected": 14718
+    },
+    {
+      "actual": null,
+      "date": "2025-05-07",
+      "ideal": 13543,
+      "projected": 14602
+    },
+    {
+      "actual": null,
+      "date": "2025-05-08",
+      "ideal": 13410,
+      "projected": 14486
+    },
+    {
+      "actual": null,
+      "date": "2025-05-09",
+      "ideal": 13277,
+      "projected": 14370
+    },
+    {
+      "actual": null,
+      "date": "2025-05-10",
+      "ideal": 13145,
+      "projected": 14254
+    },
+    {
+      "actual": null,
+      "date": "2025-05-11",
+      "ideal": 13012,
+      "projected": 14138
+    },
+    {
+      "actual": null,
+      "date": "2025-05-12",
+      "ideal": 12879,
+      "projected": 14022
+    },
+    {
+      "actual": null,
+      "date": "2025-05-13",
+      "ideal": 12746,
+      "projected": 13906
+    },
+    {
+      "actual": null,
+      "date": "2025-05-14",
+      "ideal": 12614,
+      "projected": 13790
+    },
+    {
+      "actual": null,
+      "date": "2025-05-15",
+      "ideal": 12481,
+      "projected": 13674
+    },
+    {
+      "actual": null,
+      "date": "2025-05-16",
+      "ideal": 12348,
+      "projected": 13558
+    },
+    {
+      "actual": null,
+      "date": "2025-05-17",
+      "ideal": 12215,
+      "projected": 13442
+    },
+    {
+      "actual": null,
+      "date": "2025-05-18",
+      "ideal": 12082,
+      "projected": 13326
+    },
+    {
+      "actual": null,
+      "date": "2025-05-19",
+      "ideal": 11950,
+      "projected": 13210
+    },
+    {
+      "actual": null,
+      "date": "2025-05-20",
+      "ideal": 11817,
+      "projected": 13094
+    },
+    {
+      "actual": null,
+      "date": "2025-05-21",
+      "ideal": 11684,
+      "projected": 12978
+    },
+    {
+      "actual": null,
+      "date": "2025-05-22",
+      "ideal": 11551,
+      "projected": 12862
+    },
+    {
+      "actual": null,
+      "date": "2025-05-23",
+      "ideal": 11419,
+      "projected": 12746
+    },
+    {
+      "actual": null,
+      "date": "2025-05-24",
+      "ideal": 11286,
+      "projected": 12630
+    },
+    {
+      "actual": null,
+      "date": "2025-05-25",
+      "ideal": 11153,
+      "projected": 12514
+    },
+    {
+      "actual": null,
+      "date": "2025-05-26",
+      "ideal": 11020,
+      "projected": 12398
+    },
+    {
+      "actual": null,
+      "date": "2025-05-27",
+      "ideal": 10888,
+      "projected": 12282
+    },
+    {
+      "actual": null,
+      "date": "2025-05-28",
+      "ideal": 10755,
+      "projected": 12166
+    },
+    {
+      "actual": null,
+      "date": "2025-05-29",
+      "ideal": 10622,
+      "projected": 12050
+    },
+    {
+      "actual": null,
+      "date": "2025-05-30",
+      "ideal": 10489,
+      "projected": 11934
+    },
+    {
+      "actual": null,
+      "date": "2025-05-31",
+      "ideal": 10356,
+      "projected": 11818
+    },
+    {
+      "actual": null,
+      "date": "2025-06-01",
+      "ideal": 10224,
+      "projected": 11702
+    },
+    {
+      "actual": null,
+      "date": "2025-06-02",
+      "ideal": 10091,
+      "projected": 11586
+    },
+    {
+      "actual": null,
+      "date": "2025-06-03",
+      "ideal": 9958,
+      "projected": 11470
+    },
+    {
+      "actual": null,
+      "date": "2025-06-04",
+      "ideal": 9825,
+      "projected": 11354
+    },
+    {
+      "actual": null,
+      "date": "2025-06-05",
+      "ideal": 9693,
+      "projected": 11238
+    },
+    {
+      "actual": null,
+      "date": "2025-06-06",
+      "ideal": 9560,
+      "projected": 11122
+    },
+    {
+      "actual": null,
+      "date": "2025-06-07",
+      "ideal": 9427,
+      "projected": 11006
+    },
+    {
+      "actual": null,
+      "date": "2025-06-08",
+      "ideal": 9294,
+      "projected": 10890
+    },
+    {
+      "actual": null,
+      "date": "2025-06-09",
+      "ideal": 9161,
+      "projected": 10774
+    },
+    {
+      "actual": null,
+      "date": "2025-06-10",
+      "ideal": 9029,
+      "projected": 10658
+    },
+    {
+      "actual": null,
+      "date": "2025-06-11",
+      "ideal": 8896,
+      "projected": 10542
+    },
+    {
+      "actual": null,
+      "date": "2025-06-12",
+      "ideal": 8763,
+      "projected": 10426
+    },
+    {
+      "actual": null,
+      "date": "2025-06-13",
+      "ideal": 8630,
+      "projected": 10310
+    },
+    {
+      "actual": null,
+      "date": "2025-06-14",
+      "ideal": 8498,
+      "projected": 10194
+    },
+    {
+      "actual": null,
+      "date": "2025-06-15",
+      "ideal": 8365,
+      "projected": 10078
+    },
+    {
+      "actual": null,
+      "date": "2025-06-16",
+      "ideal": 8232,
+      "projected": 9962
+    },
+    {
+      "actual": null,
+      "date": "2025-06-17",
+      "ideal": 8099,
+      "projected": 9846
+    },
+    {
+      "actual": null,
+      "date": "2025-06-18",
+      "ideal": 7966,
+      "projected": 9730
+    },
+    {
+      "actual": null,
+      "date": "2025-06-19",
+      "ideal": 7834,
+      "projected": 9614
+    },
+    {
+      "actual": null,
+      "date": "2025-06-20",
+      "ideal": 7701,
+      "projected": 9498
+    },
+    {
+      "actual": null,
+      "date": "2025-06-21",
+      "ideal": 7568,
+      "projected": 9382
+    },
+    {
+      "actual": null,
+      "date": "2025-06-22",
+      "ideal": 7435,
+      "projected": 9266
+    },
+    {
+      "actual": null,
+      "date": "2025-06-23",
+      "ideal": 7303,
+      "projected": 9150
+    },
+    {
+      "actual": null,
+      "date": "2025-06-24",
+      "ideal": 7170,
+      "projected": 9034
+    },
+    {
+      "actual": null,
+      "date": "2025-06-25",
+      "ideal": 7037,
+      "projected": 8918
+    },
+    {
+      "actual": null,
+      "date": "2025-06-26",
+      "ideal": 6904,
+      "projected": 8802
+    },
+    {
+      "actual": null,
+      "date": "2025-06-27",
+      "ideal": 6772,
+      "projected": 8686
+    },
+    {
+      "actual": null,
+      "date": "2025-06-28",
+      "ideal": 6639,
+      "projected": 8570
+    },
+    {
+      "actual": null,
+      "date": "2025-06-29",
+      "ideal": 6506,
+      "projected": 8454
+    },
+    {
+      "actual": null,
+      "date": "2025-06-30",
+      "ideal": 6373,
+      "projected": 8338
+    },
+    {
+      "actual": null,
+      "date": "2025-07-01",
+      "ideal": 6240,
+      "projected": 8222
+    },
+    {
+      "actual": null,
+      "date": "2025-07-02",
+      "ideal": 6108,
+      "projected": 8106
+    },
+    {
+      "actual": null,
+      "date": "2025-07-03",
+      "ideal": 5975,
+      "projected": 7990
+    },
+    {
+      "actual": null,
+      "date": "2025-07-04",
+      "ideal": 5842,
+      "projected": 7874
+    },
+    {
+      "actual": null,
+      "date": "2025-07-05",
+      "ideal": 5709,
+      "projected": 7758
+    },
+    {
+      "actual": null,
+      "date": "2025-07-06",
+      "ideal": 5577,
+      "projected": 7642
+    },
+    {
+      "actual": null,
+      "date": "2025-07-07",
+      "ideal": 5444,
+      "projected": 7526
+    },
+    {
+      "actual": null,
+      "date": "2025-07-08",
+      "ideal": 5311,
+      "projected": 7410
+    },
+    {
+      "actual": null,
+      "date": "2025-07-09",
+      "ideal": 5178,
+      "projected": 7294
+    },
+    {
+      "actual": null,
+      "date": "2025-07-10",
+      "ideal": 5045,
+      "projected": 7178
+    },
+    {
+      "actual": null,
+      "date": "2025-07-11",
+      "ideal": 4913,
+      "projected": 7062
+    },
+    {
+      "actual": null,
+      "date": "2025-07-12",
+      "ideal": 4780,
+      "projected": 6946
+    },
+    {
+      "actual": null,
+      "date": "2025-07-13",
+      "ideal": 4647,
+      "projected": 6830
+    },
+    {
+      "actual": null,
+      "date": "2025-07-14",
+      "ideal": 4514,
+      "projected": 6714
+    },
+    {
+      "actual": null,
+      "date": "2025-07-15",
+      "ideal": 4382,
+      "projected": 6598
+    },
+    {
+      "actual": null,
+      "date": "2025-07-16",
+      "ideal": 4249,
+      "projected": 6482
+    },
+    {
+      "actual": null,
+      "date": "2025-07-17",
+      "ideal": 4116,
+      "projected": 6366
+    },
+    {
+      "actual": null,
+      "date": "2025-07-18",
+      "ideal": 3983,
+      "projected": 6250
+    },
+    {
+      "actual": null,
+      "date": "2025-07-19",
+      "ideal": 3850,
+      "projected": 6134
+    },
+    {
+      "actual": null,
+      "date": "2025-07-20",
+      "ideal": 3718,
+      "projected": 6018
+    },
+    {
+      "actual": null,
+      "date": "2025-07-21",
+      "ideal": 3585,
+      "projected": 5902
+    },
+    {
+      "actual": null,
+      "date": "2025-07-22",
+      "ideal": 3452,
+      "projected": 5786
+    },
+    {
+      "actual": null,
+      "date": "2025-07-23",
+      "ideal": 3319,
+      "projected": 5670
+    },
+    {
+      "actual": null,
+      "date": "2025-07-24",
+      "ideal": 3187,
+      "projected": 5554
+    },
+    {
+      "actual": null,
+      "date": "2025-07-25",
+      "ideal": 3054,
+      "projected": 5438
+    },
+    {
+      "actual": null,
+      "date": "2025-07-26",
+      "ideal": 2921,
+      "projected": 5322
+    },
+    {
+      "actual": null,
+      "date": "2025-07-27",
+      "ideal": 2788,
+      "projected": 5206
+    },
+    {
+      "actual": null,
+      "date": "2025-07-28",
+      "ideal": 2655,
+      "projected": 5090
+    },
+    {
+      "actual": null,
+      "date": "2025-07-29",
+      "ideal": 2523,
+      "projected": 4974
+    },
+    {
+      "actual": null,
+      "date": "2025-07-30",
+      "ideal": 2390,
+      "projected": 4858
+    },
+    {
+      "actual": null,
+      "date": "2025-07-31",
+      "ideal": 2257,
+      "projected": 4742
+    },
+    {
+      "actual": null,
+      "date": "2025-08-01",
+      "ideal": 2124,
+      "projected": 4626
+    },
+    {
+      "actual": null,
+      "date": "2025-08-02",
+      "ideal": 1992,
+      "projected": 4510
+    },
+    {
+      "actual": null,
+      "date": "2025-08-03",
+      "ideal": 1859,
+      "projected": 4394
+    },
+    {
+      "actual": null,
+      "date": "2025-08-04",
+      "ideal": 1726,
+      "projected": 4278
+    },
+    {
+      "actual": null,
+      "date": "2025-08-05",
+      "ideal": 1593,
+      "projected": 4162
+    },
+    {
+      "actual": null,
+      "date": "2025-08-06",
+      "ideal": 1461,
+      "projected": 4046
+    },
+    {
+      "actual": null,
+      "date": "2025-08-07",
+      "ideal": 1328,
+      "projected": 3930
+    },
+    {
+      "actual": null,
+      "date": "2025-08-08",
+      "ideal": 1195,
+      "projected": 3814
+    },
+    {
+      "actual": null,
+      "date": "2025-08-09",
+      "ideal": 1062,
+      "projected": 3698
+    },
+    {
+      "actual": null,
+      "date": "2025-08-10",
+      "ideal": 929,
+      "projected": 3582
+    },
+    {
+      "actual": null,
+      "date": "2025-08-11",
+      "ideal": 797,
+      "projected": 3466
+    },
+    {
+      "actual": null,
+      "date": "2025-08-12",
+      "ideal": 664,
+      "projected": 3350
+    },
+    {
+      "actual": null,
+      "date": "2025-08-13",
+      "ideal": 531,
+      "projected": 3234
+    },
+    {
+      "actual": null,
+      "date": "2025-08-14",
+      "ideal": 398,
+      "projected": 3118
+    },
+    {
+      "actual": null,
+      "date": "2025-08-15",
+      "ideal": 266,
+      "projected": 3002
+    },
+    {
+      "actual": null,
+      "date": "2025-08-16",
+      "ideal": 133,
+      "projected": 2886
+    },
+    {
+      "actual": null,
+      "date": "2025-08-17",
+      "ideal": 0,
+      "projected": 2770
+    }
+  ],
+  "completion": {
+    "completed_minutes": 2835,
+    "completed_tasks": 48,
+    "percent": 11.7,
+    "total_minutes": 24165,
+    "total_tasks": 395
+  },
+  "counts": {
+    "completed": 48,
+    "missed": 7,
+    "missed_events": 8,
+    "missed_open": 1,
+    "overdue": 0,
+    "pending": 347,
+    "postponed": 0,
+    "postponed_by_you": 0,
+    "postponed_minutes": 0,
+    "rescheduled": 24,
+    "skipped": 0
+  },
+  "focus": [
+    {
+      "reasons": [
+        "90 min behind plan",
+        "1 missed task still open",
+        "quiz accuracy 50%"
+      ],
+      "score": 6.5,
+      "severity": 100,
+      "suggestion": "Do “Revise Iterators, Generators & Type Hints: fix weak spots from the Week 3 quiz” on Wed, Mar 12.",
+      "topic": "Iterators, Generators & Type Hints",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 3
+    },
+    {
+      "reasons": [
+        "135 min behind plan",
+        "quiz accuracy 67%"
+      ],
+      "score": 4.8,
+      "severity": 74,
+      "suggestion": "Add +60 min on 3 days (Planner → Study more) to catch up.",
+      "topic": "Sliding Window",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 3
+    },
+    {
+      "reasons": [
+        "quiz accuracy 33%"
+      ],
+      "score": 3.7,
+      "severity": 57,
+      "suggestion": "Re-read your notes and retake the Week 2 quiz.",
+      "topic": "OOPS: SOLID & Object Relationships",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 2
+    },
+    {
+      "reasons": [
+        "90 min behind plan"
+      ],
+      "score": 3.0,
+      "severity": 46,
+      "suggestion": "Add +60 min on 2 days (Planner → Study more) to catch up.",
+      "topic": "Two Pointers & Prefix Sums",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 2
+    },
+    {
+      "reasons": [
+        "60 min behind plan"
+      ],
+      "score": 2.0,
+      "severity": 31,
+      "suggestion": "Add a +60 min session today (Planner → Study more) to catch up.",
+      "topic": "DBMS: Joins & Advanced SQL",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 4
+    },
+    {
+      "reasons": [
+        "45 min behind plan"
+      ],
+      "score": 1.5,
+      "severity": 23,
+      "suggestion": "Add a +60 min session today (Planner → Study more) to catch up.",
+      "topic": "Python Exceptions & Context Managers",
+      "topic_id": "<id>",
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 4
+    }
+  ],
+  "heatmap": [
+    {
+      "date": "2025-02-17",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 165,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-02-18",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 125,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-02-19",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 170,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-02-20",
+      "is_extended": true,
+      "level": 4,
+      "minutes": 205,
+      "missed_count": 0,
+      "planned": 210
+    },
+    {
+      "date": "2025-02-21",
+      "is_extended": false,
+      "level": 2,
+      "minutes": 75,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-02-22",
+      "is_extended": false,
+      "level": 2,
+      "minutes": 85,
+      "missed_count": 1,
+      "planned": 135
+    },
+    {
+      "date": "2025-02-23",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 123,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-02-24",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 175,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-02-25",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 145,
+      "missed_count": 1,
+      "planned": 180
+    },
+    {
+      "date": "2025-02-26",
+      "is_extended": false,
+      "level": 0,
+      "minutes": 0,
+      "missed_count": 2,
+      "planned": 150
+    },
+    {
+      "date": "2025-02-27",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 140,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-02-28",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 125,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-03-01",
+      "is_extended": true,
+      "level": 4,
+      "minutes": 195,
+      "missed_count": 0,
+      "planned": 210
+    },
+    {
+      "date": "2025-03-02",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 94,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-03-03",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 190,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-04",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 185,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-05",
+      "is_extended": false,
+      "level": 2,
+      "minutes": 65,
+      "missed_count": 1,
+      "planned": 135
+    },
+    {
+      "date": "2025-03-06",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 160,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-03-07",
+      "is_extended": false,
+      "level": 0,
+      "minutes": 0,
+      "missed_count": 2,
+      "planned": 135
+    },
+    {
+      "date": "2025-03-08",
+      "is_extended": false,
+      "level": 4,
+      "minutes": 150,
+      "missed_count": 1,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-09",
+      "is_extended": false,
+      "level": 3,
+      "minutes": 129,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-10",
+      "is_extended": false,
+      "level": 2,
+      "minutes": 75,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-18",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-19",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-20",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-03-21",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-03-22",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 75
+    },
+    {
+      "date": "2025-03-23",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-03-24",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-25",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-26",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-03-27",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-03-28",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-03-29",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-03-30",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-03-31",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-04-01",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-02",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-03",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-04",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-05",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-06",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-04-07",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-08",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-04-09",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-10",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-04-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-04-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-04-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-18",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-04-19",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-04-20",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-04-21",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-04-22",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-04-23",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-04-24",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-04-25",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 120
+    },
+    {
+      "date": "2025-04-26",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-04-27",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-04-28",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-04-29",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-04-30",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-05-01",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 120
+    },
+    {
+      "date": "2025-05-02",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-03",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-05-04",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-05",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-06",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-07",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-08",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-05-09",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-10",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-05-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-05-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-05-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-05-18",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-19",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-05-20",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-21",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-22",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-05-23",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-05-24",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-05-25",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-05-26",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-27",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-05-28",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-29",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-05-30",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-05-31",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-06-01",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-02",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-06-03",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-04",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-06-05",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-06-06",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-06-07",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-06-08",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-09",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-06-10",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-06-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 0
+    },
+    {
+      "date": "2025-06-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-06-18",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-06-19",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-20",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 120
+    },
+    {
+      "date": "2025-06-21",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-06-22",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-23",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-06-24",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-06-25",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-26",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-06-27",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-28",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-06-29",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-06-30",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-01",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-02",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-03",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-07-04",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-05",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 90
+    },
+    {
+      "date": "2025-07-06",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-07-07",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-08",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-09",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-07-10",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-07-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 75
+    },
+    {
+      "date": "2025-07-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-07-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-07-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-18",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-19",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-07-20",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-07-21",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-22",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-07-23",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-24",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-25",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-07-26",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 60
+    },
+    {
+      "date": "2025-07-27",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-07-28",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-07-29",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-30",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-07-31",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-08-01",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-08-02",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-08-03",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-08-04",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 165
+    },
+    {
+      "date": "2025-08-05",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-08-06",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-08-07",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 135
+    },
+    {
+      "date": "2025-08-08",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-08-09",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-08-10",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    },
+    {
+      "date": "2025-08-11",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-08-12",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 180
+    },
+    {
+      "date": "2025-08-13",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 150
+    },
+    {
+      "date": "2025-08-14",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 60
+    },
+    {
+      "date": "2025-08-15",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 45
+    },
+    {
+      "date": "2025-08-16",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 30
+    },
+    {
+      "date": "2025-08-17",
+      "is_extended": false,
+      "level": -1,
+      "minutes": 0,
+      "missed_count": 0,
+      "planned": 105
+    }
+  ],
+  "insights": [
+    {
+      "action": {
+        "label": "See projection",
+        "to": "/progress"
+      },
+      "detail": "At your 14-day pace of 116 min/day you'd finish around Sep 10, 24 days after your Aug 17 deadline. Following the daily plan keeps you on time.",
+      "id": "<id>",
+      "title": "Pick up the pace: aim for 132 min/day",
+      "tone": "warning"
+    },
+    {
+      "action": {
+        "label": "Plan extra time",
+        "to": "/planner"
+      },
+      "detail": "Completed 10.4% vs 12.4% expected by today. Overdue tasks are already rescheduled; a +30 min session would close the gap faster.",
+      "id": "<id>",
+      "title": "DSA is 225 min behind plan",
+      "tone": "warning"
+    },
+    {
+      "action": {
+        "label": "Review quiz",
+        "to": "/assessments/2"
+      },
+      "detail": "Revision tasks were added to your schedule automatically. Retake the quiz after revising.",
+      "id": "<id>",
+      "title": "Weak quiz topic: OOPS: SOLID & Object Relationships (33%)",
+      "tone": "warning"
+    },
+    {
+      "action": null,
+      "detail": "You've missed 3 task(s) on Wednesdays. Consider setting a lighter budget on Wednesdays.",
+      "id": "<id>",
+      "title": "Wednesdays are your hardest day (48% done on time)",
+      "tone": "info"
+    },
+    {
+      "action": null,
+      "detail": "Your best streak is 9 days. Keep it going today.",
+      "id": "<id>",
+      "title": "3-day study streak",
+      "tone": "positive"
+    }
+  ],
+  "leftover_tasks": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Iterators, Generators & Type Hints · reference",
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "missed_count": 1,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-08",
+      "priority": 3,
+      "priority_label": "Medium",
+      "reschedule_count": 4,
+      "scheduled_date": "2025-03-12",
+      "status": "pending",
+      "title": "Type an Iterable input and test it with a one-shot generator",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/python/generators-in-python/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Iterators, Generators & Type Hints",
+        "slug": "python-iteration",
+        "videos": [
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Iterators and Iterables - What Are They and How Do They Work?",
+            "url": "https://www.youtube.com/watch?v=jTYiNjvnHZY"
+          },
+          {
+            "channel": "Corey Schafer",
+            "site": "YouTube",
+            "title": "Python Tutorial: Generators - How to use them and the benefits you receive",
+            "url": "https://www.youtube.com/watch?v=bD05uGo_sVI"
+          },
+          {
+            "channel": "ArjanCodes",
+            "site": "YouTube",
+            "title": "The REAL Reason You Should Use Type Hints in Python",
+            "url": "https://www.youtube.com/watch?v=0oBLMwHdZ2Y"
+          }
+        ],
+        "week": 3
+      },
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      }
+    }
+  ],
+  "monthly": [
+    {
+      "avg_quiz_score": 76.7,
+      "baseline_minutes": 4035,
+      "by_track": {
+        "core": 760,
+        "dsa": 1175,
+        "interview": 15,
+        "python": 575,
+        "weekly": 251
+      },
+      "coverage_percent": 70,
+      "covered_minutes": 2835,
+      "label": "M1",
+      "missed_minutes": 525,
+      "month": 1,
+      "studied_minutes": 2776,
+      "title": "Foundations",
+      "weeks": 4
+    }
+  ],
+  "plan": {
+    "current_month": 1,
+    "current_week": 4,
+    "daily_limit": 180,
+    "day_number": 22,
+    "days_left": 160,
+    "deadline": "2025-08-17",
+    "display_name": "Anuushh",
+    "is_demo": true,
+    "month_title": "Foundations",
+    "not_started": false,
+    "optional_stack": "java",
+    "plan_over": false,
+    "stack": "python",
+    "start_date": "2025-02-17",
+    "time_elapsed_percent": 12.1,
+    "total_days": 182,
+    "total_weeks": 26,
+    "week_theme": "Stacks, advanced SQL & Python exceptions"
+  },
+  "projection": {
+    "available_minutes": 28920,
+    "buffer_minutes": 7590,
+    "days_left": 161,
+    "deadline": "2025-08-17",
+    "overflow_count": 0,
+    "overflow_minutes": 0,
+    "pace_daily_minutes": 116,
+    "projected_finish": "2025-09-10",
+    "remaining_minutes": 21330,
+    "required_daily_minutes": 132,
+    "scheduled_finish": "2025-08-17",
+    "status": "tight"
+  },
+  "quiz_history": [
+    {
+      "attempt_id": "<id>",
+      "score_percent": 100.0,
+      "submitted_on": "2025-02-23",
+      "week": 1
+    },
+    {
+      "attempt_id": "<id>",
+      "score_percent": 60.0,
+      "submitted_on": "2025-03-02",
+      "week": 2
+    },
+    {
+      "attempt_id": "<id>",
+      "score_percent": 70.0,
+      "submitted_on": "2025-03-09",
+      "week": 3
+    }
+  ],
+  "today": "2025-03-10",
+  "topics": [
+    {
+      "completed_minutes": 435,
+      "completed_tasks": 6,
+      "first_planned": "2025-02-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 1,
+      "month": 1,
+      "name": "Arrays & Hashing",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 100,
+      "quiz_questions": 4,
+      "slug": "arrays-hashing",
+      "status": "done",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 1
+    },
+    {
+      "completed_minutes": 210,
+      "completed_tasks": 4,
+      "first_planned": "2025-02-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 1,
+      "name": "Python Fundamentals & Objects",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 100,
+      "quiz_questions": 3,
+      "slug": "python-basics",
+      "status": "done",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 1
+    },
+    {
+      "completed_minutes": 255,
+      "completed_tasks": 5,
+      "first_planned": "2025-02-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 1,
+      "name": "OOPS: Four Pillars",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 100,
+      "quiz_questions": 3,
+      "slug": "oops-pillars",
+      "status": "done",
+      "total_minutes": 255,
+      "total_tasks": 5,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 1
+    },
+    {
+      "completed_minutes": 30,
+      "completed_tasks": 1,
+      "first_planned": "2025-02-18",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 1,
+      "name": "Kickoff: Goals & Setup",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "kickoff",
+      "status": "done",
+      "total_minutes": 30,
+      "total_tasks": 1,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 1
+    },
+    {
+      "completed_minutes": 345,
+      "completed_tasks": 5,
+      "first_planned": "2025-02-24",
+      "id": "<id>",
+      "lag_minutes": 90,
+      "missed_events": 1,
+      "month": 1,
+      "name": "Two Pointers & Prefix Sums",
+      "next_scheduled": "2025-03-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 1,
+      "percent": 79.3,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 100,
+      "quiz_questions": 4,
+      "slug": "two-pointers-prefix",
+      "status": "behind",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 2
+    },
+    {
+      "completed_minutes": 225,
+      "completed_tasks": 4,
+      "first_planned": "2025-02-24",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 2,
+      "month": 1,
+      "name": "Python Collections",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 100,
+      "quiz_questions": 2,
+      "slug": "python-collections",
+      "status": "done",
+      "total_minutes": 225,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 2
+    },
+    {
+      "completed_minutes": 270,
+      "completed_tasks": 5,
+      "first_planned": "2025-02-24",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 1,
+      "name": "OOPS: SOLID & Object Relationships",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 33,
+      "quiz_questions": 6,
+      "slug": "oops-solid",
+      "status": "done",
+      "total_minutes": 270,
+      "total_tasks": 5,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 2
+    },
+    {
+      "completed_minutes": 300,
+      "completed_tasks": 4,
+      "first_planned": "2025-03-03",
+      "id": "<id>",
+      "lag_minutes": 135,
+      "missed_events": 2,
+      "month": 1,
+      "name": "Sliding Window",
+      "next_scheduled": "2025-03-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 69.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 67,
+      "quiz_questions": 3,
+      "slug": "sliding-window",
+      "status": "behind",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 3
+    },
+    {
+      "completed_minutes": 165,
+      "completed_tasks": 3,
+      "first_planned": "2025-03-03",
+      "id": "<id>",
+      "lag_minutes": 90,
+      "missed_events": 1,
+      "month": 1,
+      "name": "Iterators, Generators & Type Hints",
+      "next_scheduled": "2025-03-12",
+      "open_missed": 1,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 64.7,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 50,
+      "quiz_questions": 2,
+      "slug": "python-iteration",
+      "status": "behind",
+      "total_minutes": 255,
+      "total_tasks": 5,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 3
+    },
+    {
+      "completed_minutes": 225,
+      "completed_tasks": 4,
+      "first_planned": "2025-03-03",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 1,
+      "month": 1,
+      "name": "DBMS: Relational Model & SQL",
+      "next_scheduled": null,
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 0,
+      "percent": 100.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": 67,
+      "quiz_questions": 3,
+      "slug": "dbms-sql-basics",
+      "status": "done",
+      "total_minutes": 225,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 3
+    },
+    {
+      "completed_minutes": 60,
+      "completed_tasks": 1,
+      "first_planned": "2025-03-10",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 1,
+      "name": "Stack & Monotonic Stack",
+      "next_scheduled": "2025-03-11",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 5,
+      "percent": 14.3,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "stack-monotonic",
+      "status": "in_progress",
+      "total_minutes": 420,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 4
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-10",
+      "id": "<id>",
+      "lag_minutes": 45,
+      "missed_events": 0,
+      "month": 1,
+      "name": "Python Exceptions & Context Managers",
+      "next_scheduled": "2025-03-10",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "python-errors",
+      "status": "behind",
+      "total_minutes": 180,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 4
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-10",
+      "id": "<id>",
+      "lag_minutes": 60,
+      "missed_events": 0,
+      "month": 1,
+      "name": "DBMS: Joins & Advanced SQL",
+      "next_scheduled": "2025-03-10",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dbms-advanced-sql",
+      "status": "behind",
+      "total_minutes": 240,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 4
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Binary Search",
+      "next_scheduled": "2025-03-17",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "binary-search",
+      "status": "upcoming",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 5
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "DBMS: Normalization & Indexing",
+      "next_scheduled": "2025-03-17",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dbms-normalization-indexing",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 5
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-17",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Python Threads & Synchronization",
+      "next_scheduled": "2025-03-17",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "python-concurrency",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 5
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-24",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Linked List & Fast/Slow Pointers",
+      "next_scheduled": "2025-03-24",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "linked-list",
+      "status": "upcoming",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 6
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-24",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "DBMS: Transactions & Concurrency Control",
+      "next_scheduled": "2025-03-24",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dbms-transactions",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 6
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-24",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Async Python & Executors",
+      "next_scheduled": "2025-03-24",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "python-async",
+      "status": "upcoming",
+      "total_minutes": 225,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 6
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-31",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Recursion & Backtracking",
+      "next_scheduled": "2025-03-31",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "backtracking",
+      "status": "upcoming",
+      "total_minutes": 465,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 7
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-31",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "DBMS: NoSQL, Replication & Sharding",
+      "next_scheduled": "2025-03-31",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dbms-nosql-scaling",
+      "status": "upcoming",
+      "total_minutes": 150,
+      "total_tasks": 3,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 7
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-03-31",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Python Memory & Profiling",
+      "next_scheduled": "2025-03-31",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "python-runtime",
+      "status": "upcoming",
+      "total_minutes": 150,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 7
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-01",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Resume v1 & Online Presence",
+      "next_scheduled": "2025-04-01",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "resume-presence",
+      "status": "upcoming",
+      "total_minutes": 105,
+      "total_tasks": 2,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 7
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Heaps & Priority Queues",
+      "next_scheduled": "2025-04-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 7,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "heaps",
+      "status": "upcoming",
+      "total_minutes": 495,
+      "total_tasks": 7,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 8
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "OS: Processes, Threads & CPU Scheduling",
+      "next_scheduled": "2025-04-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "os-processes-scheduling",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 8
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 2,
+      "name": "Python Interview Revision",
+      "next_scheduled": "2025-04-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "python-revision",
+      "status": "upcoming",
+      "total_minutes": 135,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 8
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Binary Trees",
+      "next_scheduled": "2025-04-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "binary-trees",
+      "status": "upcoming",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 9
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "OS: Synchronization & Deadlocks",
+      "next_scheduled": "2025-04-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "os-synchronization",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 3,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 9
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Django Requests, Views & URLs",
+      "next_scheduled": "2025-04-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-core",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 4,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 9
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "BST & Tries",
+      "next_scheduled": "2025-04-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "bst-tries",
+      "status": "upcoming",
+      "total_minutes": 405,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 10
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "OS: Memory Management & Virtual Memory",
+      "next_scheduled": "2025-04-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "os-memory",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 3,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 10
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Django REST APIs & Serializers",
+      "next_scheduled": "2025-04-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-rest",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 10
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Graphs I: BFS, DFS & Topological Sort",
+      "next_scheduled": "2025-04-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 7,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "graphs-traversal",
+      "status": "upcoming",
+      "total_minutes": 480,
+      "total_tasks": 7,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 11
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "OS: File Systems, I/O & Linux",
+      "next_scheduled": "2025-04-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "os-filesystems-linux",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 11
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-04-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Django Models, QuerySets & Transactions",
+      "next_scheduled": "2025-04-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-orm",
+      "status": "upcoming",
+      "total_minutes": 165,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 11
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-05",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Graphs II: Union-Find, Dijkstra & MST",
+      "next_scheduled": "2025-05-05",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "graphs-advanced-1",
+      "status": "upcoming",
+      "total_minutes": 420,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 12
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-05",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "CN: OSI, TCP/IP & Transport Layer",
+      "next_scheduled": "2025-05-05",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "cn-tcp-ip",
+      "status": "upcoming",
+      "total_minutes": 165,
+      "total_tasks": 3,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 12
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-05",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Django Validation & Permissions",
+      "next_scheduled": "2025-05-05",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-auth",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 12
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-12",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Intervals & Greedy",
+      "next_scheduled": "2025-05-12",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 7,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "intervals-greedy",
+      "status": "upcoming",
+      "total_minutes": 480,
+      "total_tasks": 7,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 13
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-12",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "CN: HTTP, DNS & TLS",
+      "next_scheduled": "2025-05-12",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "cn-application-layer",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 13
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-12",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 3,
+      "name": "Testing Django Applications",
+      "next_scheduled": "2025-05-12",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-testing",
+      "status": "upcoming",
+      "total_minutes": 165,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 13
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-19",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Dynamic Programming I: 1-D",
+      "next_scheduled": "2025-05-19",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dp-1d",
+      "status": "upcoming",
+      "total_minutes": 435,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 14
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-19",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Design Patterns: Creational",
+      "next_scheduled": "2025-05-19",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "patterns-creational",
+      "status": "upcoming",
+      "total_minutes": 150,
+      "total_tasks": 3,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 14
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-19",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Django Project: Interview Tracker",
+      "next_scheduled": "2025-05-19",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-project",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 3,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 14
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-26",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Dynamic Programming II: 2-D & Knapsack",
+      "next_scheduled": "2025-05-26",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dp-2d",
+      "status": "upcoming",
+      "total_minutes": 450,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 15
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-26",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Design Patterns: Structural",
+      "next_scheduled": "2025-05-26",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "patterns-structural",
+      "status": "upcoming",
+      "total_minutes": 150,
+      "total_tasks": 3,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 15
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-26",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "CN: Networking for System Design",
+      "next_scheduled": "2025-05-26",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "cn-system-design",
+      "status": "upcoming",
+      "total_minutes": 135,
+      "total_tasks": 3,
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      },
+      "week": 15
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-05-27",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Behavioral Foundations: STAR Story Bank",
+      "next_scheduled": "2025-05-27",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "behavioral-star",
+      "status": "upcoming",
+      "total_minutes": 120,
+      "total_tasks": 2,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 15
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-02",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Dynamic Programming III: Hard DP",
+      "next_scheduled": "2025-06-02",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dp-advanced",
+      "status": "upcoming",
+      "total_minutes": 465,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 16
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-02",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Design Patterns: Behavioral",
+      "next_scheduled": "2025-06-02",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "patterns-behavioral",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 16
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-02",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Python & Django Interview Revision",
+      "next_scheduled": "2025-06-02",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-revision",
+      "status": "upcoming",
+      "total_minutes": 105,
+      "total_tasks": 2,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 16
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-09",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Bit Manipulation & Math",
+      "next_scheduled": "2025-06-09",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "bits-math",
+      "status": "upcoming",
+      "total_minutes": 405,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 17
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-09",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "LLD Fundamentals & Parking Lot",
+      "next_scheduled": "2025-06-09",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "lld-fundamentals",
+      "status": "upcoming",
+      "total_minutes": 240,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 17
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-09",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 4,
+      "name": "Django Service Boundaries",
+      "next_scheduled": "2025-06-09",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "django-services",
+      "status": "upcoming",
+      "total_minutes": 105,
+      "total_tasks": 2,
+      "track": {
+        "color": "#437452",
+        "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+        "icon": "terminal",
+        "name": "Python & Django",
+        "short_name": "Python",
+        "slug": "python"
+      },
+      "week": 17
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-16",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Advanced Graph Algorithms",
+      "next_scheduled": "2025-06-16",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 5,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "graphs-advanced-2",
+      "status": "upcoming",
+      "total_minutes": 375,
+      "total_tasks": 5,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 18
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-16",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "LLD Case Studies",
+      "next_scheduled": "2025-06-16",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "lld-case-studies",
+      "status": "upcoming",
+      "total_minutes": 255,
+      "total_tasks": 3,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 18
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-19",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "LLD: Caches, Rate Limiters & Thread-safety",
+      "next_scheduled": "2025-06-19",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "lld-concurrency",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 3,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 18
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-23",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Advanced Data Structures",
+      "next_scheduled": "2025-06-23",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 5,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "advanced-ds",
+      "status": "upcoming",
+      "total_minutes": 375,
+      "total_tasks": 5,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 19
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-23",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "HLD Fundamentals: Scalability & Caching",
+      "next_scheduled": "2025-06-23",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hld-fundamentals",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 19
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-23",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "ML & Deep Learning Essentials",
+      "next_scheduled": "2025-06-23",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "ml-foundations",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 3,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 19
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-30",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Mixed Practice: Blind 75 Sweep",
+      "next_scheduled": "2025-06-30",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "mixed-blind75",
+      "status": "upcoming",
+      "total_minutes": 465,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 20
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-30",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "HLD: Databases at Scale",
+      "next_scheduled": "2025-06-30",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hld-databases",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 20
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-06-30",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Transformers, Tokens & Embeddings",
+      "next_scheduled": "2025-06-30",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "transformers-llms",
+      "status": "upcoming",
+      "total_minutes": 150,
+      "total_tasks": 3,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 20
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-01",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Mock Interview #1: DSA",
+      "next_scheduled": "2025-07-01",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 1,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "mock-dsa-1",
+      "status": "upcoming",
+      "total_minutes": 60,
+      "total_tasks": 1,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 20
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Mixed Practice: Company-tagged Sets",
+      "next_scheduled": "2025-07-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "mixed-company",
+      "status": "upcoming",
+      "total_minutes": 465,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 21
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "HLD: Messaging, Microservices & Rate Limiting",
+      "next_scheduled": "2025-07-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hld-messaging",
+      "status": "upcoming",
+      "total_minutes": 180,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 21
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-07",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "LLM APIs & Prompt Engineering",
+      "next_scheduled": "2025-07-07",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "prompt-engineering",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 3,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 21
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "Hard Problems & Timed Practice",
+      "next_scheduled": "2025-07-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hard-timed",
+      "status": "upcoming",
+      "total_minutes": 465,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 22
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "HLD Case Studies I",
+      "next_scheduled": "2025-07-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hld-case-studies-1",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 3,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 22
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-14",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 5,
+      "name": "RAG: Retrieval-Augmented Generation",
+      "next_scheduled": "2025-07-14",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "rag",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 3,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 22
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "DSA Mock Rounds",
+      "next_scheduled": "2025-07-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dsa-mock-rounds",
+      "status": "upcoming",
+      "total_minutes": 360,
+      "total_tasks": 6,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 23
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "HLD Case Studies II",
+      "next_scheduled": "2025-07-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "hld-case-studies-2",
+      "status": "upcoming",
+      "total_minutes": 270,
+      "total_tasks": 4,
+      "track": {
+        "color": "#8A6FB0",
+        "description": "Design patterns, low-level design and high-level system design.",
+        "icon": "layers",
+        "name": "LLD, HLD & Design Patterns",
+        "short_name": "Design",
+        "slug": "design"
+      },
+      "week": 23
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-21",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Advanced RAG & Evaluation",
+      "next_scheduled": "2025-07-21",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "rag-advanced",
+      "status": "upcoming",
+      "total_minutes": 135,
+      "total_tasks": 3,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 23
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-22",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Behavioral Interview Mastery",
+      "next_scheduled": "2025-07-22",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 2,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "behavioral-mastery",
+      "status": "upcoming",
+      "total_minutes": 105,
+      "total_tasks": 2,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 23
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "DSA Revision Sprint",
+      "next_scheduled": "2025-07-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 5,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dsa-revision-sprint",
+      "status": "upcoming",
+      "total_minutes": 345,
+      "total_tasks": 5,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 24
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "AI Agents: Tool Calling, ReAct & Memory",
+      "next_scheduled": "2025-07-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "ai-agents",
+      "status": "upcoming",
+      "total_minutes": 240,
+      "total_tasks": 4,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 24
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-07-28",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Mock Interviews: DSA, LLD & HLD",
+      "next_scheduled": "2025-07-28",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "mock-interviews",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 24
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-08-04",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Final DSA Mocks",
+      "next_scheduled": "2025-08-04",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 5,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dsa-final-mocks",
+      "status": "upcoming",
+      "total_minutes": 345,
+      "total_tasks": 5,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 25
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-08-04",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Multi-Agent Systems, MCP & Production AI",
+      "next_scheduled": "2025-08-04",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "multi-agent-mcp",
+      "status": "upcoming",
+      "total_minutes": 210,
+      "total_tasks": 4,
+      "track": {
+        "color": "#B98A1E",
+        "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+        "icon": "sparkles",
+        "name": "AI, LLMs, RAG & Agents",
+        "short_name": "AI",
+        "slug": "ai"
+      },
+      "week": 25
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-08-04",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Company-wise Preparation",
+      "next_scheduled": "2025-08-04",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 4,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "company-prep",
+      "status": "upcoming",
+      "total_minutes": 195,
+      "total_tasks": 4,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 25
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-08-11",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Final DSA Revision",
+      "next_scheduled": "2025-08-11",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 3,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "dsa-final-revision",
+      "status": "upcoming",
+      "total_minutes": 240,
+      "total_tasks": 3,
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      },
+      "week": 26
+    },
+    {
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "first_planned": "2025-08-11",
+      "id": "<id>",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "month": 6,
+      "name": "Final Revision & Mock Marathon",
+      "next_scheduled": "2025-08-11",
+      "open_missed": 0,
+      "overflow_minutes": 0,
+      "pending_tasks": 6,
+      "percent": 0.0,
+      "postponed_by_you": 0,
+      "quiz_accuracy": null,
+      "quiz_questions": 0,
+      "slug": "final-revision",
+      "status": "upcoming",
+      "total_minutes": 405,
+      "total_tasks": 6,
+      "track": {
+        "color": "#B0577A",
+        "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+        "icon": "mic",
+        "name": "Interview Preparation",
+        "short_name": "Interview",
+        "slug": "interview"
+      },
+      "week": 26
+    }
+  ],
+  "tracks": [
+    {
+      "ahead_minutes": 0,
+      "color": "#C2693E",
+      "completed_minutes": 1140,
+      "completed_tasks": 16,
+      "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+      "expected_minutes": 1365,
+      "expected_percent": 12.4,
+      "icon": "braces",
+      "lag_minutes": 225,
+      "missed_events": 4,
+      "name": "DSA & Problem Solving",
+      "overflow_minutes": 0,
+      "percent": 10.4,
+      "quiz_accuracy": 91,
+      "short_name": "DSA",
+      "slug": "dsa",
+      "total_minutes": 10965,
+      "total_tasks": 152
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#5A7BA6",
+      "completed_minutes": 750,
+      "completed_tasks": 14,
+      "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+      "expected_minutes": 810,
+      "expected_percent": 28.9,
+      "icon": "cpu",
+      "lag_minutes": 60,
+      "missed_events": 1,
+      "name": "CS Fundamentals",
+      "overflow_minutes": 0,
+      "percent": 26.7,
+      "quiz_accuracy": 58,
+      "short_name": "CS Core",
+      "slug": "core",
+      "total_minutes": 2805,
+      "total_tasks": 53
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#437452",
+      "completed_minutes": 600,
+      "completed_tasks": 11,
+      "description": "Python fluency, Django ORM, REST APIs, testing and a local backend project.",
+      "expected_minutes": 735,
+      "expected_percent": 25.5,
+      "icon": "terminal",
+      "lag_minutes": 135,
+      "missed_events": 3,
+      "name": "Python & Django",
+      "overflow_minutes": 0,
+      "percent": 20.8,
+      "quiz_accuracy": 86,
+      "short_name": "Python",
+      "slug": "python",
+      "total_minutes": 2880,
+      "total_tasks": 54
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#8A6FB0",
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "description": "Design patterns, low-level design and high-level system design.",
+      "expected_minutes": 0,
+      "expected_percent": 0.0,
+      "icon": "layers",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "LLD, HLD & Design Patterns",
+      "overflow_minutes": 0,
+      "percent": 0.0,
+      "quiz_accuracy": null,
+      "short_name": "Design",
+      "slug": "design",
+      "total_minutes": 2250,
+      "total_tasks": 39
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#B98A1E",
+      "completed_minutes": 0,
+      "completed_tasks": 0,
+      "description": "ML foundations, transformers, LLM apps, RAG and AI agents.",
+      "expected_minutes": 0,
+      "expected_percent": 0.0,
+      "icon": "sparkles",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "AI, LLMs, RAG & Agents",
+      "overflow_minutes": 0,
+      "percent": 0.0,
+      "quiz_accuracy": null,
+      "short_name": "AI",
+      "slug": "ai",
+      "total_minutes": 1305,
+      "total_tasks": 23
+    },
+    {
+      "ahead_minutes": 0,
+      "color": "#B0577A",
+      "completed_minutes": 30,
+      "completed_tasks": 1,
+      "description": "Resume, behavioral stories, mock interviews and company-wise prep.",
+      "expected_minutes": 30,
+      "expected_percent": 2.4,
+      "icon": "mic",
+      "lag_minutes": 0,
+      "missed_events": 0,
+      "name": "Interview Preparation",
+      "overflow_minutes": 0,
+      "percent": 2.4,
+      "quiz_accuracy": null,
+      "short_name": "Interview",
+      "slug": "interview",
+      "total_minutes": 1230,
+      "total_tasks": 22
+    }
+  ],
+  "weekday": [
+    {
+      "adherence_percent": 100,
+      "days": 3,
+      "missed_count": 0,
+      "missed_minutes": 0,
+      "planned_minutes": 525,
+      "weekday": "Mon"
+    },
+    {
+      "adherence_percent": 88,
+      "days": 3,
+      "missed_count": 1,
+      "missed_minutes": 60,
+      "planned_minutes": 495,
+      "weekday": "Tue"
+    },
+    {
+      "adherence_percent": 48,
+      "days": 3,
+      "missed_count": 3,
+      "missed_minutes": 240,
+      "planned_minutes": 465,
+      "weekday": "Wed"
+    },
+    {
+      "adherence_percent": 100,
+      "days": 3,
+      "missed_count": 0,
+      "missed_minutes": 0,
+      "planned_minutes": 510,
+      "weekday": "Thu"
+    },
+    {
+      "adherence_percent": 62,
+      "days": 3,
+      "missed_count": 2,
+      "missed_minutes": 135,
+      "planned_minutes": 360,
+      "weekday": "Fri"
+    },
+    {
+      "adherence_percent": 83,
+      "days": 3,
+      "missed_count": 2,
+      "missed_minutes": 90,
+      "planned_minutes": 525,
+      "weekday": "Sat"
+    },
+    {
+      "adherence_percent": 100,
+      "days": 3,
+      "missed_count": 0,
+      "missed_minutes": 0,
+      "planned_minutes": 420,
+      "weekday": "Sun"
+    }
+  ],
+  "weekly": [
+    {
+      "adherence_percent": 96,
+      "baseline_minutes": 1035,
+      "by_track": {
+        "core": 245,
+        "dsa": 405,
+        "interview": 15,
+        "python": 205,
+        "weekly": 78
+      },
+      "coverage_percent": 100,
+      "covered_minutes": 1035,
+      "end": "2025-02-23",
+      "is_current": false,
+      "label": "W1",
+      "missed_count": 1,
+      "missed_minutes": 45,
+      "quiz_score": 100.0,
+      "start": "2025-02-17",
+      "studied_minutes": 948,
+      "theme": "Arrays, hashing & the four pillars of OOP",
+      "week": 1
+    },
+    {
+      "adherence_percent": 81,
+      "baseline_minutes": 990,
+      "by_track": {
+        "core": 210,
+        "dsa": 355,
+        "python": 215,
+        "weekly": 94
+      },
+      "coverage_percent": 91,
+      "covered_minutes": 900,
+      "end": "2025-03-02",
+      "is_current": false,
+      "label": "W2",
+      "missed_count": 3,
+      "missed_minutes": 210,
+      "quiz_score": 60.0,
+      "start": "2025-02-24",
+      "studied_minutes": 874,
+      "theme": "Two pointers, prefix sums, Python collections & SOLID",
+      "week": 2
+    },
+    {
+      "adherence_percent": 76,
+      "baseline_minutes": 1020,
+      "by_track": {
+        "core": 305,
+        "dsa": 340,
+        "python": 155,
+        "weekly": 79
+      },
+      "coverage_percent": 82,
+      "covered_minutes": 840,
+      "end": "2025-03-09",
+      "is_current": false,
+      "label": "W3",
+      "missed_count": 4,
+      "missed_minutes": 270,
+      "quiz_score": 70.0,
+      "start": "2025-03-03",
+      "studied_minutes": 879,
+      "theme": "Sliding windows, generators & relational databases",
+      "week": 3
+    },
+    {
+      "adherence_percent": null,
+      "baseline_minutes": 990,
+      "by_track": {
+        "dsa": 75
+      },
+      "coverage_percent": 6,
+      "covered_minutes": 60,
+      "end": "2025-03-16",
+      "is_current": true,
+      "label": "W4",
+      "missed_count": 0,
+      "missed_minutes": 0,
+      "quiz_score": null,
+      "start": "2025-03-10",
+      "studied_minutes": 75,
+      "theme": "Stacks, advanced SQL & Python exceptions",
+      "week": 4
+    }
+  ]
+}

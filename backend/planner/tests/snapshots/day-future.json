@@ -1,0 +1,605 @@
+{
+  "assignment_review": false,
+  "assignment_stats": {
+    "solved": 0,
+    "total": 4
+  },
+  "assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon",
+            "Meta"
+          ],
+          "company_scores": {
+            "Amazon": 34.5,
+            "Meta": 19.5
+          },
+          "difficulty": "Easy",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 34.5,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+          "hint": null,
+          "key": "lc-valid-parentheses",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Amazon": "30d",
+            "Meta": "3m"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "String",
+            "Stack"
+          ],
+          "title": "Valid Parentheses",
+          "topic": "Stack & Monotonic Stack",
+          "topic_slug": "stack-monotonic",
+          "topics": [
+            "stack-monotonic",
+            "arrays-hashing"
+          ],
+          "track": "dsa",
+          "url": "https://leetcode.com/problems/valid-parentheses/"
+        },
+        {
+          "category": "DSA",
+          "companies": [
+            "Amazon"
+          ],
+          "company_scores": {},
+          "difficulty": "Easy",
+          "evidence": "Candidate report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+          "hint": "On each close inspect the most recent unmatched opening.",
+          "key": "balanced-brackets",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": true,
+          "prompt": "Decide whether all opening delimiters are closed by the correct partner in the correct order. Include an unexpected closing token.",
+          "recency": {},
+          "site": "GeeksforGeeks",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Check bracket nesting",
+          "topic": "Stack & Monotonic Stack",
+          "topic_slug": "stack-monotonic",
+          "topics": [
+            "stack-monotonic",
+            "python-errors"
+          ],
+          "track": "dsa",
+          "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+        }
+      ],
+      "topic_name": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic"
+    },
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+      "questions": [
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Amazon",
+            "Apple"
+          ],
+          "company_scores": {
+            "Amazon": 17.5,
+            "Apple": 2.0
+          },
+          "difficulty": "Medium",
+          "evidence": "Company-tagged problem (community dataset)",
+          "expected": 17.5,
+          "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+          "hint": null,
+          "key": "lc-department-highest-salary",
+          "origin": "tagged",
+          "pick": "expected",
+          "premium": false,
+          "primary": true,
+          "prompt": null,
+          "recency": {
+            "Amazon": "3m",
+            "Apple": "older"
+          },
+          "site": "LeetCode",
+          "solution": "",
+          "solved": false,
+          "tags": [
+            "Database"
+          ],
+          "title": "Department Highest Salary",
+          "topic": "DBMS: Joins & Advanced SQL",
+          "topic_slug": "dbms-advanced-sql",
+          "topics": [
+            "dbms-advanced-sql"
+          ],
+          "track": "core",
+          "url": "https://leetcode.com/problems/department-highest-salary/"
+        },
+        {
+          "category": "Fundamentals",
+          "companies": [
+            "Meta"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Publisher company tag",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+          "hint": "Deduplicate to user-month before joining months.",
+          "key": "monthly-retention",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": true,
+          "prompt": "Count distinct users who performed qualifying actions in both the target month and its predecessor. Explain how you avoid counting duplicate events.",
+          "recency": {},
+          "site": "DataLemur",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Measure retained monthly users",
+          "topic": "DBMS: Joins & Advanced SQL",
+          "topic_slug": "dbms-advanced-sql",
+          "topics": [
+            "dbms-advanced-sql",
+            "django-revision"
+          ],
+          "track": "core",
+          "url": "https://datalemur.com/questions/user-retention"
+        }
+      ],
+      "topic_name": "DBMS: Joins & Advanced SQL",
+      "topic_slug": "dbms-advanced-sql"
+    }
+  ],
+  "capacity": 180,
+  "date": "2025-03-13",
+  "deadline": "2025-08-17",
+  "default_limit": 180,
+  "free_minutes": 15,
+  "in_plan": true,
+  "is_extended": false,
+  "is_future": true,
+  "is_past": false,
+  "is_today": false,
+  "missed": [],
+  "next_up": [],
+  "optional_assignment_stats": {
+    "solved": 0,
+    "total": 1
+  },
+  "optional_assignments": [
+    {
+      "gfg_url": "https://www.geeksforgeeks.org/java/exceptions-in-java/",
+      "questions": [
+        {
+          "category": "DSA",
+          "companies": [
+            "Meta",
+            "Netflix"
+          ],
+          "company_scores": {},
+          "difficulty": "Medium",
+          "evidence": "Community interview report",
+          "expected": null,
+          "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+          "hint": "Check the next multiply-and-add against the limit before updating the accumulator.",
+          "key": "parse-int",
+          "origin": "report",
+          "pick": "asked",
+          "premium": false,
+          "primary": false,
+          "prompt": "Parse the leading decimal number after optional whitespace and a sign. Return zero if no digits appear and clamp overflow to the signed 32-bit limits.",
+          "recency": {},
+          "site": "Hello Interview",
+          "solution": "",
+          "solved": false,
+          "tags": [],
+          "title": "Parse a signed integer",
+          "topic": "Arrays & Hashing",
+          "topic_slug": "arrays-hashing",
+          "topics": [
+            "arrays-hashing",
+            "java-exceptions-strings",
+            "bits-math"
+          ],
+          "track": "dsa",
+          "url": "https://www.hellointerview.com/community/questions/string-integer-atoi/cm5eh7nrh04n8838o7rsq3465"
+        }
+      ],
+      "topic_name": "Exceptions, Strings & Modern Java",
+      "topic_slug": "java-exceptions-strings"
+    }
+  ],
+  "optional_label": "Java & Spring Boot",
+  "optional_lessons": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 45,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "learn",
+      "kind_label": "Learn",
+      "links": [
+        {
+          "site": "Official documentation",
+          "title": "Records · dev.java",
+          "url": "https://dev.java/learn/records/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": true,
+      "pinned": false,
+      "planned_date": "2025-03-13",
+      "priority": 3,
+      "priority_label": "Medium",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-13",
+      "status": "pending",
+      "title": "Records, enums, sealed classes and pattern matching (Java 17/21)",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/java/exceptions-in-java/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Exceptions, Strings & Modern Java",
+        "slug": "java-exceptions-strings",
+        "videos": [
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Checked vs. Unchecked Exceptions in Java Tutorial - What's The Difference?",
+            "url": "https://www.youtube.com/watch?v=bCPClyGsVhc"
+          },
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Java Strings are Immutable - Here's What That Actually Means",
+            "url": "https://www.youtube.com/watch?v=Bj9Mx_Lx3q4"
+          },
+          {
+            "channel": "Coding with John",
+            "site": "YouTube",
+            "title": "Records In Java - Full Tutorial - The Best New Java Feature You're Not Using",
+            "url": "https://www.youtube.com/watch?v=gJ9DYC-jswo"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5E8C61",
+        "description": "Core Java, concurrency, JVM, Spring Boot and backend development.",
+        "icon": "coffee",
+        "name": "Java & Spring Boot",
+        "short_name": "Java",
+        "slug": "java"
+      }
+    }
+  ],
+  "optional_reason": "Java & Spring Boot lessons that match this plan day",
+  "optional_stack": "java",
+  "plan_start": "2025-02-17",
+  "scheduled_minutes": 165,
+  "snapshot": null,
+  "tasks": [
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "Solve: Decode String (Medium); Asteroid Collision (Medium); Car Fleet (Medium)",
+      "estimated_minutes": 90,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Decode String",
+          "url": "https://leetcode.com/problems/decode-string/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Asteroid Collision",
+          "url": "https://leetcode.com/problems/asteroid-collision/"
+        },
+        {
+          "difficulty": "Medium",
+          "site": "LeetCode",
+          "title": "Car Fleet",
+          "url": "https://leetcode.com/problems/car-fleet/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-12",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 1,
+      "scheduled_date": "2025-03-13",
+      "status": "pending",
+      "title": "Stack & Monotonic Stack · Core set II",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+        "id": "<id>",
+        "month": 1,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "videos": [
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L1. Introduction to Stack and Queue | Implementation using Data Structures",
+            "url": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L5. Next Greater Element | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=e7XQLtOQM3I"
+          },
+          {
+            "channel": "take U forward",
+            "site": "YouTube",
+            "title": "L12. Largest Rectangle in Histogram | Stack and Queue Playlist",
+            "url": "https://www.youtube.com/watch?v=Bzat9vgD0fs"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#C2693E",
+        "description": "Pattern-wise data structures & algorithms with curated LeetCode sets.",
+        "icon": "braces",
+        "name": "DSA & Problem Solving",
+        "short_name": "DSA",
+        "slug": "dsa"
+      }
+    },
+    {
+      "actual_minutes": null,
+      "assessment_week": null,
+      "completed_at": null,
+      "completed_on": null,
+      "description": "",
+      "estimated_minutes": 75,
+      "id": "<id>",
+      "is_custom": false,
+      "is_revision": false,
+      "kind": "practice",
+      "kind_label": "Practice",
+      "links": [
+        {
+          "site": "LeetCode",
+          "title": "LeetCode SQL 50",
+          "url": "https://leetcode.com/studyplan/top-sql-50/"
+        }
+      ],
+      "missed_count": 0,
+      "not_before": null,
+      "notes": "",
+      "optional": false,
+      "pinned": false,
+      "planned_date": "2025-03-13",
+      "priority": 2,
+      "priority_label": "High",
+      "reschedule_count": 0,
+      "scheduled_date": "2025-03-13",
+      "status": "pending",
+      "title": "Practice: LeetCode SQL 50 (problems 11-30)",
+      "topic": {
+        "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+        "id": "<id>",
+        "month": 1,
+        "name": "DBMS: Joins & Advanced SQL",
+        "slug": "dbms-advanced-sql",
+        "videos": [
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Lec-43: Introduction to Joins and its types | Need of Joins with example | DBMS",
+            "url": "https://www.youtube.com/watch?v=zYH-e6tUYbw"
+          },
+          {
+            "channel": "Gate Smashers",
+            "site": "YouTube",
+            "title": "Nested Query vs JOIN in SQL",
+            "url": "https://www.youtube.com/watch?v=am-uqbQxczo"
+          },
+          {
+            "channel": "techTFQ",
+            "site": "YouTube",
+            "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK, LEAD/LAG | SQL Queries Tutorial",
+            "url": "https://www.youtube.com/watch?v=Ww71knvhQ-s"
+          }
+        ],
+        "week": 4
+      },
+      "track": {
+        "color": "#5A7BA6",
+        "description": "OOPS, DBMS, Operating Systems and Computer Networks.",
+        "icon": "cpu",
+        "name": "CS Fundamentals",
+        "short_name": "CS Core",
+        "slug": "core"
+      }
+    }
+  ],
+  "today": "2025-03-10",
+  "used_minutes": 0,
+  "week": 4,
+  "week_strip": [
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 75,
+      "completed_count": 1,
+      "completed_planned": 60,
+      "date": "2025-03-10",
+      "is_extended": false,
+      "is_future": false,
+      "is_today": true,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 105,
+      "scheduled_count": 2,
+      "weekday": "Mon"
+    },
+    {
+      "by_track": {
+        "core": 60,
+        "dsa": 60,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-11",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 3,
+      "weekday": "Tue"
+    },
+    {
+      "by_track": {
+        "dsa": 90,
+        "python": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-12",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Wed"
+    },
+    {
+      "by_track": {
+        "core": 75,
+        "dsa": 90
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-13",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 165,
+      "scheduled": 165,
+      "scheduled_count": 2,
+      "weekday": "Thu"
+    },
+    {
+      "by_track": {
+        "dsa": 135,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-14",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Fri"
+    },
+    {
+      "by_track": {
+        "core": 45,
+        "dsa": 90,
+        "python": 45
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-15",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sat"
+    },
+    {
+      "by_track": {
+        "dsa": 75,
+        "weekly": 105
+      },
+      "capacity": 180,
+      "completed": 0,
+      "completed_count": 0,
+      "completed_planned": 0,
+      "date": "2025-03-16",
+      "is_extended": false,
+      "is_future": true,
+      "is_today": false,
+      "missed": 0,
+      "missed_count": 0,
+      "planned": 180,
+      "scheduled": 180,
+      "scheduled_count": 3,
+      "weekday": "Sun"
+    }
+  ],
+  "week_theme": "Stacks, advanced SQL & Python exceptions",
+  "weekday": "Thu"
+}
