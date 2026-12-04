@@ -385,10 +385,10 @@ your plan and use your saved AI key. To serve other people, use multi-user mode 
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python manage.py test planner   # 105 backend tests (no network, no API key)
+cd backend && .venv/bin/python manage.py test planner   # 132 backend tests (no network, no API key)
 DATABASE_URL=postgresql://user@127.0.0.1:5432/db .venv/bin/python manage.py test planner   # same suite on Postgres
 PREPTRACK_BROWSER_TESTS=1 .venv/bin/python manage.py test planner.tests.test_tutor_browser   # PrepTrack AI in Chrome
-cd .. && ./e2e/run-e2e.sh                                # 24-step browser test in your Chrome
+cd .. && ./e2e/run-e2e.sh                                # 26-step browser test in your Chrome
 backend/.venv/bin/python e2e/check_leetcode.py           # verifies curriculum LeetCode links are free
 ./e2e/check-links.sh                                     # HTTP status of every other link
 ```
@@ -397,6 +397,14 @@ Tests use throwaway databases, a fake FreeLLMAPI router on `127.0.0.1` and a sma
 question set (`e2e/fixtures/`), so your real data, keys and dataset are never touched.
 Browser tests drive your installed Google Chrome and save screenshots to
 `frontend/e2e/screenshots/`.
+
+Two guards keep the database bill down. `planner/tests/test_snapshots.py` pins every read
+endpoint's JSON (committed under `planner/tests/snapshots/`, regenerate deliberately with
+`PREPTRACK_UPDATE_SNAPSHOTS=1`), caps the SQL statements per endpoint and checks that heavy
+columns (task notes and links, topic text, saved solutions) are fetched only for the rows a
+page shows; `PREPTRACK_PRINT_QUERIES=1` prints statements and bytes returned per endpoint.
+The browser test counts `/api/` requests per flow and fails when a page or action starts
+fetching more than it needs.
 
 ## Project layout
 
