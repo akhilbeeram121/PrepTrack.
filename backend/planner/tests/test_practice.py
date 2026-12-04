@@ -163,6 +163,9 @@ class PracticeTests(ScopedTestCase):
         data = self.bank("status=solved")
         self.assertEqual({i["key"] for i in data["items"]}, {"lc-two-sum", "pair-sum"})
         self.assertEqual(data["stats"]["solved"], 2)
+        # The page shows each saved solution; unsolved items carry an empty one.
+        self.assertEqual({i["solution"] for i in data["items"]}, {"Hash map of complements, O(n)."})
+        self.assertEqual({i["solution"] for i in self.bank("status=unsolved")["items"]}, {""})
         self.assertNotIn("lc-two-sum", [i["key"] for i in self.bank("status=unsolved&origin=tagged&page_size=100")["items"]])
         self.assertEqual(self.patch("/api/practice/lc-no-such-problem/", {"solved": True}).status_code, 404)
         self.assertEqual(self.patch("/api/practice/lc-two-sum/", {}).status_code, 400)

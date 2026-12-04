@@ -439,9 +439,14 @@ def _kind(kind: str) -> str:
     return OPTIONAL if kind == OPTIONAL else MAIN
 
 
-def _quiz_summaries(settings: PlanSettings, today: date, kind: str) -> tuple[list[dict], list[float]]:
+def _quiz_summaries(settings: PlanSettings, today: date, kind: str) -> tuple[list[dict], list[float], list[AssessmentAttempt]]:
+    attempts = list(
+        AssessmentAttempt.objects.filter(assessment__kind=kind).select_related("assessment")
+        .only("id", "assessment", "score_percent", "submitted_at", "topic_breakdown", "weak_topic_ids", "assessment__week")
+        .order_by("-submitted_at")
+    )
     attempts_by_week: dict[int, list[AssessmentAttempt]] = defaultdict(list)
-    for attempt in AssessmentAttempt.objects.filter(assessment__kind=kind).select_related("assessment").order_by("-submitted_at"):
+    for attempt in attempts:
         attempts_by_week[attempt.assessment.week].append(attempt)
     generated = {a.week: a for a in Assessment.objects.filter(kind=kind)}
     topics_by_week: dict[int, list[dict]] = defaultdict(list)
@@ -477,11 +482,11 @@ def _quiz_summaries(settings: PlanSettings, today: date, kind: str) -> tuple[lis
                 "interview_set": interview_sets[week],
             }
         )
-    return items, [i["best_score"] for i in items if i["best_score"] is not None]
+    return items, [i["best_score"] for i in items if i["best_score"] is not None], attempts
 
 
-def _quiz_stats(scored: list[float], kind: str) -> dict:
-    accuracy = assessments.topic_accuracy(kind)
+def _quiz_stats(scored: list[float], kind: str, attempts: list[AssessmentAttempt]) -> dict:
+    accuracy = assessments.topic_accuracy(kind, attempts=attempts)
     names = dict(Topic.objects.filter(id__in=list(accuracy)).values_list("id", "name"))
     weak_topics = sorted(
         (
@@ -502,8 +507,8 @@ def _quiz_stats(scored: list[float], kind: str) -> dict:
 @api_view(["GET"])
 def assessment_list(request):
     settings, today = _context()
-    items, scored = _quiz_summaries(settings, today, MAIN)
-    optional_items, optional_scored = _quiz_summaries(settings, today, OPTIONAL)
+    items, scored, attempts = _quiz_summaries(settings, today, MAIN)
+    optional_items, optional_scored, optional_attempts = _quiz_summaries(settings, today, OPTIONAL)
     for item, optional in zip(items, optional_items, strict=True):
         item["optional"] = optional
     return Response(
@@ -513,8 +518,8 @@ def assessment_list(request):
             "stack": settings.stack,
             "optional_stack": settings.optional_stack,
             "items": items,
-            "stats": _quiz_stats(scored, MAIN),
-            "optional_stats": _quiz_stats(optional_scored, OPTIONAL),
+            "stats": _quiz_stats(scored, MAIN, attempts),
+            "optional_stats": _quiz_stats(optional_scored, OPTIONAL, optional_attempts),
         }
     )
 

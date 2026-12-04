@@ -1,0 +1,2065 @@
+{
+  "applied": {
+    "category": "",
+    "topic": ""
+  },
+  "dataset": {
+    "command": "backend/.venv/bin/python backend/manage.py import_question_dataset",
+    "imported_at": "2026-11-30T10:00:00+05:30",
+    "installed": true,
+    "premium_checked": true,
+    "problems": 13,
+    "source_name": "liquidslr/leetcode-company-wise-problems",
+    "source_url": "https://github.com/liquidslr/leetcode-company-wise-problems"
+  },
+  "facets": {
+    "categories": [
+      {
+        "count": 45,
+        "name": "DSA"
+      },
+      {
+        "count": 13,
+        "name": "Fundamentals"
+      },
+      {
+        "count": 1,
+        "name": "Python & Django"
+      },
+      {
+        "count": 5,
+        "name": "System design"
+      },
+      {
+        "count": 2,
+        "name": "AI"
+      },
+      {
+        "count": 1,
+        "name": "Interview prep"
+      }
+    ],
+    "companies": [
+      {
+        "count": 42,
+        "name": "Amazon"
+      },
+      {
+        "count": 9,
+        "name": "Apple"
+      },
+      {
+        "count": 16,
+        "name": "Google"
+      },
+      {
+        "count": 12,
+        "name": "Meta"
+      },
+      {
+        "count": 8,
+        "name": "Netflix"
+      }
+    ],
+    "difficulties": [
+      {
+        "count": 12,
+        "name": "Easy"
+      },
+      {
+        "count": 43,
+        "name": "Medium"
+      },
+      {
+        "count": 12,
+        "name": "Hard"
+      }
+    ],
+    "topics": [
+      {
+        "category": "DSA",
+        "count": 16,
+        "name": "Arrays & Hashing",
+        "slug": "arrays-hashing",
+        "week": 1
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Python Fundamentals & Objects",
+        "slug": "python-basics",
+        "week": 1
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OOPS: Four Pillars",
+        "slug": "oops-pillars",
+        "week": 1
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Kickoff: Goals & Setup",
+        "slug": "kickoff",
+        "week": 1
+      },
+      {
+        "category": "DSA",
+        "count": 4,
+        "name": "Two Pointers & Prefix Sums",
+        "slug": "two-pointers-prefix",
+        "week": 2
+      },
+      {
+        "category": "Python & Django",
+        "count": 3,
+        "name": "Python Collections",
+        "slug": "python-collections",
+        "week": 2
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OOPS: SOLID & Object Relationships",
+        "slug": "oops-solid",
+        "week": 2
+      },
+      {
+        "category": "DSA",
+        "count": 4,
+        "name": "Sliding Window",
+        "slug": "sliding-window",
+        "week": 3
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Iterators, Generators & Type Hints",
+        "slug": "python-iteration",
+        "week": 3
+      },
+      {
+        "category": "Fundamentals",
+        "count": 5,
+        "name": "DBMS: Relational Model & SQL",
+        "slug": "dbms-sql-basics",
+        "week": 3
+      },
+      {
+        "category": "DSA",
+        "count": 6,
+        "name": "Stack & Monotonic Stack",
+        "slug": "stack-monotonic",
+        "week": 4
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Python Exceptions & Context Managers",
+        "slug": "python-errors",
+        "week": 4
+      },
+      {
+        "category": "Fundamentals",
+        "count": 5,
+        "name": "DBMS: Joins & Advanced SQL",
+        "slug": "dbms-advanced-sql",
+        "week": 4
+      },
+      {
+        "category": "DSA",
+        "count": 4,
+        "name": "Binary Search",
+        "slug": "binary-search",
+        "week": 5
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "DBMS: Normalization & Indexing",
+        "slug": "dbms-normalization-indexing",
+        "week": 5
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Python Threads & Synchronization",
+        "slug": "python-concurrency",
+        "week": 5
+      },
+      {
+        "category": "DSA",
+        "count": 5,
+        "name": "Linked List & Fast/Slow Pointers",
+        "slug": "linked-list",
+        "week": 6
+      },
+      {
+        "category": "Fundamentals",
+        "count": 2,
+        "name": "DBMS: Transactions & Concurrency Control",
+        "slug": "dbms-transactions",
+        "week": 6
+      },
+      {
+        "category": "Python & Django",
+        "count": 1,
+        "name": "Async Python & Executors",
+        "slug": "python-async",
+        "week": 6
+      },
+      {
+        "category": "DSA",
+        "count": 3,
+        "name": "Recursion & Backtracking",
+        "slug": "backtracking",
+        "week": 7
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "DBMS: NoSQL, Replication & Sharding",
+        "slug": "dbms-nosql-scaling",
+        "week": 7
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Python Memory & Profiling",
+        "slug": "python-runtime",
+        "week": 7
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Resume v1 & Online Presence",
+        "slug": "resume-presence",
+        "week": 7
+      },
+      {
+        "category": "DSA",
+        "count": 5,
+        "name": "Heaps & Priority Queues",
+        "slug": "heaps",
+        "week": 8
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OS: Processes, Threads & CPU Scheduling",
+        "slug": "os-processes-scheduling",
+        "week": 8
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Python Interview Revision",
+        "slug": "python-revision",
+        "week": 8
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Binary Trees",
+        "slug": "binary-trees",
+        "week": 9
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OS: Synchronization & Deadlocks",
+        "slug": "os-synchronization",
+        "week": 9
+      },
+      {
+        "category": "Python & Django",
+        "count": 2,
+        "name": "Django Requests, Views & URLs",
+        "slug": "django-core",
+        "week": 9
+      },
+      {
+        "category": "DSA",
+        "count": 3,
+        "name": "BST & Tries",
+        "slug": "bst-tries",
+        "week": 10
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OS: Memory Management & Virtual Memory",
+        "slug": "os-memory",
+        "week": 10
+      },
+      {
+        "category": "Python & Django",
+        "count": 1,
+        "name": "Django REST APIs & Serializers",
+        "slug": "django-rest",
+        "week": 10
+      },
+      {
+        "category": "DSA",
+        "count": 3,
+        "name": "Graphs I: BFS, DFS & Topological Sort",
+        "slug": "graphs-traversal",
+        "week": 11
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "OS: File Systems, I/O & Linux",
+        "slug": "os-filesystems-linux",
+        "week": 11
+      },
+      {
+        "category": "Python & Django",
+        "count": 3,
+        "name": "Django Models, QuerySets & Transactions",
+        "slug": "django-orm",
+        "week": 11
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Graphs II: Union-Find, Dijkstra & MST",
+        "slug": "graphs-advanced-1",
+        "week": 12
+      },
+      {
+        "category": "Fundamentals",
+        "count": 2,
+        "name": "CN: OSI, TCP/IP & Transport Layer",
+        "slug": "cn-tcp-ip",
+        "week": 12
+      },
+      {
+        "category": "Python & Django",
+        "count": 1,
+        "name": "Django Validation & Permissions",
+        "slug": "django-auth",
+        "week": 12
+      },
+      {
+        "category": "DSA",
+        "count": 5,
+        "name": "Intervals & Greedy",
+        "slug": "intervals-greedy",
+        "week": 13
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "CN: HTTP, DNS & TLS",
+        "slug": "cn-application-layer",
+        "week": 13
+      },
+      {
+        "category": "Python & Django",
+        "count": 1,
+        "name": "Testing Django Applications",
+        "slug": "django-testing",
+        "week": 13
+      },
+      {
+        "category": "DSA",
+        "count": 3,
+        "name": "Dynamic Programming I: 1-D",
+        "slug": "dp-1d",
+        "week": 14
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "Design Patterns: Creational",
+        "slug": "patterns-creational",
+        "week": 14
+      },
+      {
+        "category": "Python & Django",
+        "count": 3,
+        "name": "Django Project: Interview Tracker",
+        "slug": "django-project",
+        "week": 14
+      },
+      {
+        "category": "DSA",
+        "count": 4,
+        "name": "Dynamic Programming II: 2-D & Knapsack",
+        "slug": "dp-2d",
+        "week": 15
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "Design Patterns: Structural",
+        "slug": "patterns-structural",
+        "week": 15
+      },
+      {
+        "category": "Fundamentals",
+        "count": 1,
+        "name": "CN: Networking for System Design",
+        "slug": "cn-system-design",
+        "week": 15
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Behavioral Foundations: STAR Story Bank",
+        "slug": "behavioral-star",
+        "week": 15
+      },
+      {
+        "category": "DSA",
+        "count": 4,
+        "name": "Dynamic Programming III: Hard DP",
+        "slug": "dp-advanced",
+        "week": 16
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "Design Patterns: Behavioral",
+        "slug": "patterns-behavioral",
+        "week": 16
+      },
+      {
+        "category": "Python & Django",
+        "count": 1,
+        "name": "Python & Django Interview Revision",
+        "slug": "django-revision",
+        "week": 16
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Bit Manipulation & Math",
+        "slug": "bits-math",
+        "week": 17
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "LLD Fundamentals & Parking Lot",
+        "slug": "lld-fundamentals",
+        "week": 17
+      },
+      {
+        "category": "Python & Django",
+        "count": 3,
+        "name": "Django Service Boundaries",
+        "slug": "django-services",
+        "week": 17
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Advanced Graph Algorithms",
+        "slug": "graphs-advanced-2",
+        "week": 18
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "LLD Case Studies",
+        "slug": "lld-case-studies",
+        "week": 18
+      },
+      {
+        "category": "System design",
+        "count": 4,
+        "name": "LLD: Caches, Rate Limiters & Thread-safety",
+        "slug": "lld-concurrency",
+        "week": 18
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Advanced Data Structures",
+        "slug": "advanced-ds",
+        "week": 19
+      },
+      {
+        "category": "System design",
+        "count": 4,
+        "name": "HLD Fundamentals: Scalability & Caching",
+        "slug": "hld-fundamentals",
+        "week": 19
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "ML & Deep Learning Essentials",
+        "slug": "ml-foundations",
+        "week": 19
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "Mixed Practice: Blind 75 Sweep",
+        "slug": "mixed-blind75",
+        "week": 20
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "HLD: Databases at Scale",
+        "slug": "hld-databases",
+        "week": 20
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "Transformers, Tokens & Embeddings",
+        "slug": "transformers-llms",
+        "week": 20
+      },
+      {
+        "category": "DSA",
+        "count": 2,
+        "name": "Mixed Practice: Company-tagged Sets",
+        "slug": "mixed-company",
+        "week": 21
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "HLD: Messaging, Microservices & Rate Limiting",
+        "slug": "hld-messaging",
+        "week": 21
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "LLM APIs & Prompt Engineering",
+        "slug": "prompt-engineering",
+        "week": 21
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "Hard Problems & Timed Practice",
+        "slug": "hard-timed",
+        "week": 22
+      },
+      {
+        "category": "System design",
+        "count": 1,
+        "name": "HLD Case Studies I",
+        "slug": "hld-case-studies-1",
+        "week": 22
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "RAG: Retrieval-Augmented Generation",
+        "slug": "rag",
+        "week": 22
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "DSA Mock Rounds",
+        "slug": "dsa-mock-rounds",
+        "week": 23
+      },
+      {
+        "category": "System design",
+        "count": 2,
+        "name": "HLD Case Studies II",
+        "slug": "hld-case-studies-2",
+        "week": 23
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "Advanced RAG & Evaluation",
+        "slug": "rag-advanced",
+        "week": 23
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Behavioral Interview Mastery",
+        "slug": "behavioral-mastery",
+        "week": 23
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "DSA Revision Sprint",
+        "slug": "dsa-revision-sprint",
+        "week": 24
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "AI Agents: Tool Calling, ReAct & Memory",
+        "slug": "ai-agents",
+        "week": 24
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Mock Interviews: DSA, LLD & HLD",
+        "slug": "mock-interviews",
+        "week": 24
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "Final DSA Mocks",
+        "slug": "dsa-final-mocks",
+        "week": 25
+      },
+      {
+        "category": "AI",
+        "count": 1,
+        "name": "Multi-Agent Systems, MCP & Production AI",
+        "slug": "multi-agent-mcp",
+        "week": 25
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Company-wise Preparation",
+        "slug": "company-prep",
+        "week": 25
+      },
+      {
+        "category": "DSA",
+        "count": 1,
+        "name": "Final DSA Revision",
+        "slug": "dsa-final-revision",
+        "week": 26
+      },
+      {
+        "category": "Interview prep",
+        "count": 1,
+        "name": "Final Revision & Mock Marathon",
+        "slug": "final-revision",
+        "week": 26
+      }
+    ]
+  },
+  "groups": {
+    "Amazon": 42,
+    "Apple": 9,
+    "Google": 16,
+    "Meta": 12,
+    "Netflix": 8
+  },
+  "items": [
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google",
+        "Meta"
+      ],
+      "company_scores": {
+        "Amazon": 49.0,
+        "Google": 29.0,
+        "Meta": 4.0
+      },
+      "difficulty": "Easy",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 49.0,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-two-sum",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "30d",
+        "Google": "3m",
+        "Meta": "older"
+      },
+      "score": 49.0,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "title": "Two Sum",
+      "topic": "Arrays & Hashing",
+      "topic_slug": "arrays-hashing",
+      "topics": [
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/two-sum/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {
+        "Amazon": 44.5,
+        "Google": 6.0
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 44.5,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-number-of-islands",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "30d",
+        "Google": "older"
+      },
+      "score": 44.5,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Matrix"
+      ],
+      "title": "Number of Islands",
+      "topic": "Graphs II: Union-Find, Dijkstra & MST",
+      "topic_slug": "graphs-advanced-1",
+      "topics": [
+        "graphs-advanced-1",
+        "graphs-traversal",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/number-of-islands/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Netflix"
+      ],
+      "company_scores": {
+        "Amazon": 42.0,
+        "Netflix": 9.0
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 42.0,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/detect-loop-in-a-linked-list/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-lru-cache",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "30d",
+        "Netflix": "3m"
+      },
+      "score": 42.0,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Design",
+        "Doubly-Linked List"
+      ],
+      "title": "LRU Cache",
+      "topic": "Linked List & Fast/Slow Pointers",
+      "topic_slug": "linked-list",
+      "topics": [
+        "linked-list",
+        "lld-concurrency",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/lru-cache/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Netflix"
+      ],
+      "company_scores": {
+        "Amazon": 39.5,
+        "Netflix": 2.0
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 39.5,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-longest-substring-without-repeating-characters",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "30d",
+        "Netflix": "older"
+      },
+      "score": 39.5,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "title": "Longest Substring Without Repeating Characters",
+      "topic": "Sliding Window",
+      "topic_slug": "sliding-window",
+      "topics": [
+        "sliding-window",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Meta"
+      ],
+      "company_scores": {
+        "Amazon": 34.5,
+        "Meta": 19.5
+      },
+      "difficulty": "Easy",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 34.5,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-valid-parentheses",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "30d",
+        "Meta": "3m"
+      },
+      "score": 34.5,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "String",
+        "Stack"
+      ],
+      "title": "Valid Parentheses",
+      "topic": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic",
+      "topics": [
+        "stack-monotonic",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/valid-parentheses/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Apple"
+      ],
+      "company_scores": {
+        "Amazon": 23.5,
+        "Apple": 3.0
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 23.5,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/merging-intervals/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-group-anagrams",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "3m",
+        "Apple": "older"
+      },
+      "score": 23.5,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Sorting"
+      ],
+      "title": "Group Anagrams",
+      "topic": "Intervals & Greedy",
+      "topic_slug": "intervals-greedy",
+      "topics": [
+        "intervals-greedy",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/group-anagrams/"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon",
+        "Apple"
+      ],
+      "company_scores": {
+        "Amazon": 17.5,
+        "Apple": 2.0
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 17.5,
+      "gfg_url": "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-department-highest-salary",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "3m",
+        "Apple": "older"
+      },
+      "score": 17.5,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Database"
+      ],
+      "title": "Department Highest Salary",
+      "topic": "DBMS: Joins & Advanced SQL",
+      "topic_slug": "dbms-advanced-sql",
+      "topics": [
+        "dbms-advanced-sql"
+      ],
+      "track": "core",
+      "url": "https://leetcode.com/problems/department-highest-salary/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Apple"
+      ],
+      "company_scores": {
+        "Amazon": 11.0,
+        "Apple": 7.5
+      },
+      "difficulty": "Medium",
+      "evidence": "Company-tagged problem (community dataset)",
+      "expected": 11.0,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "group": "Amazon",
+      "hint": null,
+      "key": "lc-min-stack",
+      "origin": "tagged",
+      "premium": false,
+      "prompt": null,
+      "recency": {
+        "Amazon": "6m",
+        "Apple": "3m"
+      },
+      "score": 11.0,
+      "site": "LeetCode",
+      "solution": "",
+      "solved": false,
+      "tags": [
+        "Stack",
+        "Design"
+      ],
+      "title": "Min Stack",
+      "topic": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic",
+      "topics": [
+        "stack-monotonic",
+        "lld-concurrency"
+      ],
+      "track": "dsa",
+      "url": "https://leetcode.com/problems/min-stack/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "group": "Amazon",
+      "hint": "On each close inspect the most recent unmatched opening.",
+      "key": "balanced-brackets",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Decide whether all opening delimiters are closed by the correct partner in the correct order. Include an unexpected closing token.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Check bracket nesting",
+      "topic": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic",
+      "topics": [
+        "stack-monotonic",
+        "python-errors"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/detect-loop-in-a-linked-list/",
+      "group": "Amazon",
+      "hint": "Compare a one-step walker and a two-step walker.",
+      "key": "cycle",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Determine whether next pointers in a singly linked list form a loop without allocating memory proportional to its length.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Detect a cycle without a visited set",
+      "topic": "Linked List & Fast/Slow Pointers",
+      "topic_slug": "linked-list",
+      "topics": [
+        "linked-list",
+        "python-runtime"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/python/python-oops-concepts/",
+      "group": "Amazon",
+      "hint": "Compare the public contract to the concrete method selected at runtime.",
+      "key": "abstraction",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Use a small object model to explain abstraction and polymorphism. Demonstrate replacing an implementation without changing its caller.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Explain abstraction and polymorphism",
+      "topic": "OOPS: Four Pillars",
+      "topic_slug": "oops-pillars",
+      "topics": [
+        "oops-pillars",
+        "oops-solid",
+        "python-basics"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-2019-sde-de-se/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/binary-search/",
+      "group": "Amazon",
+      "hint": "Track a feasible answer as you shrink the interval.",
+      "key": "floor",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Locate the greatest element not exceeding x. Explain what your function returns when x is smaller than every element.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Floor in a sorted array",
+      "topic": "Binary Search",
+      "topic_slug": "binary-search",
+      "topics": [
+        "binary-search"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-288-on-campus/"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+      "group": "Amazon",
+      "hint": "Group by month and product, not by the review ID.",
+      "key": "product-rating",
+      "origin": "report",
+      "premium": false,
+      "prompt": "From timestamped product reviews calculate each product’s mean rating by month, rounded to two decimal places.",
+      "recency": {},
+      "score": null,
+      "site": "DataLemur",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Monthly product ratings",
+      "topic": "DBMS: Relational Model & SQL",
+      "topic_slug": "dbms-sql-basics",
+      "topics": [
+        "dbms-sql-basics",
+        "django-orm"
+      ],
+      "track": "core",
+      "url": "https://datalemur.com/questions/sql-avg-review-ratings"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+      "group": "Amazon",
+      "hint": "Check the complement before adding the current value to a set.",
+      "key": "pair-sum",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Given unsorted integers and a target, decide whether two distinct positions sum to the target. What happens with [4, 4] and target 8?",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Pair with a target sum",
+      "topic": "Arrays & Hashing",
+      "topic_slug": "arrays-hashing",
+      "topics": [
+        "arrays-hashing",
+        "python-collections",
+        "python-basics",
+        "mixed-blind75"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/key-pair5616/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/",
+      "group": "Amazon",
+      "hint": "Start with address spaces, then compare coordination and failure isolation.",
+      "key": "process-v-thread",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Compare the isolation and shared state of processes and threads. Give a workload suited to each and explain how workers communicate.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Processes or threads?",
+      "topic": "OS: Processes, Threads & CPU Scheduling",
+      "topic_slug": "os-processes-scheduling",
+      "topics": [
+        "os-processes-scheduling",
+        "python-concurrency",
+        "python-async"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-sde-1-14/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Easy",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/detect-loop-in-a-linked-list/",
+      "group": "Amazon",
+      "hint": "Save the next pointer before overwriting the current link.",
+      "key": "reverse-list",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Reverse all links in place and return the new head. Include the empty and singleton cases.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Reverse a singly linked list",
+      "topic": "Linked List & Fast/Slow Pointers",
+      "topic_slug": "linked-list",
+      "topics": [
+        "linked-list",
+        "dsa-final-revision"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/reverse-a-linked-list/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/trie-insert-and-search/",
+      "group": "Amazon",
+      "hint": "A terminal flag is independent of whether a node has children.",
+      "key": "trie",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Implement insert and exact word lookup in a trie. Explain how you distinguish an entire word from a prefix.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Build a prefix tree",
+      "topic": "BST & Tries",
+      "topic_slug": "bst-tries",
+      "topics": [
+        "bst-tries"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/trie-insert-and-search0651/1"
+    },
+    {
+      "category": "Interview prep",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/blogs/star-interview-method/",
+      "group": "Amazon",
+      "hint": "Use a real example; distinguish your own decisions from the team’s work.",
+      "key": "ambiguous-goal",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Describe a time a requirement was ambiguous. How did you decide what to build, and what was the result?",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Clarify a vague requirement",
+      "topic": "Behavioral Foundations: STAR Story Bank",
+      "topic_slug": "behavioral-star",
+      "topics": [
+        "behavioral-star",
+        "behavioral-mastery",
+        "kickoff",
+        "company-prep"
+      ],
+      "track": "interview",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-sde-1-14/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/",
+      "group": "Amazon",
+      "hint": "Place the denomination loop outside the increasing subtotal loop.",
+      "key": "coin-ways",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Count unordered combinations of available denominations that total the requested sum; each coin type is unlimited.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Count change combinations",
+      "topic": "Dynamic Programming II: 2-D & Knapsack",
+      "topic_slug": "dp-2d",
+      "topics": [
+        "dp-2d",
+        "dp-1d"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/coin-change2448/1"
+    },
+    {
+      "category": "System design",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/system-design/creational-design-pattern/",
+      "group": "Amazon",
+      "hint": "Draw the dependencies before and after using the pattern.",
+      "key": "patterns-used",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Pick a pattern from a project you know. What problem justified it, and when would a simpler approach have been preferable?",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Defend a design pattern you used",
+      "topic": "Design Patterns: Creational",
+      "topic_slug": "patterns-creational",
+      "topics": [
+        "patterns-creational",
+        "patterns-structural",
+        "patterns-behavioral",
+        "lld-fundamentals"
+      ],
+      "track": "design",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/binary-tree-data-structure/",
+      "group": "Amazon",
+      "hint": "Return height to the caller and update the best two-branch path during a post-order visit.",
+      "key": "tree-diameter",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Find the maximum edge distance between any two nodes. The path need not pass through the root.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Diameter of a binary tree",
+      "topic": "Binary Trees",
+      "topic_slug": "binary-trees",
+      "topics": [
+        "binary-trees",
+        "dp-advanced"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/diameter-of-binary-tree/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/operating-systems/introduction-of-deadlock-in-operating-system/",
+      "group": "Amazon",
+      "hint": "Trace two workers acquiring locks in opposite orders, then impose a global ordering.",
+      "key": "deadlock",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Describe the conditions under which two workers can wait forever for resources. Give a small example and remove one necessary condition.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Explain and prevent deadlock",
+      "topic": "OS: Synchronization & Deadlocks",
+      "topic_slug": "os-synchronization",
+      "topics": [
+        "os-synchronization",
+        "python-concurrency",
+        "dbms-transactions"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-sde-1-14/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/",
+      "group": "Amazon",
+      "hint": "When compressing states to one dimension, justify why capacities are visited in reverse.",
+      "key": "knapsack",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Choose items with maximum total value without exceeding the weight limit. Each item can be chosen only once.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Fill a bounded bag",
+      "topic": "Dynamic Programming II: 2-D & Knapsack",
+      "topic_slug": "dp-2d",
+      "topics": [
+        "dp-2d",
+        "dp-advanced"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/trie-insert-and-search/",
+      "group": "Amazon",
+      "hint": "Consider the right subtree and the nearest larger ancestor separately.",
+      "key": "bst-successor",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Return the node immediately after a given key in sorted traversal order, or indicate that it is the last one.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Find the next BST key",
+      "topic": "BST & Tries",
+      "topic_slug": "bst-tries",
+      "topics": [
+        "bst-tries",
+        "binary-trees"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/inorder-successor-in-bst/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/",
+      "group": "Amazon",
+      "hint": "List the boundary crossed at each step and where caching can avoid work.",
+      "key": "browser-journey",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Trace a browser request from entering a domain to receiving the page. Include name resolution, transport setup and application processing.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "From URL to response",
+      "topic": "CN: HTTP, DNS & TLS",
+      "topic_slug": "cn-application-layer",
+      "topics": [
+        "cn-application-layer",
+        "cn-tcp-ip",
+        "django-core"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-288-on-campus/"
+    },
+    {
+      "category": "Python & Django",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/python/how-to-add-unit-testing-to-django-project/",
+      "group": "Amazon",
+      "hint": "Illustrate each check with one concrete change rather than a list of tools.",
+      "key": "code-review",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Walk through the code review process you use on a team. Explain how you check behavior, tests and maintainability.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "How do you review a change?",
+      "topic": "Testing Django Applications",
+      "topic_slug": "django-testing",
+      "topics": [
+        "django-testing",
+        "python-revision",
+        "mock-interviews"
+      ],
+      "track": "python",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-431-sde2/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/hashing-data-structure/",
+      "group": "Amazon",
+      "hint": "Start expanding only at values whose predecessor is absent.",
+      "key": "consecutive",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Find the maximum length of a consecutive integer sequence. Input order is arbitrary and duplicates are possible.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Longest consecutive set",
+      "topic": "Arrays & Hashing",
+      "topic_slug": "arrays-hashing",
+      "topics": [
+        "arrays-hashing",
+        "mixed-company"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/longest-consecutive-subsequence2449/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+      "group": "Amazon",
+      "hint": "Store last-seen positions and never move the left boundary backwards.",
+      "key": "unique-substring",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Find the longest stretch of distinct characters in one pass. Trace your boundaries on 'abba'.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Longest substring without repeats",
+      "topic": "Sliding Window",
+      "topic_slug": "sliding-window",
+      "topics": [
+        "sliding-window",
+        "python-collections"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/longest-distinct-characters-in-string5848/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/two-pointers-technique/",
+      "group": "Amazon",
+      "hint": "If two prefix sums match, what is the sum between them? Keep the earliest index.",
+      "key": "zero-sum",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Return the length of the longest contiguous run with sum zero. Values may be negative.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Longest zero-sum interval",
+      "topic": "Two Pointers & Prefix Sums",
+      "topic_slug": "two-pointers-prefix",
+      "topics": [
+        "two-pointers-prefix",
+        "arrays-hashing"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+      "group": "Amazon",
+      "hint": "Discard indices outside the window and discard candidates dominated by a newer value.",
+      "key": "window-max",
+      "origin": "report",
+      "premium": false,
+      "prompt": "For each contiguous block of k elements emit its maximum, in input order. Aim to avoid rescanning each block.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Maximum in every fixed-size window",
+      "topic": "Sliding Window",
+      "topic_slug": "sliding-window",
+      "topics": [
+        "sliding-window",
+        "stack-monotonic"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-288-on-campus/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/",
+      "group": "Amazon",
+      "hint": "Sort edges and skip those that would join vertices already in the same component.",
+      "key": "connect-cheaply",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Find the least total edge weight needed to connect every vertex of an undirected connected graph.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Minimum-cost spanning connections",
+      "topic": "Graphs II: Union-Find, Dijkstra & MST",
+      "topic_slug": "graphs-advanced-1",
+      "topics": [
+        "graphs-advanced-1",
+        "graphs-advanced-2",
+        "intervals-greedy"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/",
+      "group": "Amazon",
+      "hint": "Distinguish a request from a completed trip before choosing cardinalities.",
+      "key": "schema",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Sketch a schema for ride requests, drivers and trips. Identify keys, relationships and the queries that should drive the indexes.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Model a ride-hailing database",
+      "topic": "DBMS: Relational Model & SQL",
+      "topic_slug": "dbms-sql-basics",
+      "topics": [
+        "dbms-sql-basics",
+        "lld-case-studies",
+        "django-project"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-2019-sde-de-se/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/introduction-to-monotonic-stack-2/",
+      "group": "Amazon",
+      "hint": "Maintain the unresolved indices in decreasing order of value.",
+      "key": "next-larger",
+      "origin": "report",
+      "premium": false,
+      "prompt": "For each element return the first strictly greater value to its right, or -1 if none exists.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Next larger value",
+      "topic": "Stack & Monotonic Stack",
+      "topic_slug": "stack-monotonic",
+      "topics": [
+        "stack-monotonic"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1"
+    },
+    {
+      "category": "Fundamentals",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Candidate report",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dbms/introduction-of-database-normalization/",
+      "group": "Amazon",
+      "hint": "State candidate keys first; show which update anomalies disappear.",
+      "key": "normalize",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Given two related tables with redundant attributes, identify their functional dependencies and decompose the design into third normal form.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Normalize a relational design",
+      "topic": "DBMS: Normalization & Indexing",
+      "topic_slug": "dbms-normalization-indexing",
+      "topics": [
+        "dbms-normalization-indexing",
+        "dbms-sql-basics",
+        "django-orm"
+      ],
+      "track": "core",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-2019-sde-de-se/"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/",
+      "group": "Amazon",
+      "hint": "Repeatedly release vertices whose unsatisfied prerequisite count is zero.",
+      "key": "course-order",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Produce a legal ordering of all vertices of a directed acyclic graph. Explain how to recognize invalid cyclic input.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Order tasks with dependencies",
+      "topic": "Graphs I: BFS, DFS & Topological Sort",
+      "topic_slug": "graphs-traversal",
+      "topics": [
+        "graphs-traversal",
+        "graphs-advanced-2"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/topological-sort/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/binary-search/",
+      "group": "Amazon",
+      "hint": "After comparing the endpoints and midpoint, one half is still sorted.",
+      "key": "rotated-search",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Locate a key in a rotated increasing array of distinct numbers in logarithmic time. Return -1 if absent.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Search a rotated sorted sequence",
+      "topic": "Binary Search",
+      "topic_slug": "binary-search",
+      "topics": [
+        "binary-search",
+        "dsa-mock-rounds"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/search-in-a-rotated-array4618/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/heap-data-structure/",
+      "group": "Amazon",
+      "hint": "A bounded heap keeps only candidates that could reach the result.",
+      "key": "top-k",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Given an unordered sequence, return its k largest elements in descending order without sorting everything. Compare the options when k is small.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Select the k largest values",
+      "topic": "Heaps & Priority Queues",
+      "topic_slug": "heaps",
+      "topics": [
+        "heaps",
+        "arrays-hashing",
+        "python-revision"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/k-largest-elements4206/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Medium",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/heap-data-structure/",
+      "group": "Amazon",
+      "hint": "Which extreme of the best k values needs to be visible?",
+      "key": "kth-stream",
+      "origin": "report",
+      "premium": false,
+      "prompt": "After each arriving number, emit the current k-th largest value. Define the output until k values exist.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Track a stream’s k-th largest value",
+      "topic": "Heaps & Priority Queues",
+      "topic_slug": "heaps",
+      "topics": [
+        "heaps",
+        "advanced-ds",
+        "python-iteration"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/kth-largest-element-in-a-stream2220/1"
+    },
+    {
+      "category": "System design",
+      "companies": [
+        "Amazon",
+        "Google"
+      ],
+      "company_scores": {},
+      "difficulty": "Hard",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/lru-cache-implementation/",
+      "group": "Amazon",
+      "hint": "Separate the lookup index from the structure that maintains recency.",
+      "key": "lru",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Support reads and writes in average constant time. At capacity, evict the item least recently accessed.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Build an LRU cache",
+      "topic": "LLD: Caches, Rate Limiters & Thread-safety",
+      "topic_slug": "lld-concurrency",
+      "topics": [
+        "lld-concurrency",
+        "linked-list",
+        "python-collections",
+        "hld-fundamentals",
+        "advanced-ds"
+      ],
+      "track": "design",
+      "url": "https://www.geeksforgeeks.org/problems/lru-cache/1"
+    },
+    {
+      "category": "DSA",
+      "companies": [
+        "Amazon"
+      ],
+      "company_scores": {},
+      "difficulty": "Hard",
+      "evidence": "Publisher company tag",
+      "expected": null,
+      "gfg_url": "https://www.geeksforgeeks.org/dsa/backtracking-algorithms/",
+      "group": "Amazon",
+      "hint": "Track occupied columns and the sum and difference of the two coordinates.",
+      "key": "queens",
+      "origin": "report",
+      "premium": false,
+      "prompt": "Enumerate all ways to place one queen in each row of an n-by-n board without an attacking pair.",
+      "recency": {},
+      "score": null,
+      "site": "GeeksforGeeks",
+      "solution": "",
+      "solved": false,
+      "tags": [],
+      "title": "Place nonattacking queens",
+      "topic": "Recursion & Backtracking",
+      "topic_slug": "backtracking",
+      "topics": [
+        "backtracking",
+        "hard-timed"
+      ],
+      "track": "dsa",
+      "url": "https://www.geeksforgeeks.org/problems/n-queen-problem0315/1"
+    }
+  ],
+  "page": 1,
+  "page_size": 40,
+  "pages": 3,
+  "questions": 67,
+  "recency_labels": {
+    "30d": "Asked in the last 30 days",
+    "3m": "Asked in the last 3 months",
+    "6m": "Asked in the last 6 months",
+    "older": "Asked more than 6 months ago"
+  },
+  "stats": {
+    "reports": 54,
+    "solved": 0,
+    "tagged": 13,
+    "total": 67
+  },
+  "total": 87
+}

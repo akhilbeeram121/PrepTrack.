@@ -44,6 +44,7 @@ ENDPOINTS = {
     "roadmap": "/api/roadmap/",
     "assessments": "/api/assessments/",
     "assessment-1": "/api/assessments/1/",
+    "practice": "/api/practice/",
 }
 
 # Maximum SQL statements per endpoint (steady state: the daily sync already ran today).
@@ -57,14 +58,17 @@ BUDGETS: dict[str, int] = {
     "progress": 10,
     "schedule": 8,
     "roadmap": 11,
-    "assessments": 14,
+    "assessments": 12,
     "assessment-1": 10,
+    "practice": 5,
 }
 
 # Heavy columns that must not appear in an endpoint's SQL, except in at most ``allowed``
 # queries (the ones that build full task dicts for the few rows a page lists).
 TASK_TEXT = [("planner_task", "description"), ("planner_task", "links"), ("planner_task", "notes")]
 TOPIC_TEXT = [("planner_topic", "summary"), ("planner_topic", "resources"), ("planner_topic", "practice_links")]
+SOLUTION = [("planner_practicerecord", "solution")]
+ANSWERS = [("planner_assessmentattempt", "answers"), ("planner_assessmentattempt", "question_ids")]
 FORBIDDEN_COLUMNS: dict[str, list[dict]] = {
     "dashboard": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1}],
     "progress": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 1}],
@@ -75,9 +79,12 @@ FORBIDDEN_COLUMNS: dict[str, list[dict]] = {
     "day-today": [{"columns": TASK_TEXT, "allowed": 3}, {"columns": TOPIC_TEXT, "allowed": 0}],
     "day-past": [{"columns": TASK_TEXT, "allowed": 3}, {"columns": TOPIC_TEXT, "allowed": 0}],
     "day-future": [{"columns": TASK_TEXT, "allowed": 2}, {"columns": TOPIC_TEXT, "allowed": 0}],
-    "assessments": [{"columns": TASK_TEXT + TOPIC_TEXT, "allowed": 0}],
+    # The assessments list needs each week's solved count, never the saved solution text or quiz answers.
+    "assessments": [{"columns": TASK_TEXT + TOPIC_TEXT + SOLUTION + ANSWERS, "allowed": 0}],
     # A quiz page lists its revision tasks and the covered topics' mock links.
     "assessment-1": [{"columns": TASK_TEXT, "allowed": 1}, {"columns": TOPIC_TEXT[:2], "allowed": 0}],
+    # The question bank fetches solution text for the page it shows, not for every record.
+    "practice": [{"columns": SOLUTION, "allowed": 1}],
 }
 
 VOLATILE_KEYS = {"id", "attempt_id", "csrf_token", "created_at", "completed_at", "submitted_at", "generated_at"}

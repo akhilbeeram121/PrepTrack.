@@ -19,10 +19,16 @@ MAIN = "main"
 OPTIONAL = "optional"
 
 
-def _records(plan, keys=None) -> dict:
+def _records(plan, keys=None, *, with_solution: bool = True) -> dict:
+    """The learner's solved flags (and saved solutions) per question key.
+
+    Solutions can be long, so filters and summaries that only need the solved flag pass
+    ``with_solution=False`` and the bank fetches the text for the page it shows."""
     qs = PracticeRecord.objects.filter(plan=plan)
     if keys is not None:
         qs = qs.filter(question_key__in=keys)
+    if not with_solution:
+        return {key: {"solved": solved} for key, solved in qs.values_list("question_key", "solved")}
     return {key: {"solved": solved, "solution": text} for key, solved, text in qs.values_list("question_key", "solved", "solution")}
 
 
@@ -33,7 +39,11 @@ def bank(plan: PlanSettings, params: dict) -> dict:
         params["topic"] = stack_slug(canonical_slug(params["topic"]), plan.stack)
     if params.get("category") == TRACK_LABELS[plan.optional_stack]:
         params["category"] = TRACK_LABELS[plan.stack]
-    result = catalog.query(_records(plan), stack=plan.stack, **params)
+    result = catalog.query(_records(plan, with_solution=False), stack=plan.stack, **params)
+    # Solution text only for the page shown (the solved flags above covered filtering and sorting).
+    shown = _records(plan, [item["key"] for item in result["items"]])
+    for item in result["items"]:
+        item["solution"] = shown.get(item["key"], BLANK)["solution"]
     return {**result, "applied": {"topic": params.get("topic", ""), "category": params.get("category", "")}}
 
 
@@ -129,7 +139,7 @@ def week_set(plan: PlanSettings, week: int, kind: str = MAIN) -> dict:
 
 
 def week_summaries(plan: PlanSettings, kind: str = MAIN) -> dict[int, dict]:
-    records = _records(plan)
+    records = _records(plan, with_solution=False)
     summary = {}
     for week in range(1, PLAN_WEEKS + 1):
         keys = [item["key"] for _, _, items in _picks(plan, week, kind) for _, item in items]
