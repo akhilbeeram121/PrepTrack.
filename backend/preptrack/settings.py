@@ -298,7 +298,8 @@ RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "").strip()
 # PrepTrack AI need a plan (₹77/month or ₹399/year); the dashboard, roadmap and Settings stay
 # open. The lock itself only applies once the three RAZORPAY_* keys above are set, so learners
 # can actually pay; until then the plans are shown but can't be bought and nothing is locked.
-PREPTRACK_PAYMENTS: str | None = None
+PREPTRACK_PAYMENTS: "2026-12-08"
+#str | None = None
 
 if PREPTRACK_PAYMENTS not in (None, False, ""):
     try:
