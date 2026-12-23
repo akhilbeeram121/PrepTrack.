@@ -1,5 +1,6 @@
 """Opt-in production-bundle browser test; never uses or rebuilds the running planner."""
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -22,11 +23,12 @@ class TutorBrowserTests(StaticLiveServerTestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.frontend = settings.PROJECT_ROOT / "frontend"
+        cls.frontend = Path(os.environ.get("PREPTRACK_FRONTEND_DIR") or settings.PROJECT_ROOT / "frontend")
         build = tempfile.TemporaryDirectory(prefix=".tutor-test-", dir=cls.frontend)
         cls.addClassCleanup(build.cleanup)
         dist = Path(build.name)
-        subprocess.run(["npm", "run", "build", "--", "--outDir", str(dist)], cwd=cls.frontend, check=True, timeout=120)
+        npm = shutil.which("npm") or "npm"
+        subprocess.run([npm, "run", "build", "--", "--outDir", str(dist)], cwd=cls.frontend, check=True, timeout=120)
         config = override_settings(FRONTEND_DIST=dist, STATICFILES_DIRS=[dist])
         config.enable()
         cls.addClassCleanup(config.disable)
@@ -47,7 +49,8 @@ class TutorBrowserTests(StaticLiveServerTestCase):
         with freellmapi_fixture() as (calls, url), patch.object(tutor_online, "_request", return_value={"items": [
             {"question_id": 123, "title": "Example community question", "owner": {"display_name": "Example author"}},
         ]}) as online, patch.object(tutor, "_provider_request", side_effect=provider_request):
-            subprocess.run(["node", "e2e/tutor.mjs"], cwd=self.frontend, env={**os.environ, "BASE_URL": self.live_server_url, "FREELLMAPI_URL": url},
+            node = shutil.which("node") or "node"
+            subprocess.run([node, "e2e/tutor.mjs"], cwd=self.frontend, env={**os.environ, "BASE_URL": self.live_server_url, "FREELLMAPI_URL": url},
                            check=True, timeout=180)
         chats = [c["body"]["messages"] for c in calls if c["path"] == "/v1/chat/completions"]
         self.assertGreaterEqual(len(chats), 2)

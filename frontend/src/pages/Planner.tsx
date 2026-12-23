@@ -1,3 +1,31 @@
+import {useEffect, useRef, useState as useFoldState, type ReactNode} from "react";
+function Fold({label,summary,revealKey=0,children}:{label:string;summary:string;revealKey?:number;children:ReactNode}){
+ const [mode,setMode]=useFoldState<"closed"|"hover"|"pinned">("closed");
+ const timer=useRef<number>(0);
+ const trigger=useRef<HTMLButtonElement>(null);
+ const lastReveal=useRef(0);
+ useEffect(()=>{
+  if(revealKey && revealKey!==lastReveal.current){
+   lastReveal.current=revealKey;
+   setMode("pinned");
+  }
+ },[revealKey]);
+ const expanded=mode!=="closed";
+ return <section onPointerEnter={e=>{
+   clearTimeout(timer.current);
+   if(e.pointerType==="mouse" && matchMedia("(hover:hover)").matches && !expanded)setMode("hover");
+ }} onPointerLeave={e=>{
+   const el=e.currentTarget;
+   timer.current=window.setTimeout(()=>{if(!el.matches(":focus-within"))setMode(m=>m==="hover"?"closed":m)},220)
+ }} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)&&!e.currentTarget.matches(":hover"))setMode(m=>m==="hover"?"closed":m)}}
+ onKeyDown={e=>{if(e.key==="Escape" && !e.defaultPrevented){setMode("closed");trigger.current?.focus()}}}>
+  <button ref={trigger} className="flex w-full items-center justify-between rounded-2xl bg-white px-5 py-3 text-left ring-1 ring-sand-200 hover:ring-accent" aria-expanded={expanded} onClick={e=>setMode(mode==="pinned" || (expanded && !e.detail)?"closed":"pinned")}>
+   <span className="text-sm font-semibold">{label}<span className="mt-1 block text-xs font-normal text-ink-600">{summary}</span></span><span aria-hidden>{expanded?"−":"+"}</span>
+  </button>
+  <div hidden={!expanded} className="pt-2">{children}</div>
+ </section>
+}
+
 import clsx from "clsx";
 import { motion } from "framer-motion";
 import {
@@ -101,7 +129,7 @@ export default function Planner() {
                 Today
               </Button>
             )}
-            <Button variant="primary" aria-label="Add task" icon={<Plus className="size-4" />} onClick={() => actions.openAddTask(day.is_past ? today : day.date)}>
+            <Button className="lg:hidden" variant="primary" aria-label="Add task" icon={<Plus className="size-4" />} onClick={() => actions.openAddTask(day.is_past ? today : day.date)}>
               <span className="hidden sm:inline">Add task</span>
             </Button>
           </>
@@ -143,7 +171,18 @@ export default function Planner() {
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="space-y-5 lg:col-span-8">
           <FadeIn delay={0.04}>
-            <Card className="p-5 sm:p-6">
+            <Fold
+              key={day.date}
+              revealKey={
+                actions.lastAdded &&
+                (actions.lastAdded.date === day.date || day.tasks.some((t) => t.id === actions.lastAdded!.id))
+                  ? actions.lastAdded.seq
+                  : 0
+              }
+              label={day.is_past ? "What you did" : day.is_today ? "Today’s tasks" : "Planned tasks"}
+              summary={`${completed.length}/${day.tasks.length} done · ${fmtMinutes(day.scheduled_minutes)} remaining`}
+            >
+<Card className="p-5 sm:p-6">
               <CardHeader
                 title={day.is_past ? "What you did" : day.is_today ? "Today's tasks" : "Planned tasks"}
                 subtitle={
@@ -185,11 +224,13 @@ export default function Planner() {
                 </motion.div>
               )}
             </Card>
+            </Fold>
           </FadeIn>
 
           {day.assignments.length > 0 && (
             <FadeIn delay={0.05}>
-              <Card className="p-5 sm:p-6" data-testid="daily-assignment">
+              <Fold key={day.date} label={"Daily FAANG assignment"} summary={`${day.assignment_stats.solved}/${day.assignment_stats.total} solved · outside budget`}>
+<Card className="p-5 sm:p-6" data-testid="daily-assignment">
                 <CardHeader
                   title="Daily FAANG assignment"
                   subtitle={`${day.assignment_review ? "Review day: questions from this week's topics" : "Previously asked and highly expected questions for this day's topics"} · extra practice, outside your ${fmtMinutes(day.default_limit)} budget`}
@@ -207,12 +248,14 @@ export default function Planner() {
                   Browse all previously asked questions
                 </ButtonLink>
               </Card>
+            </Fold>
             </FadeIn>
           )}
 
           {day.optional_lessons.length > 0 && (
             <FadeIn delay={0.055}>
-              <Card className="border border-dashed border-sand-300 p-5 sm:p-6" data-testid="optional-track">
+              <Fold key={day.date} label={`Optional · ${day.optional_label}`} summary={`${day.optional_lessons.filter(t=>t.status==="completed").length}/${day.optional_lessons.length} lessons · ${day.optional_assignment_stats.solved}/${day.optional_assignment_stats.total} solved`}>
+<Card className="border border-dashed border-sand-300 p-5 sm:p-6" data-testid="optional-track">
                 <CardHeader
                   title={`Optional · ${day.optional_label}`}
                   subtitle={`${day.optional_reason}. Do them any day; they never count toward your budget or progress.`}
@@ -223,11 +266,11 @@ export default function Planner() {
                     </Badge>
                   }
                 />
-                <div className="-mx-2 mt-3 space-y-0.5">
+                <details className="mt-3"><summary className="py-3 text-sm font-medium">Lessons · {day.optional_lessons.length}</summary>
                   {day.optional_lessons.map((task) => (
                     <TaskItem key={task.id} task={task} today={today} variant="today" />
                   ))}
-                </div>
+                </details>
                 {day.optional_assignments.length > 0 && (
                   <div className="mt-5" data-testid="optional-assignment">
                     <div className="mb-2 flex items-center justify-between gap-2">
@@ -240,6 +283,7 @@ export default function Planner() {
                   </div>
                 )}
               </Card>
+            </Fold>
             </FadeIn>
           )}
 
@@ -281,7 +325,8 @@ export default function Planner() {
 
         <div className="space-y-5 lg:col-span-4">
           <FadeIn delay={0.08}>
-            <Card className="p-5 sm:p-6">
+            <Fold key={day.date} label={day.is_past?"Day summary":"Study budget"} summary={`${fmtMinutes(day.used_minutes)} done · ${fmtMinutes(day.scheduled_minutes)} planned · ${fmtMinutes(day.capacity)} limit`}>
+<Card className="p-5 sm:p-6">
               <CardHeader
                 title={day.is_past ? "Day summary" : "Study budget"}
                 subtitle={
@@ -329,11 +374,18 @@ export default function Planner() {
                 </>
               )}
             </Card>
+            </Fold>
           </FadeIn>
 
           {day.is_today && day.next_up.length > 0 && (
             <FadeIn delay={0.1}>
-              <Card className="p-5 sm:p-6">
+              <Fold
+                key={day.date}
+                revealKey={actions.lastAdded && day.next_up.some((t) => t.id === actions.lastAdded!.id) ? actions.lastAdded.seq : 0}
+                label={"Next up"}
+                summary={`${day.next_up.length} upcoming tasks`}
+              >
+<Card className="p-5 sm:p-6">
                 <CardHeader title="Next up" subtitle="Finish early? Pull these into today." icon={<CalendarClock className="size-4" />} />
                 <div className="-mx-2 mt-3 space-y-0.5">
                   {day.next_up.map((task) => (
@@ -341,11 +393,13 @@ export default function Planner() {
                   ))}
                 </div>
               </Card>
+            </Fold>
             </FadeIn>
           )}
 
           <FadeIn delay={0.12}>
-            <Card className="p-5 sm:p-6">
+            <Fold key={day.date} label={"How your schedule adapts"} summary={`Daily limits, missed work and deadlines`}>
+<Card className="p-5 sm:p-6">
               <CardHeader title="How your schedule adapts" icon={<Info className="size-4" />} />
               <ul className="mt-3 space-y-2.5 text-[12.5px] leading-relaxed text-ink-600">
                 <li>• No day goes over <span className="font-medium text-ink-900">{fmtMinutes(day.default_limit)}</span> unless you extend today yourself.</li>
@@ -357,6 +411,7 @@ export default function Planner() {
                 Open smart schedule
               </ButtonLink>
             </Card>
+            </Fold>
           </FadeIn>
         </div>
       </div>

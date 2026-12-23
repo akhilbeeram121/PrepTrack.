@@ -5,9 +5,7 @@ import {
   CalendarRange,
   CreditCard,
   Crown,
-  Database,
   KeyRound,
-  HardDrive,
   Lock,
   LogOut,
   MessageSquareText,
@@ -17,12 +15,8 @@ import {
   Settings as SettingsIcon,
   ShieldAlert,
   ShieldQuestion,
-  ShieldCheck,
-  Sparkles,
-  Timer,
   User,
   UserRound,
-  Wallet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
@@ -439,57 +433,6 @@ export default function SettingsPage() {
             </Card>
           </FadeIn>
           <FadeIn delay={0.08}>
-            <Card className="p-5 sm:p-6">
-              <CardHeader title="Privacy & cost" icon={<ShieldCheck className="size-4" />} />
-              <ul className="mt-4 space-y-3 text-[13px] text-ink-600">
-                <li className="flex gap-3">
-                  <Wallet className="mt-0.5 size-4 shrink-0 text-sage" />
-                  <span>
-                    <span className="font-medium text-ink-900">Free to study.</span> Open-source stack. PrepTrack AI answers through FreeLLMAPI (free, one unified key)
-                    or your own Gemini, Groq or OpenRouter (free tiers), OpenAI or Claude key.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <HardDrive className="mt-0.5 size-4 shrink-0 text-slate" />
-                  {hosted ? (
-                    <span>
-                      <span className="font-medium text-ink-900">Private to your account.</span> Your plan, progress and notes are stored in PrepTrack's Postgres
-                      database, and every request is checked against your sign-in.
-                    </span>
-                  ) : (
-                    <span>
-                      <span className="font-medium text-ink-900">Stored only on this computer</span> in a SQLite file (<code className="rounded bg-sand-100 px-1 text-[12px]">backend/db.sqlite3</code>). Copy it to back up.
-                    </span>
-                  )}
-                </li>
-                <li className="flex gap-3">
-                  <Database className="mt-0.5 size-4 shrink-0 text-plum" />
-                  <span>
-                    {!hosted && (
-                      <>
-                        <span className="font-medium text-ink-900">Local-only server</span> on 127.0.0.1, so other devices on your network can't reach it.{" "}
-                      </>
-                    )}
-                    Saved AI keys are encrypted in the database and never sent back to the browser.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <Sparkles className="mt-0.5 size-4 shrink-0 text-accent" />
-                  <span>
-                    <span className="font-medium text-ink-900">Quizzes come from a built-in question bank.</span> The interview question bank's company tags are
-                    downloaded from a public GitHub dataset.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <Timer className="mt-0.5 size-4 shrink-0 text-amber" />
-                  <span>
-                    <span className="font-medium text-ink-900">Daily limit {fmtMinutes(data.daily_limit_minutes)}</span> · <Badge>{data.is_demo ? "Demo plan" : "Your plan"}</Badge>
-                  </span>
-                </li>
-              </ul>
-            </Card>
-          </FadeIn>
-          <FadeIn delay={0.1}>
             <FeedbackCard />
           </FadeIn>
         </div>

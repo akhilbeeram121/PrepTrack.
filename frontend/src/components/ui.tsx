@@ -77,13 +77,13 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-end md:justify-between">
+    <div className="mb-3 flex flex-col gap-2 sm:mb-6 sm:gap-4 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
         {eyebrow && <div className="label-caps mb-2 flex items-center gap-2">{eyebrow}</div>}
-        <h1 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.02em] text-ink-900 sm:text-[38px]">
+        <h1 className="font-display text-[23px] leading-[1.1] font-medium tracking-[-0.02em] text-ink-900 sm:text-[38px]">
           {title}
         </h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-ink-600">{subtitle}</p>}
+        {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-snug sm:mt-2 sm:text-[14.5px] sm:leading-relaxed text-ink-600">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

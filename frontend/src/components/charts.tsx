@@ -10,11 +10,6 @@ import {
   ComposedChart,
   Legend,
   Line,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -24,7 +19,7 @@ import {
 
 import { fmtDate, fmtMinutes } from "../lib/format";
 import { useTheme } from "../lib/theme";
-import type { BurnPoint, DaySeries, HeatCell, MonthStat, Track, TrackProgress, WeekStat, WeekdayStat } from "../lib/types";
+import type { BurnPoint, DaySeries, HeatCell, MonthStat, Track, WeekStat, WeekdayStat } from "../lib/types";
 import { WEEKLY_COLOR } from "./TrackIcon";
 
 // SVG chart colors for each theme (matching the CSS tokens in index.css).
@@ -241,26 +236,6 @@ export function BurndownChart({ points, deadline, height = 260 }: { points: Burn
   );
 }
 
-export function TrackRadar({ tracks, height = 280 }: { tracks: TrackProgress[]; height?: number }) {
-  const c = useChartColors();
-  const data = tracks.map((t) => ({ ...t, label: t.short_name }));
-  const max = Math.max(10, ...tracks.map((t) => Math.max(t.percent, t.expected_percent)));
-  const domainMax = Math.min(100, Math.ceil((max * 1.15) / 5) * 5);
-  return (
-    <ResponsiveContainer width="100%" height={height}>
-      <RadarChart data={data} outerRadius="72%">
-        <PolarGrid stroke={c.sand} />
-        <PolarAngleAxis dataKey="label" tick={{ fill: c.label, fontSize: 11.5, fontWeight: 500 }} />
-        <PolarRadiusAxis domain={[0, domainMax]} tick={false} axisLine={false} />
-        <Tooltip content={<ChartTooltip formatValue={(v) => `${v.toFixed(1)}%`} />} />
-        <Radar dataKey="expected_percent" name="Expected by today" stroke={c.sand} fill={c.sand} fillOpacity={0.35} strokeWidth={1.5} />
-        <Radar dataKey="percent" name="Completed" stroke={c.accent} fill={c.accent} fillOpacity={0.22} strokeWidth={2.5} />
-        <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-      </RadarChart>
-    </ResponsiveContainer>
-  );
-}
-
 export function WeekdayChart({ rows, height = 220 }: { rows: WeekdayStat[]; height?: number }) {
   const c = useChartColors();
   const data = rows.map((r) => ({ ...r, value: r.adherence_percent ?? 0 }));
@@ -304,9 +279,14 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
         const day = addDays(gridStart, c * 7 + r);
         col.push(byDate.get(format(day, "yyyy-MM-dd")) ?? null);
       }
-      const monthDay = addDays(gridStart, c * 7);
+      // Label the month containing the last plan day in each column.
+      const sunday = addDays(gridStart, c * 7 + 6);
+      const monthDay = sunday > last ? last : sunday;
       if (monthDay.getMonth() !== lastMonth) {
-        labels.push({ index: c, label: format(addDays(monthDay, 6), "MMM") });
+        if (c + 2 < totalCols || c === 0) {
+          if (c && c < 3) labels.pop();
+          labels.push({ index: c, label: format(monthDay, "MMM") });
+        }
         lastMonth = monthDay.getMonth();
       }
       cols.push(col);
@@ -319,8 +299,8 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
   return (
     <div>
       <div className="overflow-x-auto pb-1 no-scrollbar">
-        <div className="min-w-full" style={{ minWidth: 28 + count * 14, maxWidth: 28 + count * 30 }}>
-          <div className="mb-1.5 grid gap-[4px]" style={grid}>
+        <div className="mx-auto w-full" style={{ minWidth: 28 + count * 8, maxWidth: 28 + count * 30 }}>
+          <div className="mb-1.5 grid gap-0.5 sm:gap-1" style={grid}>
             <span />
             {columns.map((_, c) => {
               const month = months.find((m) => m.index === c);
@@ -331,8 +311,8 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
               );
             })}
           </div>
-          <div className="grid gap-[4px]" style={grid}>
-            <div className="grid grid-rows-7 gap-[4px] text-[10px] text-ink-400">
+          <div className="grid gap-0.5 sm:gap-1" style={grid}>
+            <div className="grid grid-rows-7 gap-0.5 sm:gap-1 text-[10px] text-ink-500">
               {["Mon", "", "Wed", "", "Fri", "", "Sun"].map((d, i) => (
                 <span key={i} className="flex items-center">
                   {d}
@@ -340,7 +320,7 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
               ))}
             </div>
             {columns.map((col, c) => (
-              <div key={c} className="grid grid-rows-7 gap-[4px]">
+              <div key={c} className="grid grid-rows-7 gap-0.5 sm:gap-1 sm:aspect-[1/8]">
                 {col.map((cell, r) =>
                   cell ? (
                     <button
@@ -348,10 +328,12 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
                       type="button"
                       onMouseEnter={() => setHover(cell)}
                       onFocus={() => setHover(cell)}
+                      onClick={() => setHover(cell)}
+                      onBlur={() => setHover(null)}
                       onMouseLeave={() => setHover(null)}
                       aria-label={`${fmtDate(cell.date)}: ${fmtMinutes(cell.minutes)} studied`}
                       className={clsx(
-                        "aspect-square w-full cursor-default rounded-[5px] transition-transform hover:scale-115",
+                        "h-full min-h-3 w-full cursor-pointer rounded-[3px] sm:rounded-[5px] transition-transform hover:scale-115",
                         cell.level < 0 && "ring-1 ring-sand-200 ring-inset",
                         cell.missed_count > 0 && cell.level >= 0 && "ring-[1.5px] ring-brick/70 ring-inset",
                         cell.date === today && "outline-2 outline-offset-1 outline-ink-900",
@@ -377,7 +359,7 @@ export function Heatmap({ cells, today }: { cells: HeatCell[]; today: string }) 
                 : `${fmtMinutes(hover.minutes)} studied of ${fmtMinutes(hover.planned)} planned${hover.missed_count ? ` · ${hover.missed_count} missed` : ""}${hover.is_extended ? " · extended day" : ""}`}
             </span>
           ) : (
-            "Hover a day to see details."
+            "Select a day for details."
           )}
         </div>
         <div className="flex items-center gap-1.5">

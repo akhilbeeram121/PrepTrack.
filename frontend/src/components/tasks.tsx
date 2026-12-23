@@ -272,7 +272,7 @@ export function TaskItem({
       : { label: "Mark as done", icon: <CheckCircle2 className="size-4" />, onSelect: () => mutate.mutate({ task, action: "complete" }) },
   ];
   const menuItems = optional ? optionalItems : [
-    { label: "Details & notes", icon: <Info className="size-4" />, onSelect: () => actions.openTask(task.id) },
+    { label: task.is_custom ? "Edit task & notes" : "Details & notes", icon: <Info className="size-4" />, onSelect: () => actions.openTask(task.id) },
     ...(task.status === "pending"
       ? [
           ...(task.scheduled_date !== today ? [{ label: "Do it today", icon: <ArrowRight className="size-4" />, onSelect: () => actions.doToday(task) }] : []),

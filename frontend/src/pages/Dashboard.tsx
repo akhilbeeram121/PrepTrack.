@@ -1,3 +1,4 @@
+import { Disclosure } from "../components/Disclosure";
 import clsx from "clsx";
 import {
   AlertOctagon,
@@ -84,6 +85,7 @@ export default function Dashboard() {
   const { data, isLoading, error, refetch } = useDashboard();
   const actions = useTaskActions();
   const pullNext = usePullNext();
+  const [showBudget, setShowBudget] = useState(false);
   const [chart, setChart] = useState<"week" | "trend">("week");
 
   if (isLoading) return <PageSkeleton />;
@@ -109,30 +111,29 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-5 lg:space-y-6">
-      <StreakCalendar dashboard={data} />
+    <div className="space-y-3 lg:space-y-4">
 
       {/* Hero */}
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        <FadeIn className="lg:col-span-8">
-          <Card className="grain relative h-full overflow-hidden p-6 sm:p-7">
+      <div className="grid gap-3 lg:grid-cols-12 lg:gap-4">
+        <FadeIn className="lg:col-span-7 xl:col-span-8">
+          <Card className="grain relative h-full overflow-hidden p-4 sm:p-5">
             <div className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-accent-soft/70 blur-3xl" />
-            <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start xl:flex-row xl:items-center">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="ink">Week {plan.current_week} of {plan.total_weeks}</Badge>
                   <Badge tone="accent">Month {plan.current_month} · {plan.month_title}</Badge>
                 </div>
-                <p className="mt-4 text-[13.5px] text-ink-500 lg:hidden">
+                <p className="mt-2 text-xs text-ink-500 lg:hidden">
                   {greeting()}, {plan.display_name}
                 </p>
-                <h1 className="mt-1 font-display text-[28px] leading-[1.12] font-medium tracking-[-0.02em] text-ink-900 sm:text-[34px]">
+                <h1 className="mt-1 font-display text-[22px] leading-[1.12] font-medium tracking-[-0.02em] text-ink-900 sm:text-[28px]">
                   {plan.week_theme}
                 </h1>
-                <p className="mt-2 text-[13.5px] text-ink-600">
-                  Day {plan.day_number} of {plan.total_days} · <span className="font-medium text-ink-800">{plan.days_left} days</span> until your {fmtDate(plan.deadline, "MMM d, yyyy")} deadline
+                <p className="mt-2 text-xs text-ink-600">
+                  Day {plan.day_number}/{plan.total_days} · <span className="font-medium text-ink-800">{plan.days_left} days left</span> · {fmtDate(plan.deadline, "MMM d, yyyy")}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2.5">
+                <div className="mt-3 hidden flex-wrap gap-2 sm:flex">
                   <div className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 ring-1 ring-sand-200">
                     <Flame className="size-4 text-accent" />
                     <span className="text-[12.5px] text-ink-600">
@@ -153,8 +154,8 @@ export default function Dashboard() {
                   </div>
                 </div>
                 {data.week_topics.length > 0 && (
-                  <div className="mt-6">
-                    <div className="label-caps mb-2.5">This week's topics</div>
+                  <details className="mt-2">
+                    <summary className="py-2 text-xs font-semibold text-accent-strong">This week's topics · {data.week_topics.length}</summary>
                     <div className="grid gap-2 sm:grid-cols-2">
                       {data.week_topics.map((topic) => (
                         <Link
@@ -173,13 +174,20 @@ export default function Dashboard() {
                         </Link>
                       ))}
                     </div>
-                  </div>
+                  </details>
                 )}
               </div>
-              <div className="flex shrink-0 items-center gap-4 self-center">
-                <ProgressRing value={completion.percent} size={148} stroke={12}>
+              <div className="w-full sm:hidden lg:block xl:hidden">
+                <div className="mb-1.5 flex justify-between text-xs font-medium">
+                  <span>Overall prep · {completion.percent.toFixed(1)}%</span>
+                  <span>{study.streak_days} day streak</span>
+                </div>
+                <ProgressBar value={completion.percent} height={5} color="var(--color-accent)" />
+              </div>
+              <div className="hidden shrink-0 items-center gap-4 self-center sm:flex lg:hidden xl:flex">
+                <ProgressRing value={completion.percent} size={118} stroke={9}>
                   <div>
-                    <div className="font-display text-[32px] leading-none font-medium text-ink-900">
+                    <div className="font-display text-[26px] leading-none font-medium text-ink-900">
                       <AnimatedNumber value={completion.percent} decimals={1} suffix="%" />
                     </div>
                     <div className="mt-1 text-[11px] font-medium tracking-wide text-ink-500 uppercase">Overall prep</div>
@@ -190,17 +198,28 @@ export default function Dashboard() {
           </Card>
         </FadeIn>
 
-        <FadeIn delay={0.05} className="lg:col-span-4">
-          <Card className="flex h-full flex-col p-6">
+        <FadeIn delay={0.05} className="lg:col-span-5 xl:col-span-4">
+          <Card className="flex h-full flex-col p-3 sm:p-5">
+            <button className="flex min-h-11 items-center justify-between gap-2 text-left sm:hidden"
+              aria-expanded={showBudget} aria-controls="study-time" onClick={() => setShowBudget(!showBudget)}>
+              <span>
+                <span className="block text-sm font-semibold">Today's study time</span>
+                <span className="text-xs text-ink-600">{fmtMinutes(today.completed_minutes)} studied · {fmtMinutes(today.capacity)} {today.is_extended ? "extended limit" : "limit"}</span>
+              </span>
+              <span className="text-xs font-medium text-accent-strong">{plural(today.pending_tasks, "task")} left {showBudget ? "−" : "+"}</span>
+            </button>
+            <div id="study-time" className={showBudget ? "block" : "hidden sm:block"}>
+            <div className="hidden sm:block">
             <CardHeader
               title="Today's study time"
               subtitle={today.is_extended ? `Extended to ${fmtMinutes(today.capacity)} by you` : `Daily limit ${fmtMinutes(today.default_limit)}`}
               icon={<Clock className="size-4" />}
             />
-            <div className="mt-5 flex items-center gap-5">
-              <ProgressRing value={studyRing} size={104} stroke={10} color="var(--color-ink-900)">
+            </div>
+            <div className="mt-3 flex items-center gap-4">
+              <ProgressRing value={studyRing} size={80} stroke={10} color="var(--color-ink-900)">
                 <div>
-                  <div className="font-display text-[22px] leading-none font-medium">{fmtMinutes(today.completed_minutes, true)}</div>
+                  <div className="font-display text-[17px] leading-none font-medium">{fmtMinutes(today.completed_minutes, true)}</div>
                   <div className="mt-1 text-[10.5px] text-ink-500">studied</div>
                 </div>
               </ProgressRing>
@@ -213,13 +232,14 @@ export default function Dashboard() {
               </div>
             </div>
             <BudgetMeter
-              className="mt-5"
+              className="mt-3"
               capacity={today.capacity}
               used={today.completed_planned_minutes}
               scheduled={today.scheduled_minutes}
               defaultLimit={today.default_limit}
             />
-            <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+            </div>
+            <div className="mt-auto grid grid-cols-2 gap-2 pt-2 sm:pt-3">
               <Button variant="primary" icon={<Zap className="size-4" />} onClick={() => actions.openBudget("more")}>
                 Study more
               </Button>
@@ -231,9 +251,122 @@ export default function Dashboard() {
         </FadeIn>
       </div>
 
-      {/* KPIs */}
-      <FadeIn delay={0.08}>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid items-start gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="min-w-0 space-y-3">
+          <Card className="h-full p-3 sm:p-5">
+            <CardHeader
+              title="Today's plan"
+              subtitle={`${fmtDate(data.today, "EEEE, MMM d")} · ${fmtMinutes(today.completed_planned_minutes + today.scheduled_minutes)} planned`}
+              icon={<ListChecks className="size-4" />}
+              action={
+                <Link to="/planner" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent-strong hover:underline">
+                  Open <ArrowUpRight className="size-3.5" />
+                </Link>
+              }
+            />
+            <div className="-mx-2 mt-3 space-y-0.5">
+              {data.today_tasks.length === 0 && (
+                <EmptyState icon={<CalendarDays className="size-5" />} title="Nothing scheduled today" detail="Enjoy the rest or pull tomorrow's work into today." action={<Button onClick={pull}>Pull next tasks</Button>} />
+              )}
+              {data.today_tasks.filter(task => task.status !== "completed").map(task => (
+                <TaskItem key={task.id} task={task} today={data.today} compact />
+              ))}
+              {doneToday.length > 0 && (
+                <details className="mt-1 border-t border-sand-100">
+                  <summary className="px-2 py-3 text-xs font-medium text-ink-600">Completed today · {doneToday.length}</summary>
+                  {doneToday.map(task => <TaskItem key={task.id} task={task} today={data.today} compact />)}
+                </details>
+              )}
+            </div>
+            {allDone && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sage-soft/70 p-4 ring-1 ring-sage/15">
+                <p className="text-[13px] text-ink-800">
+                  <span className="font-semibold">Today's plan is done.</span> Want to work ahead?
+                </p>
+                <Button size="sm" variant="primary" loading={pullNext.isPending} onClick={pull}>
+                  Pull tomorrow's tasks
+                </Button>
+              </div>
+            )}
+          </Card>
+          <Disclosure title="Weekly report" detail={`Week ${plan.current_week}`}>
+            <Card className="h-full p-3 sm:p-5">
+            <CardHeader
+              className="max-sm:flex-col"
+              title={chart === "week" ? "Daily study time" : "Eight-week trend"}
+              subtitle={chart === "week" ? `Week ${plan.current_week}: planned vs studied minutes per day` : "Planned vs studied minutes, coverage and quiz scores"}
+              action={
+                <Segmented
+                  size="sm"
+                  value={chart}
+                  onChange={setChart}
+                  options={[
+                    { value: "week", label: "This week" },
+                    { value: "trend", label: "8 weeks" },
+                  ]}
+                />
+              }
+            />
+            <div className="mt-4">
+              {chart === "week" ? <DayBarsChart days={data.this_week} limit={plan.daily_limit} height={262} /> : <WeeklyTrendChart weeks={data.weekly_trend} height={262} />}
+            </div>
+          </Card>
+          </Disclosure>
+          <Disclosure title="Upcoming days" detail={plural(data.upcoming.length, "day")}>
+            <Card className="h-full p-3 sm:p-5">
+            <CardHeader title="Coming up" subtitle="Your next days, never above the daily limit" icon={<CalendarDays className="size-4" />} />
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {data.upcoming.map((day) => (
+                <Link
+                  key={day.date}
+                  to={`/planner/${day.date}`}
+                  className="group rounded-2xl bg-sand-50 p-3.5 ring-1 ring-sand-200 transition hover:bg-white hover:shadow-[var(--shadow-soft)]"
+                >
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-[13px] font-semibold text-ink-900">{fmtDate(day.date, "EEE")}</span>
+                    <span className="text-[11.5px] text-ink-500">{fmtDate(day.date, "MMM d")}</span>
+                  </div>
+                  <div className="mt-2.5 font-display text-[20px] leading-none font-medium tabular">{fmtMinutes(day.planned, true)}</div>
+                  <div className="mt-1 text-[11.5px] text-ink-500">{plural(day.scheduled_count, "task")}</div>
+                  <ProgressBar value={(day.planned / Math.max(day.capacity, 1)) * 100} color="var(--color-ink-800)" height={5} className="mt-2.5" />
+                </Link>
+              ))}
+            </div>
+          </Card>
+          </Disclosure>
+          <Disclosure title={`Week ${data.assessment.week} assessment`} detail={data.assessment.best_score === null ? "Quiz & mock tests" : `Best ${Math.round(data.assessment.best_score)}%`}>
+            <Card className="relative h-full overflow-hidden p-5 sm:p-6">
+            <div className="pointer-events-none absolute -right-10 -bottom-16 size-56 rounded-full bg-sage-soft blur-3xl" />
+            <CardHeader title={`Week ${data.assessment.week} assessment`} subtitle="Generated quiz + free mock tests on this week's topics" icon={<ClipboardCheck className="size-4" />} />
+            <div className="relative mt-3 hidden items-center gap-4 sm:flex">
+              <ProgressRing value={data.assessment.best_score ?? 0} size={92} stroke={9} color="var(--color-sage)">
+                <span className="font-display text-xl font-medium">{data.assessment.best_score !== null ? `${Math.round(data.assessment.best_score)}%` : "—"}</span>
+              </ProgressRing>
+              <div className="text-[13px] text-ink-600">
+                {data.assessment.status === "completed" ? (
+                  <p>
+                    <span className="font-semibold text-ink-900">Completed.</span> Retake with fresh questions any time.
+                  </p>
+                ) : (
+                  <p>
+                    <span className="font-semibold text-ink-900">Ready when you are.</span> Scheduled for {fmtDate(data.assessment.due_date)}.
+                  </p>
+                )}
+                <p className="mt-1">Weak topics automatically get revision tasks.</p>
+              </div>
+            </div>
+            <ButtonLink to={`/assessments/${data.assessment.week}`} variant="primary" className="relative mt-5 w-full" icon={<ClipboardCheck className="size-4" />}>
+              {data.assessment.status === "completed" ? "View results & retake" : "Start this week's quiz"}
+            </ButtonLink>
+          </Card>
+          </Disclosure>
+        </div>
+        <div className="min-w-0 space-y-3">
+          <StreakCalendar dashboard={data} />
+          <Disclosure title="Study statistics" detail={`${fmtHours(study.total_minutes)} studied`}>
+            <div className="p-3">
+              <p className="mb-3 text-xs text-ink-600">Daily average over 7 days · {fmtMinutes(study.avg_7d)}</p>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Stat
             label="Completion"
             tone="accent"
@@ -263,71 +396,10 @@ export default function Dashboard() {
             hint={`${counts.missed} missed so far · ${counts.missed_open} still open · auto-rescheduled`}
           />
         </div>
-      </FadeIn>
-
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        {/* Today's plan */}
-        <FadeIn delay={0.1} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader
-              title="Today's plan"
-              subtitle={`${fmtDate(data.today, "EEEE, MMM d")} · ${fmtMinutes(today.completed_planned_minutes + today.scheduled_minutes)} planned`}
-              icon={<ListChecks className="size-4" />}
-              action={
-                <Link to="/planner" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent-strong hover:underline">
-                  Open <ArrowUpRight className="size-3.5" />
-                </Link>
-              }
-            />
-            <div className="-mx-2 mt-3 space-y-0.5">
-              {data.today_tasks.length === 0 && (
-                <EmptyState icon={<CalendarDays className="size-5" />} title="Nothing scheduled today" detail="Enjoy the rest or pull tomorrow's work into today." action={<Button onClick={pull}>Pull next tasks</Button>} />
-              )}
-              {data.today_tasks.map((task) => (
-                <TaskItem key={task.id} task={task} today={data.today} compact />
-              ))}
             </div>
-            {allDone && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sage-soft/70 p-4 ring-1 ring-sage/15">
-                <p className="text-[13px] text-ink-800">
-                  <span className="font-semibold">Today's plan is done.</span> Want to work ahead?
-                </p>
-                <Button size="sm" variant="primary" loading={pullNext.isPending} onClick={pull}>
-                  Pull tomorrow's tasks
-                </Button>
-              </div>
-            )}
-          </Card>
-        </FadeIn>
-
-        {/* Weekly progress */}
-        <FadeIn delay={0.12} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader
-              title="Weekly progress"
-              subtitle={chart === "week" ? `Week ${plan.current_week}: planned vs studied minutes per day` : "Planned vs studied minutes, coverage and quiz scores"}
-              action={
-                <Segmented
-                  size="sm"
-                  value={chart}
-                  onChange={setChart}
-                  options={[
-                    { value: "week", label: "This week" },
-                    { value: "trend", label: "8 weeks" },
-                  ]}
-                />
-              }
-            />
-            <div className="mt-4">
-              {chart === "week" ? <DayBarsChart days={data.this_week} limit={plan.daily_limit} height={262} /> : <WeeklyTrendChart weeks={data.weekly_trend} height={262} />}
-            </div>
-          </Card>
-        </FadeIn>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        <FadeIn delay={0.14} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
+          </Disclosure>
+          <Disclosure title="Progress by track" detail={plural(data.tracks.length,"track")}>
+            <Card className="h-full p-3 sm:p-5">
             <CardHeader
               title="Progress by track"
               subtitle="Bar = completed · tick = where the plan expects you today"
@@ -382,66 +454,16 @@ export default function Dashboard() {
               </div>
             )}
           </Card>
-        </FadeIn>
-        <FadeIn delay={0.16} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
+          </Disclosure>
+          <Disclosure title="Smart insights" detail={plural(data.insights.length,"insight")}>
+            <Card className="h-full p-3 sm:p-5">
             <CardHeader title="Smart insights" subtitle="Where to put your effort next" icon={<Lightbulb className="size-4" />} />
             <div className="mt-4">
               <InsightList items={data.insights} />
             </div>
           </Card>
-        </FadeIn>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        <FadeIn delay={0.18} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader title="Coming up" subtitle="Your next days, never above the daily limit" icon={<CalendarDays className="size-4" />} />
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {data.upcoming.map((day) => (
-                <Link
-                  key={day.date}
-                  to={`/planner/${day.date}`}
-                  className="group rounded-2xl bg-sand-50 p-3.5 ring-1 ring-sand-200 transition hover:bg-white hover:shadow-[var(--shadow-soft)]"
-                >
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-[13px] font-semibold text-ink-900">{fmtDate(day.date, "EEE")}</span>
-                    <span className="text-[11.5px] text-ink-500">{fmtDate(day.date, "MMM d")}</span>
-                  </div>
-                  <div className="mt-2.5 font-display text-[20px] leading-none font-medium tabular">{fmtMinutes(day.planned, true)}</div>
-                  <div className="mt-1 text-[11.5px] text-ink-500">{plural(day.scheduled_count, "task")}</div>
-                  <ProgressBar value={(day.planned / Math.max(day.capacity, 1)) * 100} color="var(--color-ink-800)" height={5} className="mt-2.5" />
-                </Link>
-              ))}
-            </div>
-          </Card>
-        </FadeIn>
-        <FadeIn delay={0.2} className="lg:col-span-5">
-          <Card className="relative h-full overflow-hidden p-5 sm:p-6">
-            <div className="pointer-events-none absolute -right-10 -bottom-16 size-56 rounded-full bg-sage-soft blur-3xl" />
-            <CardHeader title={`Week ${data.assessment.week} assessment`} subtitle="Generated quiz + free mock tests on this week's topics" icon={<ClipboardCheck className="size-4" />} />
-            <div className="relative mt-5 flex items-center gap-5">
-              <ProgressRing value={data.assessment.best_score ?? 0} size={92} stroke={9} color="var(--color-sage)">
-                <span className="font-display text-xl font-medium">{data.assessment.best_score !== null ? `${Math.round(data.assessment.best_score)}%` : "—"}</span>
-              </ProgressRing>
-              <div className="text-[13px] text-ink-600">
-                {data.assessment.status === "completed" ? (
-                  <p>
-                    <span className="font-semibold text-ink-900">Completed.</span> Retake with fresh questions any time.
-                  </p>
-                ) : (
-                  <p>
-                    <span className="font-semibold text-ink-900">Ready when you are.</span> Scheduled for {fmtDate(data.assessment.due_date)}.
-                  </p>
-                )}
-                <p className="mt-1">Weak topics automatically get revision tasks.</p>
-              </div>
-            </div>
-            <ButtonLink to={`/assessments/${data.assessment.week}`} variant="primary" className="relative mt-5 w-full" icon={<ClipboardCheck className="size-4" />}>
-              {data.assessment.status === "completed" ? "View results & retake" : "Start this week's quiz"}
-            </ButtonLink>
-          </Card>
-        </FadeIn>
+          </Disclosure>
+        </div>
       </div>
     </div>
   );

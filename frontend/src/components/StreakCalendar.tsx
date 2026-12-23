@@ -53,7 +53,6 @@ export function StreakCalendar({ dashboard }: { dashboard: Dashboard }) {
     list.scrollLeft = cell.offsetLeft - list.clientWidth / 2 + cell.clientWidth / 2;
   }, [month, progress.data]);
 
-  if (progress.isError) return null;
 
   const canPrev = isAfter(month, minMonth);
   const canNext = isBefore(month, maxMonth);
@@ -62,9 +61,9 @@ export function StreakCalendar({ dashboard }: { dashboard: Dashboard }) {
 
   return (
     <FadeIn>
-    <Card className="p-5 sm:p-6" data-testid="streak-calendar">
+    <Card className="p-3 sm:p-5" data-testid="streak-calendar">
       <CardHeader
-        title="Streak calendar"
+        title="Study calendar"
         subtitle={
           <>
             {format(month, "MMMM yyyy")} · <Flame className="-mt-0.5 inline size-3.5 text-accent" /> {streak}-day streak
@@ -83,7 +82,13 @@ export function StreakCalendar({ dashboard }: { dashboard: Dashboard }) {
           </div>
         }
       />
-      <ol ref={strip} className="mt-4 grid grid-flow-col auto-cols-[minmax(30px,1fr)] gap-1 overflow-x-auto pb-1 scrollbar-thin" aria-label="Days of the month">
+      {progress.isError && !meta?.account.access.locked && (
+        <p role="status" className="mt-2 text-xs text-ink-600">
+          Study history couldn't load.{" "}
+          <button className="font-medium text-accent-strong underline" onClick={() => progress.refetch()}>Retry</button>
+        </p>
+      )}
+      <ol ref={strip} className="relative mt-3 grid grid-flow-col auto-cols-[minmax(30px,1fr)] gap-1 overflow-x-auto pb-1 scrollbar-thin" aria-label="Days of the month">
         {days.map((day) => {
           const date = iso(day);
           const mood = dayMood(date, today, cells.get(date), todayWork);

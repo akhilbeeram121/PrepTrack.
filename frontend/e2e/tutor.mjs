@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Run via Django's TutorBrowserTests: real Django + React, a fixture FreeLLMAPI router and search provider.
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -111,7 +112,7 @@ try {
   await panel.getByRole("button", { name: "Maximize PrepTrack AI" }).click();
   const max = await panel.boundingBox();
   assert.ok(max.width >= 1280 - 34 && max.height >= 800 - 26, `maximized ${max.width}x${max.height}`);
-  await page.screenshot({ path: new URL("./screenshots/desktop-ai-maximized.png", import.meta.url).pathname });
+  await page.screenshot({ path: fileURLToPath(new URL("./screenshots/desktop-ai-maximized.png", import.meta.url)) });
   await panel.getByRole("button", { name: "Restore PrepTrack AI size" }).click();
   await grip.dblclick();
   const reset = await panel.boundingBox();

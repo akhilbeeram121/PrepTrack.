@@ -48,6 +48,7 @@ interface TaskActionsApi {
   pickDate: (task: Task) => void;
   openBudget: (mode?: "more" | "lighter") => void;
   openAddTask: (date?: string) => void;
+  lastAdded: { id: number; date: string; seq: number } | null;
 }
 
 const Ctx = createContext<TaskActionsApi | null>(null);
@@ -73,6 +74,7 @@ export function TaskActionsProvider({ children }: { children: ReactNode }) {
   const [picking, setPicking] = useState<Task | null>(null);
   const [budgetMode, setBudgetMode] = useState<"more" | "lighter" | null>(null);
   const [adding, setAdding] = useState<string | null>(null);
+  const [lastAdded, setLastAdded] = useState<{ id: number; date: string; seq: number } | null>(null);
   const moveTask = useMoveTask();
 
   const move = useCallback(
@@ -115,8 +117,9 @@ export function TaskActionsProvider({ children }: { children: ReactNode }) {
       pickDate: (task) => setPicking(task),
       openBudget: (mode = "more") => setBudgetMode(mode),
       openAddTask: (date) => setAdding(date && date >= today ? date : today),
+      lastAdded,
     }),
-    [move, today],
+    [move, today, lastAdded],
   );
 
   return (
@@ -151,7 +154,13 @@ export function TaskActionsProvider({ children }: { children: ReactNode }) {
       />
       <MoveDateModal task={picking} today={today} deadline={meta?.plan?.deadline ?? today} onClose={() => setPicking(null)} onMove={(task, date) => move(task, date)} loading={moveTask.isPending} />
       <BudgetModal mode={budgetMode} onClose={() => setBudgetMode(null)} onModeChange={setBudgetMode} />
-      <AddTaskModal date={adding} today={today} deadline={meta?.plan?.deadline ?? today} onClose={() => setAdding(null)} />
+      <AddTaskModal
+        date={adding}
+        today={today}
+        deadline={meta?.plan?.deadline ?? today}
+        onClose={() => setAdding(null)}
+        onAdded={(task) => setLastAdded((prev) => ({ id: task.id, date: task.scheduled_date ?? task.planned_date, seq: (prev?.seq ?? 0) + 1 }))}
+      />
     </Ctx.Provider>
   );
 }
@@ -345,7 +354,7 @@ function BudgetModal({
 
 // --------------------------------------------------------------------------- add task
 
-function AddTaskModal({ date, today, deadline, onClose }: { date: string | null; today: string; deadline: string; onClose: () => void }) {
+function AddTaskModal({ date, today, deadline, onClose, onAdded }: { date: string | null; today: string; deadline: string; onClose: () => void; onAdded?: (task: Task) => void }) {
   const { data: meta } = useMeta();
   const create = useCreateTask();
   const [form, setForm] = useState({ title: "", minutes: 45, priority: 2, date: today, track: "", description: "" });
@@ -368,6 +377,7 @@ function AddTaskModal({ date, today, deadline, onClose }: { date: string | null;
       },
       {
         onSuccess: (task) => {
+          onAdded?.(task);
           const moved = task.scheduled_date !== form.date;
           toast.success(moved ? `Added for ${relativeDay(task.scheduled_date, today)}` : "Task added", {
             description: moved ? `${fmtDate(form.date)} was full, so it went to the next free slot.` : task.title,
@@ -456,6 +466,71 @@ const EVENT_TONE: Record<string, "neutral" | "accent" | "sage" | "amber" | "bric
   created: "neutral",
 };
 
+function CustomTaskEditor({ task }: { task: Task }) {
+  const update = useUpdateTask();
+  const [title, setTitle] = useState(task.title);
+  const [description, setDescription] = useState(task.description ?? "");
+  const [minutes, setMinutes] = useState(String(task.estimated_minutes));
+  const [priority, setPriority] = useState(task.priority);
+  const scheduleChanged = task.status === "pending" &&
+    (Number(minutes) !== task.estimated_minutes || priority !== task.priority);
+  const changed = scheduleChanged || title.trim() !== task.title || description.trim() !== (task.description ?? "");
+  return (
+    <form className="mt-3 space-y-3" onSubmit={event => {
+      event.preventDefault();
+      if (!changed || !title.trim() || update.isPending) return;
+      update.mutate({
+        id: task.id, title: title.trim(), description: description.trim(),
+        ...(scheduleChanged ? { estimated_minutes: Number(minutes), priority } : {}),
+      }, {
+        onSuccess: saved => {
+          setMinutes(String(saved.estimated_minutes));
+          setPriority(saved.priority);
+          setTitle(saved.title);
+          setDescription(saved.description ?? "");
+          toast.success("Task updated");
+        },
+      });
+    }}>
+      <Field label="Task title">
+        <input className={inputClass} required maxLength={200} value={title} disabled={update.isPending}
+          onChange={event => setTitle(event.target.value)} />
+      </Field>
+      <Field label="Description">
+        <textarea className={inputClass} rows={2} maxLength={2000} value={description} disabled={update.isPending}
+          onChange={event => setDescription(event.target.value)} />
+      </Field>
+      {task.status === "pending" && (
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Estimate (min)">
+            <input className={inputClass} type="number" min={5} max={180} required value={minutes}
+              disabled={update.isPending} onChange={event => setMinutes(event.target.value)} />
+          </Field>
+          <Field label="Priority">
+            <select className={inputClass} value={priority} disabled={update.isPending}
+              onChange={event => setPriority(Number(event.target.value) as Task["priority"])}>
+              <option value={1}>Critical</option>
+              <option value={2}>High</option>
+              <option value={3}>Medium</option>
+              <option value={4}>Low / optional</option>
+            </select>
+          </Field>
+        </div>
+      )}
+      {scheduleChanged && <p className="text-xs text-ink-600">Saving will recalculate your schedule{task.pinned ? " and unpin this task" : ""}.</p>}
+      <div className="flex gap-2">
+        <Button type="submit" variant="primary" disabled={!changed || !title.trim()} loading={update.isPending}>Save task</Button>
+        {changed && <Button type="button" disabled={update.isPending} onClick={() => {
+          setMinutes(String(task.estimated_minutes));
+          setPriority(task.priority);
+          setTitle(task.title);
+          setDescription(task.description ?? "");
+        }}>Discard edits</Button>}
+      </div>
+    </form>
+  );
+}
+
 function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => void; today: string }) {
   const { data: task, isLoading } = useTask(id);
   const actions = useTaskActions();
@@ -466,18 +541,18 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
   const [notes, setNotes] = useState("");
   const [actual, setActual] = useState<number>(0);
   useEffect(() => {
-    if (task) {
-      setNotes(task.notes);
-      setActual(task.actual_minutes ?? task.estimated_minutes);
-    }
-  }, [task]);
+    setNotes(task?.notes ?? "");
+  }, [task?.id, task?.notes]);
+  useEffect(() => {
+    setActual(task?.actual_minutes ?? task?.estimated_minutes ?? 0);
+  }, [task?.id, task?.actual_minutes, task?.estimated_minutes]);
 
   const optional = !!task?.optional;
   const pending = task?.status === "pending";
   const done = task?.status === "completed";
 
   return (
-    <Sheet open={id !== null} onClose={onClose} title={task ? task.kind_label : "Task"}>
+    <Sheet open={id !== null} onClose={onClose} title={task?.is_custom ? "Edit task" : task?.kind_label ?? "Task"}>
       {isLoading || !task ? (
         <div className="space-y-3">
           <div className="skeleton h-8 w-3/4 rounded-xl" />
@@ -495,7 +570,8 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
               {task.is_revision && <Badge tone="plum">From your quiz</Badge>}
               {optional && <Badge tone="slate">Optional · not counted in your plan</Badge>}
             </div>
-            <h2 className="mt-3 font-display text-[24px] leading-tight font-medium tracking-tight">{task.title}</h2>
+            {task.is_custom ? <CustomTaskEditor key={task.id} task={task} /> :
+              <h2 className="mt-3 font-display text-[24px] leading-tight font-medium tracking-tight">{task.title}</h2>}
             {task.topic && <p className="mt-1 text-[13px] text-ink-500">{task.topic.name} · Week {task.topic.week}</p>}
           </div>
 
@@ -556,7 +632,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
             {task.reschedule_count > 0 && <KeyValue label="Rescheduled" value={plural(task.reschedule_count, "time")} className="border-t border-sand-100" />}
           </div>
 
-          {task.description && <p className="text-[13.5px] leading-relaxed whitespace-pre-line text-ink-700">{task.description}</p>}
+          {!task.is_custom && task.description && <p className="text-[13.5px] leading-relaxed whitespace-pre-line text-ink-700">{task.description}</p>}
 
           {task.topic?.videos && task.topic.videos.length > 0 && (
             <div>
@@ -616,7 +692,7 @@ function TaskSheet({ id, onClose, today }: { id: number | null; onClose: () => v
                 <input type="number" min={1} max={600} className={inputClass} value={actual} onChange={(e) => setActual(Number(e.target.value) || 1)} />
               </Field>
             )}
-            {pending && !optional && (
+            {pending && !optional && !task.is_custom && (
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Estimate (min)">
                   <select className={inputClass} value={task.estimated_minutes} onChange={(e) => update.mutate({ id: task.id, estimated_minutes: Number(e.target.value) })}>

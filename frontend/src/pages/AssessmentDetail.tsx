@@ -1,3 +1,4 @@
+import { Disclosure } from "../components/Disclosure";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
@@ -47,7 +48,7 @@ function InterviewSetCard({ set }: { set: InterviewSet }) {
   const percent = set.total ? Math.round((100 * set.solved) / set.total) : 0;
   const optional = set.kind === "optional";
   return (
-    <Card className="p-5 sm:p-6" data-testid="interview-set">
+    <Card className="p-3.5 sm:p-6" data-testid="interview-set">
       <CardHeader
         title={optional ? "Type 2 · Optional interview set" : "Type 2 · Interview question set"}
         subtitle={optional
@@ -77,8 +78,8 @@ function TypeTabs({ value, onChange, set }: { value: AssignmentType; onChange: (
       value={value}
       onChange={onChange}
       options={[
-        { value: "quiz", label: "Type 1 · Concept quiz" },
-        { value: "interview", label: `Type 2 · Interview set (${set.solved}/${set.total})` },
+        { value: "quiz", label: "Concept quiz" },
+        { value: "interview", label: `Interview set (${set.solved}/${set.total})` },
       ]}
     />
   );
@@ -92,7 +93,7 @@ function MockLinks({ links }: { links: LinkItem[] }) {
   const { data: meta } = useMeta();
   if (!links.length) return null;
   return (
-    <Card className="p-5 sm:p-6">
+    <Card className="p-3.5 sm:p-6">
       <CardHeader title="Free mock tests & practice" subtitle="Hand-picked free resources for this week's topics (opens in a new tab)" icon={<ExternalLink className="size-4" />} />
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {links.map((link) => (
@@ -203,7 +204,7 @@ function Quiz({ detail, onSubmitted, onCancel }: { detail: Detail; onSubmitted: 
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={question.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22 }}>
-          <Card className="p-6 sm:p-8">
+          <Card className="p-4 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <span className="label-caps">
                 Question {index + 1} of {questions.length}
@@ -288,7 +289,7 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
   const wrong = attempt.results.filter((r) => !r.is_correct);
   const list = showAll ? attempt.results : wrong.length ? wrong : attempt.results;
   return (
-    <div className="space-y-5 lg:space-y-6">
+    <div className="space-y-3 lg:space-y-5">
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <FadeIn className="lg:col-span-5">
           <Card className="grain relative h-full overflow-hidden p-6 text-center sm:p-8">
@@ -320,7 +321,7 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
           </Card>
         </FadeIn>
         <FadeIn delay={0.05} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
+          <Card className="h-full p-3.5 sm:p-6">
             <CardHeader title="Topic breakdown" subtitle={attempt.kind === "optional" ? "Below 60% is weak and gets an optional revision lesson" : "Below 60% is weak and gets revision tasks automatically"} icon={<Sparkles className="size-4" />} />
             <ul className="mt-5 space-y-4">
               {attempt.topic_breakdown.map((topic) => (
@@ -352,7 +353,7 @@ function Results({ attempt, today, onRetake, retaking, onBack }: { attempt: Atte
         </FadeIn>
       </div>
       <FadeIn delay={0.08}>
-        <Card className="p-5 sm:p-6">
+        <Card className="p-3.5 sm:p-6">
           <CardHeader
             title={showAll || !wrong.length ? "All answers" : `Review ${wrong.length} missed question${wrong.length === 1 ? "" : "s"}`}
             subtitle="With explanations"
@@ -461,19 +462,19 @@ export default function AssessmentDetail() {
         </>
       }
       title={kind === "optional" ? `Optional · ${STACK_LABEL[data.optional_stack]}` : data.theme}
-      subtitle={kind === "optional"
+      subtitle={type === "interview" ? `${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.interview_set.solved}/${data.interview_set.total} solved` : kind === "optional"
         ? `${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.questions.length || 6} questions on this week's optional lessons · never counted in your progress`
         : `${fmtDate(data.start, "MMM d")} – ${fmtDate(data.end, "MMM d")} · ${data.questions.length || 10} questions generated from this week's topics`}
     />
   );
 
   const tabs = (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 max-sm:[&_[role=tablist]]:w-full max-sm:[&_button]:min-h-11 max-sm:[&_button]:flex-1 max-sm:[&_button]:px-1 max-sm:[&_button]:text-xs">
       <Segmented
         value={kind}
         onChange={setKind}
         options={[
-          { value: "main", label: `Main · ${STACK_LABEL[data.stack]} plan` },
+          { value: "main", label: `Main · ${STACK_LABEL[data.stack]}` },
           { value: "optional", label: `Optional · ${STACK_LABEL[data.optional_stack]}` },
         ]}
       />
@@ -486,7 +487,7 @@ export default function AssessmentDetail() {
       <div className="space-y-5">
         {header}
         {tabs}
-        {type === "interview" ? <InterviewSetCard set={data.interview_set} /> : <Card className="flex flex-col items-center p-10 text-center">
+        {type === "interview" ? <InterviewSetCard set={data.interview_set} /> : <Card className="flex flex-col items-center p-4 sm:p-10 text-center">
           <span className="grid size-14 place-items-center rounded-2xl bg-sand-100 text-ink-500 ring-1 ring-sand-200">
             <Lock className="size-6" />
           </span>
@@ -501,7 +502,9 @@ export default function AssessmentDetail() {
             ))}
           </div>
         </Card>}
-        {type === "quiz" && <MockLinks links={data.mock_links} />}
+        {type === "quiz" && data.mock_links.length > 0 && <Disclosure title="Mock tests & practice" detail={data.mock_links.length}>
+          <MockLinks links={data.mock_links} />
+        </Disclosure>}
       </div>
     );
   }
@@ -543,7 +546,7 @@ export default function AssessmentDetail() {
   );
   if (type === "interview") {
     return (
-      <div className="space-y-5 lg:space-y-6">
+      <div className="space-y-3 lg:space-y-5">
         {header}
         {tabs}
         <FadeIn>
@@ -554,23 +557,25 @@ export default function AssessmentDetail() {
     );
   }
   return (
-    <div className="space-y-5 lg:space-y-6">
+    <div className="space-y-3 lg:space-y-5">
       {header}
       {tabs}
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <FadeIn className="lg:col-span-7">
-          <Card className="grain relative h-full overflow-hidden p-6 sm:p-8">
+          <Card className="grain relative h-full overflow-hidden p-4 sm:p-8">
             <div className="pointer-events-none absolute -right-16 -bottom-20 size-72 rounded-full bg-accent-soft/60 blur-3xl" />
             <div className="relative">
               <div className="flex flex-wrap gap-1.5">
                 <Badge tone={data.status === "completed" ? "sage" : "accent"}>{data.status === "completed" ? "Completed" : "Ready to take"}</Badge>
                 {kind === "optional" && <Badge>Optional · not counted</Badge>}
               </div>
-              <h2 className="mt-4 font-display text-[28px] leading-tight font-medium tracking-tight">
+              <h2 className="mt-3 font-display text-[22px] sm:text-[28px] leading-tight font-medium tracking-tight">
                 {data.questions.length} questions · about {estimated} minutes
               </h2>
-              <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-ink-600">
-                Covers {data.topics.map((t) => t.name).join(", ") || "earlier optional lessons"}. Questions come from PrepTrack's built-in question bank, so it's free. A new set is mixed in each time you retake.
+              <details>
+                <summary className="py-3 text-sm font-medium text-accent-strong">Topics & quiz format</summary>
+              <p className="max-w-lg text-[13px] leading-relaxed text-ink-600">
+                {!data.topics.length && "Review earlier optional lessons. "}Questions come from PrepTrack's built-in question bank, so it's free. A new set is mixed in each time you retake.
               </p>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {data.topics.map((t) => (
@@ -579,7 +584,8 @@ export default function AssessmentDetail() {
                   </Badge>
                 ))}
               </div>
-              <div className="mt-7 flex flex-wrap gap-2.5">
+              </details>
+              <div className="mt-2 flex flex-wrap gap-2.5">
                 <Button variant="primary" size="lg" icon={<Play className="size-4" />} onClick={() => setMode("quiz")}>
                   {data.status === "completed" ? "Retake this set" : "Start quiz"}
                 </Button>
@@ -593,7 +599,8 @@ export default function AssessmentDetail() {
           </Card>
         </FadeIn>
         <FadeIn delay={0.05} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
+          <Disclosure title="Attempts & revision" detail={latest ? `Best ${Math.round(Math.max(...data.attempts.map(a=>a.score_percent)))}%` : "No attempts"}>
+          <Card className="h-full p-3.5 sm:p-6">
             <CardHeader title="Your attempts" subtitle={latest ? `Best ${Math.round(Math.max(...data.attempts.map((a) => a.score_percent)))}%` : "No attempts yet"} icon={<ClipboardCheck className="size-4" />} />
             {data.attempts.length === 0 ? (
               <div className="mt-4">
@@ -641,10 +648,13 @@ export default function AssessmentDetail() {
               </div>
             )}
           </Card>
+          </Disclosure>
         </FadeIn>
       </div>
       <FadeIn delay={0.08}>
-        <MockLinks links={data.mock_links} />
+        {data.mock_links.length > 0 && <Disclosure title="Mock tests & practice" detail={data.mock_links.length}>
+          <MockLinks links={data.mock_links} />
+        </Disclosure>}
       </FadeIn>
       {weekNav}
     </div>

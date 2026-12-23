@@ -15,6 +15,7 @@ const Roadmap = lazy(() => import("./pages/Roadmap"));
 const Schedule = lazy(() => import("./pages/Schedule"));
 const Progress = lazy(() => import("./pages/Progress"));
 const Assessments = lazy(() => import("./pages/Assessments"));
+const Revision = lazy(()=>import("./pages/Revision"));
 const Questions = lazy(() => import("./pages/Questions"));
 const AssessmentDetail = lazy(() => import("./pages/AssessmentDetail"));
 const SettingsPage = lazy(() => import("./pages/Settings"));
@@ -74,6 +75,7 @@ function PrepTrack() {
             <Route path="/progress" element={<PaidRoute feature="The progress tracker"><Progress /></PaidRoute>} />
             <Route path="/assessments" element={<PaidRoute feature="Weekly assessments"><Assessments /></PaidRoute>} />
             <Route path="/assessments/:week" element={<PaidRoute feature="Weekly assessments"><AssessmentDetail /></PaidRoute>} />
+            <Route path="/revision" element={<PaidRoute feature="Quick Revision"><Revision /></PaidRoute>} />
             <Route path="/questions" element={<PaidRoute feature="The interview question bank"><Questions /></PaidRoute>} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />

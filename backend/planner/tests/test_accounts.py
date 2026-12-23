@@ -71,7 +71,9 @@ class AccountTests(ScopedTestCase):
                 self.assertEqual(self.post("/api/auth/signup/", body).status_code, 400)
         meta = self.member().get("/api/meta/").json()
         self.assertEqual((meta["account"]["username"], meta["account"]["email"]), ("learner_1", None))
-        self.assertEqual(meta["account"]["access"]["status"], "free", "Pro is switched off: no trial anywhere")
+        with override_settings(PREPTRACK_PAYMENTS=None):
+            meta = self.member().get("/api/meta/").json()
+            self.assertEqual(meta["account"]["access"]["status"], "free", "Pro is switched off: no trial anywhere")
         with override_settings(PREPTRACK_PAYMENTS="2020-01-01"):
             meta = self.member().get("/api/meta/").json()
             self.assertEqual(meta["account"]["access"]["status"], "trial")
@@ -121,7 +123,7 @@ class AccountTests(ScopedTestCase):
         user = get_user_model().objects.get()
         get_user_model().objects.filter(pk=user.pk).update(date_joined=timezone.now() - timedelta(days=400))
         Subscription.objects.create(user=user, plan_code="yearly", current_period_end=timezone.now() + timedelta(days=365))
-        with override_settings(RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s", RAZORPAY_WEBHOOK_SECRET="w"):
+        with override_settings(PREPTRACK_PAYMENTS=None, RAZORPAY_KEY_ID="rzp_test_x", RAZORPAY_KEY_SECRET="s", RAZORPAY_WEBHOOK_SECRET="w"):
             account = member.get("/api/meta/").json()["account"]
             self.assertEqual(account["access"], {"status": "free", "trial_days": 7, "trial_ends_at": None, "days_left": None,
                                                  "enforced": False, "locked": False})
@@ -176,6 +178,7 @@ class AccountTests(ScopedTestCase):
     def test_signup_is_off_in_local_mode(self):
         with override_settings(PREPTRACK_AUTH="local", SUPABASE_URL=""):
             self.assertEqual(self.signup().status_code, 404)
-            self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "free")
+            with override_settings(PREPTRACK_PAYMENTS=None):
+                self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "free")
             with override_settings(PREPTRACK_PAYMENTS="2020-01-01"):
                 self.assertEqual(Client().get("/api/meta/").json()["account"]["access"]["status"], "local", "no trial on your own computer")

@@ -7,8 +7,32 @@ import { createPortal } from "react-dom";
 /** Full-screen layer that stops catching clicks as soon as it starts closing. */
 export function OverlayRoot({ className, children, ...rest }: { className: string; children: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
   const present = useIsPresent();
+  const root=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const panel=root.current;
+    if(!panel || !present || rest.role!=="dialog")return;
+    const previous=document.activeElement;
+    const controls=()=>Array.from(panel.querySelectorAll<HTMLElement>(
+      'button:enabled, input:enabled, textarea:enabled, select:enabled, a[href], summary, [tabindex="0"]'
+    )).filter(el=>el.tabIndex>=0 && el.getClientRects().length);
+    if(!panel.contains(previous))controls()[0]?.focus({preventScroll:true});
+    function cycle(event:KeyboardEvent){
+      if(event.key!=="Tab")return;
+      const items=controls();
+      const index=items.findIndex(el=>el===document.activeElement);
+      if(index===-1 || (event.shiftKey ? index===0 : index===items.length-1)){
+        event.preventDefault();
+        items[event.shiftKey ? items.length-1 : 0]?.focus();
+      }
+    }
+    panel.addEventListener("keydown",cycle);
+    return ()=>{
+      panel.removeEventListener("keydown",cycle);
+      if(previous instanceof HTMLElement && previous.isConnected)previous.focus({preventScroll:true});
+    };
+  },[present,rest.role]);
   return (
-    <div className={className} style={{ pointerEvents: present ? undefined : "none" }} {...rest}>
+    <div ref={root} className={className} style={{ pointerEvents: present ? undefined : "none" }} {...rest}>
       {children}
     </div>
   );

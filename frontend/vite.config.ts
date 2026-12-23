@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -10,6 +11,9 @@ export default defineConfig(({ command }) => ({
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
+    // Fonts resolve through the shared Windows node_modules junction.
+    fs: { allow: [process.cwd(), realpathSync("node_modules/@fontsource-variable")] },
+    watch: { ignored: ["**/.tutor-test-*/**", "**/tsconfig.tsbuildinfo"] },
     proxy: {
       "/api": { target: "http://127.0.0.1:8000", changeOrigin: false },
     },

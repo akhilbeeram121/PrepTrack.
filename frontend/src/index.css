@@ -131,6 +131,14 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "cv11", "ss01";
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
+  @supports (scrollbar-gutter: stable) {
+    html {
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
   }
   body {
     @apply bg-canvas text-ink-900 font-sans;
@@ -240,3 +248,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+body:has(dialog[open]) {overflow:hidden}
+.tags-panel {position:fixed; margin:0; padding:0; width:min(26rem, calc(100vw - 24px)); max-height:75dvh; border-radius:18px; background:var(--color-white); color:var(--color-ink-900); box-shadow:var(--shadow-lift)}
+.tags-panel::backdrop {background:#19100c44}
+@media(max-width:639px){.tags-panel{inset:auto 0 0!important;width:100%;max-width:none;border-radius:18px 18px 0 0}}
+.v5-side[data-narrow=true]{width:72px}
+.v5-side[data-narrow=true] > :not(nav):not(:first-child),.v5-side[data-narrow=true] nav a>span:last-child{display:none}
+.v5-side nav a{min-height:44px}
+.v5-side[data-narrow=false] nav a[href="/revision"]{padding-left:2rem}
+:focus-visible{outline:2px solid var(--color-accent-strong);outline-offset:2px}
+button,summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

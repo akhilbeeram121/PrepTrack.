@@ -4,7 +4,8 @@ import { mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:8001";
-const OUT = new URL("./screenshots/", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const OUT = fileURLToPath(new URL("./screenshots/", import.meta.url));
 mkdirSync(OUT, { recursive: true });
 
 const results = [];
@@ -50,7 +51,7 @@ const expectCalls = (label, calls, max) => {
 await step("Dashboard renders KPIs, charts and today's plan", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.getByText("Today's plan").first().waitFor();
-  await page.getByText("Weekly progress").waitFor();
+  await page.locator("summary").filter({hasText:"Weekly report"}).click();
   await page.locator(".recharts-surface").first().waitFor();
   await page.waitForTimeout(1300);
   if (await page.getByTestId("trial-banner").count()) throw new Error("no trial banner while Pro is switched off");
@@ -60,6 +61,7 @@ await step("Dashboard renders KPIs, charts and today's plan", async () => {
 });
 
 await step("Dashboard: streak calendar with emojis and the sidebar contest card", async () => {
+  if (await page.locator("details").filter({has: page.getByTestId("streak-calendar")}).count()) throw new Error("Calendar must stay open");
   const calendar = page.getByTestId("streak-calendar");
   await calendar.waitFor();
   await calendar.locator("[data-today]").waitFor();
@@ -93,18 +95,20 @@ await step("Checkbox completes a task and persists after reload", async () => {
   expectCalls("Ticking a task on the dashboard", apiCalls.slice(before), 4);
   await page.reload({ waitUntil: "networkidle" });
   const title = label.replace(/^Complete "/, "").replace(/"$/, "");
+  await page.locator("summary").filter({hasText:"Completed today"}).click();
   const after = page.locator(`[role="checkbox"][aria-label='Mark "${title}" as not done']`).first();
   await after.waitFor({ timeout: 8000 });
 });
 
 await step("Weekly chart toggles to the 8-week trend", async () => {
+  await page.locator("summary").filter({hasText:"Weekly report"}).click();
   await page.getByRole("tab", { name: "8 weeks" }).click();
   await page.getByText("Coverage %").first().waitFor();
 });
 
 await step("Planner: Study more +60 extends today and pulls tasks", async () => {
   await page.goto(BASE + "/planner", { waitUntil: "networkidle" });
-  await page.getByText("Study budget").waitFor();
+  await page.getByRole("button", {name:/^Study budget/}).click();
   await page.getByRole("button", { name: "Study more" }).last().click();
   await page.getByRole("dialog").getByText("+60").click();
   const res = api("/today/extend/");
@@ -119,6 +123,7 @@ await step("Planner: Study more +60 extends today and pulls tasks", async () => 
 });
 
 await step("Planner: move a task to tomorrow from its menu", async () => {
+  await page.getByRole("button",{name:/^Today.s tasks/}).click();
   const todays = page.getByTestId("day-tasks").locator('[data-testid="task-item"]');
   await todays.first().getByRole("button", { name: /More actions/ }).click();
   const res = api("/move/");
@@ -130,7 +135,7 @@ await step("Planner: move a task to tomorrow from its menu", async () => {
   await settle();
   // The task has left today's list (it may show under "Next up"). Counting items across the
   // page is not a reliable signal: freeing budget can bring a postponed task back into today.
-  await todays.filter({ hasText: moved.title }).waitFor({ state: "detached", timeout: 8000 });
+  await todays.filter({ has: page.getByText(moved.title, { exact: true }) }).waitFor({ state: "detached", timeout: 8000 });
 });
 
 await step("Planner: 'Do today' on a full day asks before extending", async () => {
@@ -138,6 +143,7 @@ await step("Planner: 'Do today' on a full day asks before extending", async () =
   await page.getByRole("dialog").getByRole("button", { name: /Reset to 3h/ }).click();
   await page.getByText(/Reset: today's budget/).first().waitFor();
   await settle();
+  await page.getByRole("button",{name:/^Next up/}).click();
   const doToday = page.getByRole("button", { name: "Do today" }).first();
   const res = api("/move/");
   await doToday.click();
@@ -177,8 +183,10 @@ await step("Planner: task details sheet opens with history", async () => {
 
 await step("Planner: daily FAANG assignment, GFG links, videos and the optional track", async () => {
   await page.goto(BASE + "/planner", { waitUntil: "networkidle" });
+  await page.getByRole("button",{name:/^Daily FAANG assignment/}).click();
   const card = page.getByTestId("daily-assignment");
   await card.waitFor();
+  await card.locator("summary").first().click();
   const gfg = await card.getByRole("link", { name: /GeeksforGeeks reading/ }).first().getAttribute("href");
   if (!gfg.startsWith("https://www.geeksforgeeks.org/")) throw new Error(`GFG link ${gfg}`);
   const box = card.locator('[role="checkbox"][aria-checked="false"]').first();
@@ -191,8 +199,12 @@ await step("Planner: daily FAANG assignment, GFG links, videos and the optional 
   // The PATCH and the day's refresh; the question bank and quizzes aren't open (+1 margin).
   expectCalls("Solving an assignment question on the planner", apiCalls.slice(solveCalls), 3);
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button",{name:/^Daily FAANG assignment/}).click();
+  await card.locator("summary").first().click();
   await page.getByTestId("daily-assignment").getByRole("checkbox", { name: `Mark "${title}" as unsolved`, exact: true }).waitFor();
   const optional = page.getByTestId("optional-track");
+  await page.getByRole("button",{name:/^Optional ·/}).first().click();
+  await optional.locator("summary").filter({hasText:"Lessons"}).first().click();
   await optional.waitFor();
   await optional.getByText("Optional · not counted").first().waitFor();
   await optional.getByTestId("optional-assignment").waitFor();
@@ -219,6 +231,7 @@ await step("Planner: daily FAANG assignment, GFG links, videos and the optional 
 });
 
 await step("Planner: tasks show only main tags + a criticality dot; resources float on hover", async () => {
+  await page.getByRole("button",{name:/^Today.s tasks/}).click();
   const items = page.locator('[data-testid="task-item"]');
   await items.first().waitFor();
   if (await items.getByText(/\d+ videos$/).count()) throw new Error("video tags must not be shown at first glance");
@@ -246,17 +259,25 @@ await step("Questions: company-wise and topic-wise bank", async () => {
   await page.goto(BASE + "/questions", { waitUntil: "networkidle" });
   await page.getByText("Previously asked FAANG questions").waitFor();
   await page.getByRole("heading", { name: "Amazon", exact: true }).waitFor();
+  const score = page.getByRole("button", {name:/^Expected score /}).first();
+  await score.click();
+  await page.getByRole("dialog").getByText(/Last 30 days count/).waitFor();
+  if (await page.getByRole("dialog").getByText(/private notes/i).count()) throw new Error("Score opened tags");
+  await page.keyboard.press("Escape");
   await page.getByRole("group", { name: "Company" }).getByRole("button", { name: /^Google/ }).click();
   await page.getByRole("heading", { name: "Google", exact: true }).waitFor();
   if (await page.getByRole("heading", { name: "Amazon", exact: true }).count()) throw new Error("company filter still shows Amazon");
   await page.getByRole("tab", { name: "Topic-wise" }).click();
+  await page.getByText("Advanced filters").click();
   await page.getByLabel("Topic", { exact: true }).selectOption("sliding-window");
   await page.getByRole("heading", { name: "Sliding Window", exact: true }).waitFor();
   await page.getByRole("link", { name: /Longest substring without repeats/ }).waitFor();
   await shot("desktop-questions", false);
   await page.getByRole("button", { name: /Clear \d+ filters?/ }).click();
   await page.getByPlaceholder("Search title, topic or tag").fill("meeting rooms");
-  await page.getByText("Premium", { exact: true }).first().waitFor();
+  await page.locator('[data-testid="question-row"]').filter({hasText:/meeting rooms/i}).first().getByText("Tags").click();
+  await page.getByRole("dialog").getByText("Premium", { exact: true }).waitFor();
+  await page.keyboard.press("Escape");
   // Filters live in the URL, which React Router updates in a transition; wait for the result.
   await page.getByLabel("Free problems only").click();
   await page.getByText("Nothing matches these filters").waitFor();
@@ -264,22 +285,27 @@ await step("Questions: company-wise and topic-wise bank", async () => {
 
 await step("Assessments: weekly interview set (type 2)", async () => {
   await page.goto(BASE + "/assessments", { waitUntil: "networkidle" });
-  await page.getByText("Type 2 · Interview set").first().waitFor();
+  await page.locator("#month-1 > summary").click();
+  await page.getByRole("link",{name:/Interview set/}).first().waitFor();
   await page.goto(BASE + "/assessments/1", { waitUntil: "networkidle" });
-  await page.getByRole("tab", { name: /Type 2 · Interview set/ }).click();
+  await page.getByRole("tab", { name: /Interview set/ }).click();
   const set = page.getByTestId("interview-set");
+  await set.locator("summary").first().click();
   await set.waitFor();
   const [solved, total] = (await set.getByText(/^\d+\/\d+ solved$/).first().textContent()).match(/\d+/g).map(Number);
   const saved = api("/api/practice/");
   await set.locator('[role="checkbox"][aria-checked="false"]').first().click();
   if ((await saved).status() !== 200) throw new Error("solving failed");
   await set.getByText(`${solved + 1}/${total} solved`, { exact: true }).first().waitFor();
-  await page.getByRole("tab", { name: `Type 2 · Interview set (${solved + 1}/${total})` }).waitFor();
+  await page.getByRole("tab", { name: `Interview set (${solved + 1}/${total})` }).waitFor();
   await shot("desktop-interview-set", false);
 });
 
 await step("Assessments: optional quiz is taken like the main quiz", async () => {
   await page.goto(BASE + "/assessments", { waitUntil: "networkidle" });
+  await page.locator("summary").filter({hasText:"Scores & revision"}).click();
+  await page.locator("#month-1 > summary").click();
+  await page.locator("#month-1 section summary").first().click();
   await page.getByTestId("optional-quiz-stats").waitFor();
   await page.getByRole("link", { name: /Week 1 optional Java & Spring Boot quiz/ }).click();
   await page.getByRole("tab", { name: /Optional · Java & Spring Boot/ }).waitFor();
@@ -314,14 +340,14 @@ await step("No horizontal overflow on mobile pages", async () => {
 await step("Planner: previous day shows history", async () => {
   await page.goto(BASE + "/planner", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Previous day" }).click();
-  await page.getByText("Day summary").waitFor();
+  await page.getByRole("button",{name:/^Day summary/}).waitFor();
 });
 
 await step("Roadmap: every track filter, optional Java and topic sheets", async () => {
   await page.goto(BASE + "/roadmap", { waitUntil: "networkidle" });
-  await page.getByText("From fundamentals to offer-ready").waitFor();
+  await page.getByText("Your six-month plan").waitFor();
   const filters = page.getByRole("group", { name: "Filter by track" });
-  const weeks = page.locator('li[id^="week-"]');
+  const weeks = page.locator('details[id^="week-"]');
   if ((await weeks.count()) !== 26) throw new Error(`All tracks shows ${await weeks.count()} weeks`);
   for (const chip of ["DSA", "CS Core", "Python", "Design", "AI", "Interview", "Java"]) {
     await filters.getByRole("button", { name: new RegExp(`^${chip}`) }).click();
@@ -331,6 +357,8 @@ await step("Roadmap: every track filter, optional Java and topic sheets", async 
     if (!expected || shown !== expected) throw new Error(`${chip}: ${shown} weeks shown, summary says ${expected}`);
     if (chip !== "DSA" && shown >= 26) throw new Error(`${chip} filter did not hide weeks without its topics`);
   }
+  await page.locator("#month-1 > summary").click();
+  await page.locator("#week-1 > summary").click();
   await page.getByRole("button", { name: /Java Fundamentals & OOP in Java/ }).first().click();
   await page.getByText("Optional lessons", { exact: true }).waitFor();
   await page.getByText("Optional · not counted", { exact: true }).first().waitFor();
@@ -364,6 +392,16 @@ await step("Progress: dashboards, heatmap and monthly view", async () => {
   await page.goto(BASE + "/progress", { waitUntil: "networkidle" });
   await page.getByText("Where to put more effort").waitFor();
   await page.getByText("Study heatmap").waitFor();
+  if ((await page.locator("main h2").first().innerText()) !== "Study heatmap") throw new Error("Heatmap should be first");
+  if (await page.getByText("Track balance", {exact:true}).count()) throw new Error("Track balance still present");
+  for (const label of ["Topic-wise progress", "Burndown to your deadline", "Insights"]) {
+    const summary = page.locator("main summary").filter({hasText:label});
+    const panel = summary.locator("..");
+    if (await panel.evaluate(el=>el.open)) throw new Error(label+" should start closed");
+    await summary.click();
+    await panel.locator("summary + div").waitFor();
+    await summary.click();
+  }
   await page.waitForTimeout(1300);
   await shot("desktop-progress");
   await page.getByRole("tab", { name: "Monthly" }).click();
@@ -372,9 +410,10 @@ await step("Progress: dashboards, heatmap and monthly view", async () => {
 
 await step("Assessments: list and quiz flow with results", async () => {
   await page.goto(BASE + "/assessments", { waitUntil: "networkidle" });
-  await page.getByText("Test yourself every week").waitFor();
+  await page.getByText("Quizzes & assignments").waitFor();
+  if (await page.locator('details[id^="month-"]').count() !== 6) throw new Error("Expected six curriculum months");
   await shot("desktop-assessments", false);
-  await page.getByText("This week").first().click();
+  await page.getByRole("link",{name:/^Open week/}).click();
   await page.getByRole("button", { name: /Start quiz|Retake this set/ }).click();
   for (let i = 0; i < 10; i++) {
     await page.getByRole("radio").first().click();
@@ -434,7 +473,7 @@ await step("Mobile: dashboard with bottom navigation", async () => {
 
 await step("Mobile: bottom nav goes to planner", async () => {
   await m.getByRole("navigation", { name: "Primary" }).getByText("Planner").click();
-  await m.getByText("Study budget").waitFor();
+  await m.getByRole("button", {name:/^Study budget/}).click();
   await m.waitForTimeout(700);
   await m.screenshot({ path: `${OUT}mobile-planner.png`, fullPage: false });
 });
@@ -450,6 +489,36 @@ await step("Mobile: progress page", async () => {
   await m.getByText("Where to put more effort").waitFor();
   await m.waitForTimeout(1200);
   await m.screenshot({ path: `${OUT}mobile-progress.png`, fullPage: false });
+});
+
+await step("Manual task edits survive a reload", async () => {
+  await page.goto(BASE + "/planner", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Add task", exact: true }).last().click();
+  await page.getByPlaceholder("e.g. Mock interview with a friend").fill("E2E custom draft");
+  const created = api("/api/tasks/");
+  await page.getByRole("dialog").getByRole("button", { name: "Add task" }).click();
+  const task = await (await created).json();
+  const openEditor = async (date, title) => {
+    await page.goto(BASE + "/planner/" + date, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /^(Today.s tasks|Planned tasks)/ }).click();
+    await page.getByRole("button", { name: "More actions for " + title, exact: true }).click();
+    await page.getByRole("menuitem", { name: "Edit task & notes" }).click();
+  };
+  await openEditor(task.scheduled_date, task.title);
+  const form = page.getByRole("dialog").locator("form");
+  const title = form.locator("input[maxlength='200']");
+  await title.fill("  ");
+  if (await form.getByText("Save task").isEnabled()) throw new Error("Blank title allowed");
+  await title.fill("E2E revised draft");
+  await form.locator("textarea").fill("Test a boundary case");
+  await form.locator("input[type=number]").fill("35");
+  await form.locator("select").selectOption("1");
+  const saved = api("/tasks/" + task.id + "/");
+  await form.getByText("Save task").click();
+  const updated = await (await saved).json();
+  if (updated.id !== task.id || updated.estimated_minutes !== 35 || updated.priority !== 1) throw new Error("Task fields did not save");
+  await openEditor(updated.scheduled_date, "E2E revised draft");
+  if (await form.locator("textarea").inputValue() !== "Test a boundary case") throw new Error("Description did not persist");
 });
 
 await browser.close();

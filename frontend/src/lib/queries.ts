@@ -81,7 +81,45 @@ export const useSettings = () => useQuery({ queryKey: keys.settings, queryFn: ()
 export const useBilling = () => useQuery({ queryKey: keys.billing, queryFn: () => api.get<BillingOverview>("/billing/") });
 export const createOrder = (plan: string) => api.post<CheckoutOrder>("/billing/order/", { plan });
 export const useQuestionBank = (params: string) =>
-  useQuery({ queryKey: ["questions", params], queryFn: () => api.get<QuestionBank>(`/practice/?${params}`), placeholderData: keepPreviousData });
+  useQuery({ queryKey: ["questions", params], queryFn: ({signal}) => api.get<QuestionBank>(`/practice/?${params}`, signal), placeholderData: keepPreviousData });
+
+/** Load solved question URLs and topic facets in one request (paginating only past 100 solved). */
+export function useRevisionBank() {
+  const client = useQueryClient();
+  const cached = client
+    .getQueriesData<QuestionBank>({ queryKey: ["questions"] })
+    .map(([, data]) => data)
+    .find((data): data is QuestionBank => {
+      if (!data?.facets?.topics || !data.stats) return false;
+      if (data.stats.solved === 0) return true;
+      const visible = data.items.filter((item) => item.solved);
+      return new Set(visible.map((item) => item.key)).size === data.stats.solved;
+    });
+
+  const solved = useQuery({
+    queryKey: ["questions", "revision-solved-urls"],
+    enabled: !cached,
+    queryFn: async ({ signal }) => {
+      const urls: string[] = [];
+      let topics: QuestionBank["facets"]["topics"] | undefined;
+      for (let page = 1; ; page++) {
+        const result = await api.get<QuestionBank>(
+          `/practice/?sort=title&status=solved&page_size=100&page=${page}`, signal,
+        );
+        if (!topics) topics = result.facets.topics;
+        urls.push(...result.items.map((item) => item.url));
+        if (page >= result.pages) return { urls, topics };
+      }
+    },
+  });
+
+  return {
+    topics: cached?.facets.topics ?? solved.data?.topics,
+    urls: cached ? cached.items.filter((item) => item.solved).map((item) => item.url) : solved.data?.urls ?? [],
+    failed: !cached && solved.isError,
+    retry: () => solved.refetch(),
+  };
+}
 
 type Solved = { key: string; solved?: boolean; solution?: string };
 
@@ -279,7 +317,13 @@ export function useDeleteTask() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => api.delete<void>(`/tasks/${id}/`),
-    onSuccess: () => invalidatePlan(client),
+    onSuccess: (_data, id) => {
+      // Remove the deleted task query immediately so an open TaskSheet never refetches a 404.
+      client.removeQueries({ queryKey: keys.task(id) });
+      return Promise.all(
+        PLAN_KEYS.filter((key) => key !== "task").map((key) => client.invalidateQueries({ queryKey: [key] })),
+      );
+    },
     onError: (error) => toast.error(errorMessage(error)),
   });
 }

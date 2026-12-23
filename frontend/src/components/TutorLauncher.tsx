@@ -20,7 +20,9 @@ function bounds() {
   const width = document.documentElement.clientWidth;
   const nav = document.querySelector('nav[aria-label="Primary"]')?.getBoundingClientRect();
   const floor = nav?.height ? nav.top : window.innerHeight - (width < 1024 ? 82 : 0);
-  return { x: Math.max(1, width - 2 * EDGE - SIZE), y: Math.max(1, floor - 2 * EDGE - SIZE) };
+  const mobile = width < 1024;
+  const size = mobile ? 40 : SIZE;
+  return { mobile, size, x: Math.max(1, width - 2 * EDGE - size), y: Math.max(1, floor - 2 * EDGE - size) };
 }
 
 export function TutorLauncher({ open, onOpen }: { open: boolean; onOpen: (left: boolean) => void }) {
@@ -29,6 +31,7 @@ export function TutorLauncher({ open, onOpen }: { open: boolean; onOpen: (left: 
   const [area, setArea] = useState(bounds);
   const start = useRef<{ id: number; pointer: Point; position: Point } | null>(null);
   const dragged = useRef(false);
+  const touchHandled = useRef(false);
   useEffect(() => {
     const resize = () => setArea(bounds());
     resize();
@@ -39,6 +42,9 @@ export function TutorLauncher({ open, onOpen }: { open: boolean; onOpen: (left: 
     return () => { observer.disconnect(); window.removeEventListener("resize", resize); };
   }, []);
 
+  // On mobile the default position sits in the header, clear of the task controls.
+  const docked = area.mobile && position.x === HOME.x && position.y === HOME.y;
+  const originPoint = docked ? { x: 1 - 100 / area.x, y: 0 } : position;
   function move(point: Point, persist: boolean) {
     const next = { x: unit(point.x), y: unit(point.y) };
     setPosition(next);
@@ -60,7 +66,7 @@ export function TutorLauncher({ open, onOpen }: { open: boolean; onOpen: (left: 
     else if (offsets[event.key]) {
       event.preventDefault();
       const delta = offsets[event.key];
-      move({ x: position.x + (24 * delta.x) / area.x, y: position.y + (24 * delta.y) / area.y }, true);
+      move({ x: originPoint.x + (24 * delta.x) / area.x, y: originPoint.y + (24 * delta.y) / area.y }, true);
     }
   }
   return (
@@ -69,18 +75,32 @@ export function TutorLauncher({ open, onOpen }: { open: boolean; onOpen: (left: 
       <button type="button" aria-label="Open PrepTrack AI" aria-haspopup="dialog" aria-controls="prep-ai-panel" aria-expanded={open}
         aria-describedby="prep-ai-move-hint" title="PrepTrack AI · click to chat, drag to move"
         className="fixed z-[45] flex cursor-grab touch-none flex-col items-center justify-center rounded-full border-2 border-accent bg-ink-900 text-white shadow-[var(--shadow-lift)] select-none hover:bg-ink-800 active:cursor-grabbing"
-        style={{ left: EDGE + position.x * area.x, top: EDGE + position.y * area.y, width: SIZE, height: SIZE }}
+        style={{ left: EDGE + originPoint.x * area.x, top: docked ? 10 : EDGE + position.y * area.y, width: area.size, height: area.size }}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return;
           dragged.current = false;
-          start.current = { id: e.pointerId, pointer: { x: e.clientX, y: e.clientY }, position };
+          touchHandled.current = false;
+          start.current = { id: e.pointerId, pointer: { x: e.clientX, y: e.clientY }, position: originPoint };
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
-        onPointerMove={(e) => drag(e, false)} onPointerUp={(e) => drag(e, true)}
+        onPointerMove={(e) => drag(e, false)}
+        onPointerUp={(event) => {
+          if (start.current?.id !== event.pointerId) return;
+          drag(event, true);
+          // Browsers can suppress the synthetic click after a touch drag.
+          if (event.pointerType === "touch" && !dragged.current) {
+            touchHandled.current = true;
+            onOpen(originPoint.x < 0.5);
+          }
+        }}
         onLostPointerCapture={() => { start.current = null; }} onKeyDown={keyMove}
-        onClick={(e) => { if (!dragged.current || e.detail === 0) onOpen(position.x < 0.5); dragged.current = false; }}>
-        <Sparkles aria-hidden="true" className="size-5 text-accent-soft" />
-        <span aria-hidden="true" className="mt-0.5 text-[10px] leading-none font-bold tracking-widest">AI</span>
+        onClick={(event) => {
+          if (event.detail === 0 || (!dragged.current && !touchHandled.current)) onOpen(originPoint.x < 0.5);
+          touchHandled.current = false;
+          dragged.current = false;
+        }}>
+        <Sparkles aria-hidden="true" className="pointer-events-none size-4 lg:size-5 text-accent-soft" />
+        <span aria-hidden="true" className="pointer-events-none mt-0.5 text-[9px] lg:text-[10px] leading-none font-bold tracking-widest">AI</span>
       </button>
     </>
   );

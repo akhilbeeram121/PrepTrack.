@@ -48,7 +48,7 @@ function messageFrom(data: unknown, status: number): string {
   return status >= 500 ? "Something went wrong on the PrepTrack server." : `Request failed (${status}).`;
 }
 
-async function request<T>(path: string, method = "GET", body?: unknown, retried = false): Promise<T> {
+async function request<T>(path: string, method = "GET", body?: unknown, retried = false, signal?: AbortSignal): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (method !== "GET") headers["Content-Type"] = "application/json";
   if (auth) {
@@ -63,7 +63,7 @@ async function request<T>(path: string, method = "GET", body?: unknown, retried 
   }
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`/api${path}`, { signal,
       method,
       headers,
       credentials: "same-origin",
@@ -76,13 +76,13 @@ async function request<T>(path: string, method = "GET", body?: unknown, retried 
   const data = await res.json().catch(() => null);
   if (auth && res.status === 401) {
     // An expired access token: refresh once, then sign out if that fails too.
-    if (!retried) return request<T>(path, method, body, true);
+    if (!retried) return request<T>(path, method, body, true, signal);
     auth.signedOut();
   }
   if (!auth && res.status === 403 && !retried && typeof data?.detail === "string" && data.detail.includes("CSRF")) {
     csrfToken = null;
     await fetchCsrf();
-    return request<T>(path, method, body, true);
+    return request<T>(path, method, body, true, signal);
   }
   // The free trial ended while the app was open: let the app show the plans screen.
   if (res.status === 402) window.dispatchEvent(new Event("preptrack:payment-required"));
@@ -91,7 +91,7 @@ async function request<T>(path: string, method = "GET", body?: unknown, retried 
 }
 
 export const api = {
-  get: <T>(path: string) => request<T>(path),
+  get: <T>(path: string, signal?: AbortSignal) => request<T>(path,"GET",undefined,false,signal),
   post: <T>(path: string, body?: unknown) => request<T>(path, "POST", body),
   patch: <T>(path: string, body?: unknown) => request<T>(path, "PATCH", body),
   delete: <T>(path: string) => request<T>(path, "DELETE"),

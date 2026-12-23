@@ -117,7 +117,7 @@ def column_pattern(table: str, column: str) -> re.Pattern:
     return re.compile(rf'"{table}"\."{column}"')
 
 
-@override_settings(PREPTRACK_DATASET_PATH=FIXTURE_DATASET, TIME_ZONE="Asia/Kolkata")
+@override_settings(PREPTRACK_DATASET_PATH=FIXTURE_DATASET, TIME_ZONE="Asia/Kolkata", PREPTRACK_PAYMENTS=None)
 class SnapshotTests(ScopedTestCase):
     """Local single-learner mode against the committed demo plan and the small e2e dataset."""
 

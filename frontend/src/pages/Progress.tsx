@@ -3,12 +3,10 @@ import {
   ArrowDownUp,
   CalendarRange,
   CheckCircle2,
-  Clock3,
   Crosshair,
   Flame,
   Hourglass,
   ListTodo,
-  Radar as RadarIcon,
   Repeat,
   TrendingDown,
   TrendingUp,
@@ -17,7 +15,8 @@ import {
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
-import { BurndownChart, Heatmap, MonthlyChart, TrackRadar, WeekdayChart, WeeklyTrendChart } from "../components/charts";
+import { BurndownChart, Heatmap, MonthlyChart, WeekdayChart, WeeklyTrendChart } from "../components/charts";
+import { Disclosure } from "../components/Disclosure";
 import { TaskItem } from "../components/tasks";
 import { TrackChip, TrackIcon } from "../components/TrackIcon";
 import { Badge, Card, CardHeader, EmptyState, ErrorState, FadeIn, PageHeader, PageSkeleton, ProgressBar, Segmented, Stat, inputClass } from "../components/ui";
@@ -54,51 +53,21 @@ function TopicTable({ topics }: { topics: TopicProgress[] }) {
   }, [topics, track, status, sort]);
 
   return (
-    <Card className="p-5 sm:p-6">
-      <CardHeader
-        title="Topic-wise progress"
-        subtitle={`${topics.length} topics · lag = planned-by-today minus done`}
-        icon={<CalendarRange className="size-4" />}
-        action={
-          <div className="hidden items-center gap-2 md:flex">
-            <select aria-label="Filter by track" className={clsx(inputClass, "!w-auto !py-1.5 !text-[12.5px]")} value={track} onChange={(e) => setTrack(e.target.value)}>
-              <option value="all">All tracks</option>
-              {meta?.tracks.map((t) => (
-                <option key={t.slug} value={t.slug}>
-                  {t.short_name}
-                </option>
-              ))}
-            </select>
-            <select aria-label="Filter by status" className={clsx(inputClass, "!w-auto !py-1.5 !text-[12.5px]")} value={status} onChange={(e) => setStatus(e.target.value)}>
-              <option value="all">Any status</option>
-              {Object.entries(TOPIC_STATUS).map(([key, value]) => (
-                <option key={key} value={key}>
-                  {value.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        }
-      />
-      <div className="mt-3 flex gap-2 md:hidden">
-        <select aria-label="Filter by track" className={clsx(inputClass, "!py-1.5 !text-[12.5px]")} value={track} onChange={(e) => setTrack(e.target.value)}>
-          <option value="all">All tracks</option>
-          {meta?.tracks.map((t) => (
-            <option key={t.slug} value={t.slug}>
-              {t.short_name}
-            </option>
-          ))}
-        </select>
-        <select aria-label="Filter by status" className={clsx(inputClass, "!py-1.5 !text-[12.5px]")} value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="all">Any status</option>
-          {Object.entries(TOPIC_STATUS).map(([key, value]) => (
-            <option key={key} value={key}>
-              {value.label}
-            </option>
-          ))}
-        </select>
+    <div className="p-3 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-ink-600">Lag shows how much planned work is still unfinished today.</p>
+        <div className="grid w-full grid-cols-2 gap-2 sm:w-auto">
+          <select aria-label="Filter by track" className={clsx(inputClass,"min-w-0 text-xs")} value={track} onChange={e => setTrack(e.target.value)}>
+            <option value="all">All tracks</option>
+            {meta?.tracks.map(t => <option key={t.slug} value={t.slug}>{t.short_name}</option>)}
+          </select>
+          <select aria-label="Filter by status" className={clsx(inputClass,"min-w-0 text-xs")} value={status} onChange={e => setStatus(e.target.value)}>
+            <option value="all">Any status</option>
+            {Object.entries(TOPIC_STATUS).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
+          </select>
+        </div>
       </div>
-      <div className="-mx-5 mt-4 overflow-x-auto px-5 scrollbar-thin sm:-mx-6 sm:px-6">
+      <div className="mt-3 max-h-[55dvh] overflow-auto scrollbar-thin">
         <table className="w-full min-w-[760px] text-left text-[13px]">
           <thead>
             <tr className="border-b border-sand-200 text-[11.5px] text-ink-500">
@@ -165,7 +134,7 @@ function TopicTable({ topics }: { topics: TopicProgress[] }) {
         </table>
         {rows.length === 0 && <p className="py-8 text-center text-[13px] text-ink-500">No topics match these filters.</p>}
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -183,19 +152,27 @@ export default function Progress() {
   const delta = current && previous ? current.studied_minutes - previous.studied_minutes : 0;
 
   return (
-    <div className="space-y-5 lg:space-y-6">
+    <div className="space-y-3 lg:space-y-4">
       <PageHeader
         eyebrow={
           <>
             <TrendingUp className="size-3.5" /> Progress tracker
           </>
         }
-        title="Where you stand, and where to push"
-        subtitle={`Completed, pending and missed work across all ${data.topics.length} topics, with weekly and monthly performance and recommendations based on your leftover and postponed tasks.`}
+        title="Your study progress"
       />
 
       <FadeIn>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
+        <Card className="p-3 sm:p-5">
+          <CardHeader title="Study heatmap" subtitle={`Minutes studied each day of your plan · ${fmtDate(data.plan.start_date, "MMM d")} – ${fmtDate(data.plan.deadline, "MMM d, yyyy")}`} icon={<Flame className="size-4" />} />
+          <div className="mt-3">
+            <Heatmap cells={data.heatmap} today={data.today} />
+          </div>
+        </Card>
+      </FadeIn>
+
+      <FadeIn>
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-5 max-sm:[&>.card]:p-3 max-sm:[&_.label-caps]:text-[10px] max-sm:[&_.size-8]:size-6">
           <Stat label="Completed" tone="sage" icon={<CheckCircle2 className="size-4" />} value={counts.completed} hint={`${data.completion.percent.toFixed(1)}% of all work`} />
           <Stat label="Pending" tone="amber" icon={<ListTodo className="size-4" />} value={counts.pending} hint={`${fmtHours(projection.remaining_minutes)} of work left`} />
           <Stat label="Missed" tone="brick" icon={<XCircle className="size-4" />} value={counts.missed} hint={`${counts.missed_open} still open · ${counts.missed_events} misses total`} />
@@ -205,8 +182,9 @@ export default function Progress() {
       </FadeIn>
 
       <FadeIn delay={0.04}>
-        <Card className="p-5 sm:p-6">
+        <Card className="p-3 sm:p-5">
           <CardHeader
+            className="max-sm:flex-col"
             title={period === "weekly" ? "Weekly performance" : "Monthly performance"}
             subtitle={period === "weekly" ? "Planned vs studied minutes, curriculum coverage and quiz score per week" : "Studied minutes by track and coverage per month"}
             action={
@@ -254,9 +232,9 @@ export default function Progress() {
         </Card>
       </FadeIn>
 
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+      <div className="grid items-start gap-3 lg:grid-cols-12 lg:gap-4">
         <FadeIn delay={0.06} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
+          <Card className="p-3 sm:p-5">
             <CardHeader title="Where to put more effort" subtitle="Ranked by lag, open misses, postponed work and quiz accuracy" icon={<Crosshair className="size-4" />} />
             {data.focus.length === 0 ? (
               <div className="mt-4">
@@ -293,48 +271,8 @@ export default function Progress() {
             )}
           </Card>
         </FadeIn>
-        <FadeIn delay={0.08} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader title="Track balance" subtitle="Completed vs expected by today" icon={<RadarIcon className="size-4" />} />
-            <TrackRadar tracks={data.tracks} height={300} />
-            <ul className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
-              {data.tracks.map((t) => (
-                <li key={t.slug} className="flex items-center justify-between rounded-xl bg-sand-50 px-3 py-2 ring-1 ring-sand-200">
-                  <span className="flex items-center gap-1.5 text-ink-700">
-                    <span className="size-2 rounded-full" style={{ background: t.color }} /> {t.short_name}
-                  </span>
-                  <span className={clsx("font-semibold tabular", t.lag_minutes >= 30 ? "text-amber" : "text-ink-900")}>{t.percent.toFixed(0)}%</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </FadeIn>
-      </div>
-
-      <FadeIn delay={0.1}>
-        <Card className="p-5 sm:p-6">
-          <CardHeader title="Study heatmap" subtitle={`Minutes studied each day of your plan · ${fmtDate(data.plan.start_date, "MMM d")} – ${fmtDate(data.plan.deadline, "MMM d, yyyy")}`} icon={<Flame className="size-4" />} />
-          <div className="mt-5">
-            <Heatmap cells={data.heatmap} today={data.today} />
-          </div>
-        </Card>
-      </FadeIn>
-
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        <FadeIn delay={0.12} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader
-              title="Burndown to your deadline"
-              subtitle={`Remaining work vs the ideal pace · projected finish ${projection.projected_finish ? fmtDate(projection.projected_finish, "MMM d, yyyy") : "—"}`}
-              icon={<Clock3 className="size-4" />}
-            />
-            <div className="mt-4">
-              <BurndownChart points={data.burndown} deadline={data.plan.deadline} height={280} />
-            </div>
-          </Card>
-        </FadeIn>
         <FadeIn delay={0.14} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
+          <Card className="p-3 sm:p-5">
             <CardHeader title="Consistency by weekday" subtitle="Share of planned minutes done on the day" icon={<CalendarRange className="size-4" />} />
             <div className="mt-4">
               <WeekdayChart rows={data.weekday} height={240} />
@@ -343,27 +281,22 @@ export default function Progress() {
         </FadeIn>
       </div>
 
-      <FadeIn delay={0.16}>
+      <Disclosure title="Topic-wise progress" detail={`${data.topics.length} topics`}>
         <TopicTable topics={data.topics} />
-      </FadeIn>
+      </Disclosure>
 
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-        <FadeIn delay={0.18} className="lg:col-span-7">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader title="Leftover & postponed tasks" subtitle="Missed, postponed or past-deadline work that still needs you" icon={<Hourglass className="size-4" />} />
-            <div className="-mx-2 mt-3 max-h-[440px] space-y-0.5 overflow-y-auto scrollbar-thin">
-              {data.leftover_tasks.length === 0 ? (
-                <EmptyState icon={<CheckCircle2 className="size-5" />} title="No leftovers" detail="Nothing missed or postponed right now." />
-              ) : (
-                data.leftover_tasks.map((task) => <TaskItem key={task.id} task={task} today={data.today} variant={task.scheduled_date === data.today ? "today" : "list"} showDate compact />)
-              )}
-            </div>
-          </Card>
-        </FadeIn>
-        <FadeIn delay={0.2} className="lg:col-span-5">
-          <Card className="h-full p-5 sm:p-6">
-            <CardHeader title="Insights" subtitle="Generated from your history" icon={<TrendingUp className="size-4" />} />
-            <div className="mt-4">
+      <Disclosure title="Burndown to your deadline" detail={`${fmtHours(projection.remaining_minutes)} left`}>
+        <div className="p-3 sm:p-5">
+          <p className="mb-3 text-xs text-ink-600">
+            Remaining work vs. ideal pace · Projected finish {projection.projected_finish ? fmtDate(projection.projected_finish, "MMM d, yyyy") : "unavailable"}
+          </p>
+          <BurndownChart points={data.burndown} deadline={data.plan.deadline} height={260} />
+        </div>
+      </Disclosure>
+
+      <Disclosure title="Insights" detail={`${data.quiz_history.length} quiz results`}>
+        <div className="p-3 sm:p-5">
+            <div>
               <InsightList items={data.insights} />
             </div>
             {data.quiz_history.length > 0 && (
@@ -382,9 +315,21 @@ export default function Progress() {
                 </ul>
               </div>
             )}
+        </div>
+      </Disclosure>
+
+        <FadeIn delay={0.18}>
+          <Card className="p-3 sm:p-5">
+            <CardHeader title="Leftover & postponed tasks" subtitle="Missed, postponed or past-deadline work that still needs you" icon={<Hourglass className="size-4" />} />
+            <div className="-mx-2 mt-3 max-h-[440px] space-y-0.5 overflow-y-auto scrollbar-thin">
+              {data.leftover_tasks.length === 0 ? (
+                <EmptyState icon={<CheckCircle2 className="size-5" />} title="No leftovers" detail="Nothing missed or postponed right now." />
+              ) : (
+                data.leftover_tasks.map((task) => <TaskItem key={task.id} task={task} today={data.today} variant={task.scheduled_date === data.today ? "today" : "list"} showDate compact />)
+              )}
+            </div>
           </Card>
         </FadeIn>
-      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
+import { Link } from "react-router";
 import clsx from "clsx";
-import { BookMarked, Building2, CheckCircle2, ChevronLeft, ChevronRight, Database, Flame, Layers3, Search, Terminal, X } from "lucide-react";
+import { BookMarked, Building2, CheckCircle2, ChevronLeft, ChevronRight, Database, Layers3, Search, Terminal, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 
@@ -24,6 +25,8 @@ export default function Questions() {
   const page = Math.max(1, Number(params.get("page")) || 1);
   const [search, setSearch] = useState(params.get("q") ?? "");
 
+  const urlSearch = params.get("q") ?? "";
+  useEffect(()=>setSearch(urlSearch),[urlSearch]);
   const apiParams = useMemo(() => {
     const query = new URLSearchParams({ sort: view, page: String(page), page_size: "40" });
     for (const key of FILTERS) {
@@ -42,7 +45,7 @@ export default function Questions() {
       else next.delete(key);
     }
     if (!keepPage) next.delete("page");
-    setParams(next, { replace: true });
+    setParams(next, { replace: "q" in changes });
   };
 
   useEffect(() => {
@@ -79,6 +82,7 @@ export default function Questions() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
+      <Link className="inline-block rounded-xl bg-accent-soft px-4 py-3 font-semibold text-accent-strong" to="/revision">Quick Revision · Patterns →</Link>
       <PageHeader
         eyebrow={
           <>
@@ -86,7 +90,7 @@ export default function Questions() {
           </>
         }
         title="Previously asked FAANG questions"
-        subtitle="Sort company-wise or topic-wise, see what is most likely to come up next, and solve anything on any day. Ticking a question never changes your study plan."
+        subtitle="Sort company-wise or topic-wise, see what is most frequently reported, and solve anything on any day. Ticking a question never changes your study plan."
       />
 
       <FadeIn>
@@ -153,12 +157,15 @@ export default function Questions() {
             );
           })}
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="relative sm:col-span-2 lg:col-span-1">
+        <div className="space-y-2">
+          <label className="relative block">
             <span className="sr-only">Search questions</span>
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" />
             <input className={clsx(selectClass, "pl-9")} placeholder="Search title, topic or tag" value={search} maxLength={80} onChange={(e) => setSearch(e.target.value)} />
           </label>
+          <div className="flex flex-wrap gap-2">{FILTERS.filter(k=>params.get(k)).map(k=><button className="rounded-xl bg-sand-100 p-2 text-xs [overflow-wrap:anywhere]" key={k} onClick={()=>update({[k]:null})}>{k} · {params.get(k)} ×</button>)}</div>
+          <details><summary className="cursor-pointer py-3 text-sm font-medium">Advanced filters</summary>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           <select aria-label="Topic" className={selectClass} value={params.get("topic") ?? ""} onChange={(e) => update({ topic: e.target.value || null })}>
             <option value="">All topics</option>
             {Object.entries(topicsByCategory).map(([category, topics]) => (
@@ -200,7 +207,7 @@ export default function Questions() {
           <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-[13px] text-ink-700 ring-1 ring-sand-300">
             <input type="checkbox" className="size-4 accent-[var(--color-ink-900)]" checked={params.get("free") === "1"} onChange={(e) => update({ free: e.target.checked ? "1" : null })} />
             Free problems only
-          </label>
+          </label></div></details>
         </div>
       </Card>
 
@@ -209,9 +216,8 @@ export default function Questions() {
           <span aria-live="polite">
             {data.total ? `Showing ${first}–${last} of ${data.total.toLocaleString()} ${unit}` : "No matching questions"}
           </span>
-          <span className="inline-flex items-center gap-1.5" title={SCORE_HELP}>
-            <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-semibold text-accent-strong">87</span> expected score ·
-            <Flame className="size-3.5 text-accent" /> reported in the last 30 days
+          <span className="text-xs text-ink-600" title={SCORE_HELP}>
+            Expected score 0–100 · A dash means no score is available
           </span>
         </div>
         {data.items.length === 0 ? (
@@ -229,7 +235,7 @@ export default function Questions() {
                       <span className="text-[12px] text-ink-500">{data.groups[group]?.toLocaleString()} questions</span>
                     </li>
                   )}
-                  <QuestionRow question={question} highlightCompany={view === "company" ? group : company || null} showTopic={view !== "topic"} />
+                  <QuestionRow question={question} highlightCompany={view === "company" ? group : company || null} compact />
                 </Fragment>
               );
             })}

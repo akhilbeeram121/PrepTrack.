@@ -1,13 +1,13 @@
 import clsx from "clsx";
-import { motion } from "framer-motion";
-import { ArrowRight, BookMarked, BookOpen, Check, CirclePlay, ExternalLink, Locate, Map as MapIcon, Target } from "lucide-react";
+import { MonthBlock } from "../components/MonthBlock";
+import { ArrowRight, BookMarked, BookOpen, ChevronDown, CirclePlay, ExternalLink, Locate, Map as MapIcon, Target } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
 import { Sheet } from "../components/overlay";
 import { TaskItem } from "../components/tasks";
 import { TrackChip, TrackIcon } from "../components/TrackIcon";
-import { Badge, Button, Card, ErrorState, FadeIn, PageHeader, PageSkeleton, ProgressBar, ProgressRing } from "../components/ui";
+import { Badge, Button, Card, ErrorState, PageHeader, PageSkeleton, ProgressBar, ProgressRing } from "../components/ui";
 import { fmtDate, fmtHours, plural } from "../lib/format";
 import { useRoadmap, useTopic } from "../lib/queries";
 import type { RoadmapMonth, RoadmapWeek, Stack, TopicProgress, Track, TrackSlug } from "../lib/types";
@@ -23,30 +23,12 @@ const WEEK_STATUS = {
   upcoming: { label: "Upcoming", tone: "neutral" as const },
 };
 
-function StatusDot({ status }: { status: RoadmapWeek["status"] }) {
-  if (status === "done")
-    return (
-      <span className="grid size-6 place-items-center rounded-full bg-sage text-[#fff] ring-4 ring-canvas">
-        <Check className="size-3.5" strokeWidth={3} />
-      </span>
-    );
-  if (status === "current")
-    return (
-      <span className="relative grid size-6 place-items-center rounded-full bg-accent ring-4 ring-canvas">
-        <span className="absolute inset-0 animate-ping rounded-full bg-accent/40" />
-        <span className="size-2 rounded-full bg-white" />
-      </span>
-    );
-  if (status === "behind") return <span className="grid size-6 place-items-center rounded-full bg-amber-soft ring-4 ring-canvas"><span className="size-2.5 rounded-full bg-amber" /></span>;
-  return <span className="block size-6 rounded-full border-2 border-sand-300 bg-white ring-4 ring-canvas" />;
-}
-
 function TopicPill({ topic, onOpen }: { topic: TopicProgress; onOpen: () => void }) {
   return (
     <button
       onClick={onOpen}
       className={clsx(
-        "group flex w-full cursor-pointer flex-col gap-2 rounded-2xl p-3.5 text-left ring-1 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]",
+        "group flex w-full cursor-pointer flex-col gap-2 rounded-xl p-2.5 text-left ring-1 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]",
         topic.optional ? "border border-dashed border-sand-400 bg-sand-50/70 ring-transparent" : "bg-white ring-sand-200 hover:ring-sand-300",
       )}
     >
@@ -55,7 +37,7 @@ function TopicPill({ topic, onOpen }: { topic: TopicProgress; onOpen: () => void
           <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${topic.track.color}18`, color: topic.track.color }}>
             <TrackIcon track={topic.track} className="size-3.5" />
           </span>
-          <span className="truncate text-[13.5px] font-semibold text-ink-900">{topic.name}</span>
+          <span className="text-[13px] font-semibold text-ink-900">{topic.name}</span>
         </span>
         <span className="shrink-0 text-[12px] font-semibold text-ink-700 tabular">{Math.round(topic.percent)}%</span>
       </span>
@@ -195,7 +177,15 @@ export default function Roadmap() {
   if (isLoading) return <PageSkeleton />;
   if (error || !data) return <ErrorState error={error} onRetry={() => refetch()} />;
 
-  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const jump = (id: string) => {
+    const week = document.getElementById(id);
+    if (!(week instanceof HTMLDetailsElement)) return;
+    const month = week.parentElement?.closest("details");
+    if (month) month.open = true;
+    week.open = true;
+    week.querySelector("summary")?.focus({ preventScroll: true });
+    week.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
   const tracks: Track[] = [...data.tracks, ...data.optional_tracks];
   const selected = tracks.find((t) => t.slug === filter) ?? null;
   const optionalFilter = data.optional_tracks.some((t) => t.slug === filter);
@@ -208,7 +198,6 @@ export default function Roadmap() {
   const filtered = sum(months.flatMap((m) => m.visible.flatMap(topicsFor)));
   const target = visibleWeeks.find((w) => w >= data.plan.current_week) ?? visibleWeeks[visibleWeeks.length - 1];
   const monthPercent = (month: RoadmapMonth & { visible: RoadmapWeek[] }) => (filter === "all" ? month.percent : sum(month.visible.flatMap(topicsFor)).percent);
-  const shownMonths = new Map(months.map((m) => [m.month, m]));
 
   return (
     <div>
@@ -218,8 +207,8 @@ export default function Roadmap() {
             <MapIcon className="size-3.5" /> Six-month roadmap
           </>
         }
-        title="From fundamentals to offer-ready"
-        subtitle={`26 weeks of pattern-wise DSA, CS fundamentals, ${STACK_LABEL[data.plan.stack]}, LLD/HLD, AI agents and interview prep, with ${STACK_LABEL[data.plan.optional_stack]} as an optional extra · ${fmtDate(data.plan.start_date, "MMM d")} → ${fmtDate(data.plan.deadline, "MMM d, yyyy")}`}
+        title="Your six-month plan"
+        subtitle={`${fmtDate(data.plan.start_date, "MMM d")} – ${fmtDate(data.plan.deadline, "MMM d, yyyy")} · ${STACK_LABEL[data.plan.stack]} with optional ${STACK_LABEL[data.plan.optional_stack]}`}
         actions={
           target !== undefined && (
             <Button variant="primary" icon={<Locate className="size-4" />} onClick={() => jump(`week-${target}`)}>
@@ -228,40 +217,6 @@ export default function Roadmap() {
           )
         }
       />
-
-      <FadeIn>
-        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-          {data.months.map((month) => {
-            const shown = shownMonths.get(month.month);
-            return (
-              <button
-                key={month.month}
-                disabled={!shown}
-                onClick={() => jump(`month-${month.month}`)}
-                className={clsx(
-                  "cursor-pointer rounded-2xl p-4 text-left ring-1 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)] disabled:cursor-default disabled:opacity-45 disabled:hover:translate-y-0 disabled:hover:shadow-none",
-                  month.is_current ? "bg-ink-900 text-sand-50 ring-ink-900" : "bg-white ring-sand-200",
-                )}
-              >
-                <div className={clsx("label-caps", month.is_current && "!text-sand-300")}>Month {month.month}</div>
-                <div className="mt-1.5 line-clamp-2 min-h-[36px] text-[13.5px] leading-snug font-semibold">{month.title}</div>
-                <div className="mt-3 flex items-center justify-between text-[11.5px]">
-                  <span className={month.is_current ? "text-sand-300" : "text-ink-500"}>{shown ? fmtDate(month.start, "MMM d") : `No ${selected?.short_name ?? ""} topics`}</span>
-                  <span className="font-semibold tabular">{shown ? monthPercent(shown) : 0}%</span>
-                </div>
-                <div className={clsx("mt-1.5 h-1.5 overflow-hidden rounded-full", month.is_current ? "bg-white/15" : "bg-sand-100")}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${shown ? monthPercent(shown) : 0}%` }}
-                    transition={{ duration: 0.9 }}
-                    className={clsx("h-full rounded-full", month.is_current ? "bg-accent" : "bg-ink-800")}
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </FadeIn>
 
       <div className="sticky top-[60px] z-10 -mx-4 mb-4 flex gap-2 overflow-x-auto bg-canvas/85 px-4 py-2.5 backdrop-blur-xl no-scrollbar lg:top-[68px] lg:mx-0 lg:rounded-2xl lg:px-0" role="group" aria-label="Filter by track">
         <button
@@ -316,52 +271,35 @@ export default function Roadmap() {
         </Card>
       )}
 
-      <div className="space-y-10">
-        {months.map((month) => (
-          <section key={month.month} id={`month-${month.month}`} className="scroll-mt-32">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="label-caps">
-                  Month {month.month} · {fmtDate(month.start, "MMM d")} – {fmtDate(month.end, "MMM d")}
-                </div>
-                <h2 className="mt-1 font-display text-[24px] font-medium tracking-tight">{month.title}</h2>
-                <p className="mt-1 text-[13px] text-ink-600">{month.subtitle}</p>
-              </div>
-              <div className="w-full max-w-[220px]">
-                <div className="mb-1 flex justify-between text-[12px] text-ink-500">
-                  <span>{selected ? `${selected.short_name} progress` : "Month progress"}</span>
-                  <span className="font-semibold text-ink-900">{monthPercent(month)}%</span>
-                </div>
-                <ProgressBar value={monthPercent(month)} color={selected?.color ?? "var(--color-accent)"} height={6} />
-              </div>
-            </div>
-            <ol className="relative space-y-4 border-l-2 border-dashed border-sand-300 pl-7 sm:pl-9">
+      <div className="space-y-2.5">
+        {months.map(month => (
+          <MonthBlock key={month.month} month={month.month} current={month.is_current}
+            title={month.title} dates={`${fmtDate(month.start,"MMM d")} – ${fmtDate(month.end,"MMM d")}`}
+            percent={monthPercent(month)} caption={`${plural(month.visible.length,"week")} · ${monthPercent(month)}%`}>
+            <p className="pt-3 pb-1 text-xs text-ink-600">{month.subtitle}</p>
+            <div className="divide-y divide-sand-200">
               {month.visible.map((week) => {
                 const topics = topicsFor(week);
                 const stats = filter === "all" ? { total: week.total_minutes, percent: week.percent } : sum(topics);
                 const status = WEEK_STATUS[week.status];
                 return (
-                  <li key={week.week} id={`week-${week.week}`} className="relative scroll-mt-36">
-                    <span className="absolute top-5 -left-[41px] sm:-left-[49px]">
-                      <StatusDot status={week.status} />
-                    </span>
-                    <Card className={clsx("p-4 sm:p-5", week.status === "current" && "ring-2 ring-accent/40")}>
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[12px] font-semibold text-ink-500">
-                              Week {week.week} · {fmtDate(week.start, "MMM d")} – {fmtDate(week.end, "MMM d")}
-                            </span>
-                            <Badge tone={status.tone}>{status.label}</Badge>
-                          </div>
-                          <h3 className="mt-1.5 text-[16px] font-semibold tracking-tight text-ink-900">{week.theme}</h3>
-                        </div>
-                        <div className="flex items-center gap-2 text-[12px] text-ink-500">
-                          <Target className="size-3.5" /> {fmtHours(stats.total)} · <span className="font-semibold text-ink-900">{stats.percent}%</span>
-                        </div>
-                      </div>
+                  <details key={week.week} id={`week-${week.week}`} className="group/week scroll-mt-36">
+                    <summary className="flex items-center gap-2 py-3">
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2 text-xs text-ink-600">
+                          Week {week.week} · {fmtDate(week.start, "MMM d")} – {fmtDate(week.end, "MMM d")}
+                          <Badge tone={status.tone}>{status.label}</Badge>
+                        </span>
+                        <span className="mt-1 block text-sm font-medium">{week.theme}</span>
+                        <span className="mt-1 flex items-center gap-1 text-xs text-ink-600">
+                          <Target className="size-3.5" /> {fmtHours(stats.total)} · {stats.percent}% · {plural(topics.length,"topic")}
+                        </span>
+                      </span>
+                      <ChevronDown className="size-4 shrink-0 group-open/week:rotate-180" />
+                    </summary>
+                    <div className="pb-3">
                       {topics.length > 0 ? (
-                        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                           {topics.map((topic) => (
                             <TopicPill key={topic.id} topic={topic} onOpen={() => setTopicId(topic.id)} />
                           ))}
@@ -386,12 +324,12 @@ export default function Roadmap() {
                           ))}
                         </div>
                       )}
-                    </Card>
-                  </li>
+                    </div>
+                  </details>
                 );
               })}
-            </ol>
-          </section>
+            </div>
+          </MonthBlock>
         ))}
       </div>
       <TopicSheet id={topicId} onClose={() => setTopicId(null)} stack={data.plan.stack} />

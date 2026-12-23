@@ -1,10 +1,11 @@
-import clsx from "clsx";
-import { ArrowRight, Award, ClipboardCheck, Layers, Lock, Sparkles, Target, TrendingDown } from "lucide-react";
+import { MonthBlock } from "../components/MonthBlock";
+import { Disclosure } from "../components/Disclosure";
+import { ArrowRight, Award, ClipboardCheck, Layers, Sparkles, Target, TrendingDown } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
 import { trackColor } from "../components/TrackIcon";
-import { Badge, Card, ErrorState, FadeIn, PageHeader, PageSkeleton, ProgressRing, Segmented, Stat } from "../components/ui";
+import { Badge, Card, ErrorState, FadeIn, PageHeader, PageSkeleton, Segmented, Stat } from "../components/ui";
 import { fmtDate } from "../lib/format";
 import { useAssessments, useMeta } from "../lib/queries";
 import type { Stack } from "../lib/types";
@@ -23,18 +24,28 @@ export default function Assessments() {
 
   const items = data.items.filter((item) => filter === "all" || item.status === filter);
 
+  // Curriculum months follow the same boundaries as curriculum.month_of_week.
+  const groups = [4, 8, 13, 17, 22, 26].map((end, index, ends) => {
+    const start = (ends[index - 1] ?? 0) + 1;
+    const weeks = items.filter(item => item.week >= start && item.week <= end);
+    return { month: index + 1, start, end, weeks };
+  });
+
   return (
-    <div className="space-y-5 lg:space-y-6">
+    <div className="space-y-3">
       <PageHeader
         eyebrow={
           <>
             <ClipboardCheck className="size-3.5" /> Weekly assessments
           </>
         }
-        title="Test yourself every week"
-        subtitle={`Two assignments every week. Type 1 is a concept quiz generated from the topics you covered; weak topics get revision tasks automatically. Type 2 is an interview set of previously asked and highly expected FAANG questions for the week's topics. Your optional ${STACK_LABEL[data.optional_stack]} track has its own weekly quiz and interview set.`}
+        title="Quizzes & assignments"
+        actions={<Link className="rounded-xl bg-ink-900 px-4 py-3 text-sm font-medium text-sand-50" to={`/assessments/${data.current_week}`}>Open week {data.current_week} →</Link>}
       />
 
+      <Disclosure title="Scores & revision" detail={`${data.stats.taken}/${data.items.length} quizzes`}>
+        <div className="space-y-3 p-3">
+          <p className="text-xs leading-relaxed text-ink-600">Each week includes a concept quiz and an interview set. Weak quiz topics generate revision tasks. The optional {STACK_LABEL[data.optional_stack]} track has separate assignments.</p>
       <FadeIn>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat label="Quizzes taken" tone="slate" icon={<ClipboardCheck className="size-4" />} value={data.stats.taken} hint={`of ${data.items.length} weeks`} />
@@ -73,9 +84,11 @@ export default function Assessments() {
         </FadeIn>
       )}
 
-      <div className="flex justify-end">
+        </div>
+      </Disclosure>
+      <div className="flex justify-start">
         <Segmented
-          size="sm"
+          size="sm" className="max-w-full [&_button]:min-h-10 [&_button]:px-2"
           value={filter}
           onChange={setFilter}
           options={[
@@ -87,101 +100,64 @@ export default function Assessments() {
         />
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-        {items.map((item, index) => {
-          const current = item.week === data.current_week;
-          const locked = item.status === "locked";
-          const optional = item.optional;
-          return (
-            <FadeIn key={item.week} delay={Math.min(index * 0.02, 0.3)}>
-              <div
-                className={clsx(
-                  "card relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
-                  current && "ring-2 ring-accent/45",
-                  locked && "bg-sand-50/70",
-                )}
-              >
-              <Link to={`/assessments/${item.week}`} className="group flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="label-caps">Week {item.week}</span>
-                      {current && <Badge tone="accent">This week</Badge>}
+      {!items.length && <p className="py-4 text-sm text-ink-600">No weeks match this filter. Select All to see your full plan.</p>}
+      {groups.map(({month, start, end, weeks}) => {
+        if (!weeks.length) return null;
+        const completed = weeks.filter(item => item.status === "completed").length;
+        const solved = weeks.reduce((sum, item) => sum + item.interview_set.solved, 0);
+        const total = weeks.reduce((sum, item) => sum + item.interview_set.total, 0);
+        return (
+          <MonthBlock key={month} month={month} current={weeks.some(item => item.week === data.current_week)}
+            dates={`Weeks ${start}–${end}`}
+            title={`${completed}/${weeks.length} quizzes complete`}
+            caption={`${solved}/${total} solved`}
+            percent={100 * completed / weeks.length}>
+            <div className="divide-y divide-sand-200">
+              {weeks.map(item => {
+                const path = `/assessments/${item.week}`;
+                const optional = item.optional;
+                const locked = item.status === "locked";
+                return (
+                  <section key={item.week} className="py-3">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600">
+                      Week {item.week} · {fmtDate(item.start,"MMM d")} – {fmtDate(item.end,"MMM d")}
+                      {item.week === data.current_week && <Badge tone="accent">This week</Badge>}
+                      {locked && <Badge>Unlocks {fmtDate(item.start,"MMM d")}</Badge>}
                     </div>
-                    <h3 className={clsx("mt-1.5 line-clamp-2 text-[15px] leading-snug font-semibold", locked ? "text-ink-600" : "text-ink-900")}>{item.theme}</h3>
-                    <p className="mt-1 text-[12px] text-ink-500">
-                      {fmtDate(item.start, "MMM d")} – {fmtDate(item.end, "MMM d")}
-                    </p>
-                  </div>
-                  {item.status === "completed" ? (
-                    <ProgressRing value={item.best_score ?? 0} size={56} stroke={6} color={(item.best_score ?? 0) < 60 ? "var(--color-brick)" : (item.best_score ?? 0) < 80 ? "var(--color-amber)" : "var(--color-sage)"}>
-                      <span className="text-[12.5px] font-semibold tabular">{Math.round(item.best_score ?? 0)}%</span>
-                    </ProgressRing>
-                  ) : locked ? (
-                    <span className="grid size-11 place-items-center rounded-2xl bg-white text-ink-400 ring-1 ring-sand-200">
-                      <Lock className="size-4" />
-                    </span>
-                  ) : (
-                    <span className="grid size-11 place-items-center rounded-2xl bg-ink-900 text-sand-50">
-                      <ClipboardCheck className="size-4" />
-                    </span>
-                  )}
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {item.topics.slice(0, 4).map((topic) => (
-                    <span key={topic.id} className="inline-flex items-center gap-1.5 rounded-lg bg-sand-100 px-2 py-0.5 text-[11.5px] text-ink-700">
-                      <span className="size-1.5 rounded-full" style={{ background: trackColor(topic.track, meta?.tracks) }} />
-                      {topic.name}
-                    </span>
-                  ))}
-                  {item.topics.length > 4 && <span className="text-[11.5px] text-ink-500">+{item.topics.length - 4} more</span>}
-                </div>
-                {item.weak_topics.length > 0 && (
-                  <p className="mt-3 text-[12px] text-brick">Weak: {item.weak_topics.join(", ")}</p>
-                )}
-                <div className="mt-4 grid grid-cols-2 gap-2 text-[11.5px]">
-                  <span className="rounded-xl bg-sand-50 px-2.5 py-2 ring-1 ring-sand-200">
-                    <span className="block font-semibold text-ink-800">Type 1 · Concept quiz</span>
-                    <span className="text-ink-500">
-                      {item.status === "completed" ? `Best ${Math.round(item.best_score ?? 0)}%` : locked ? "Locked" : `${item.question_count} questions`}
-                    </span>
-                  </span>
-                  <span className="rounded-xl bg-sand-50 px-2.5 py-2 ring-1 ring-sand-200">
-                    <span className="block font-semibold text-ink-800">Type 2 · Interview set</span>
-                    <span className={item.interview_set.total && item.interview_set.solved === item.interview_set.total ? "text-sage" : "text-ink-500"}>
-                      {item.interview_set.solved}/{item.interview_set.total} solved
-                    </span>
-                  </span>
-                </div>
-                <div className="mt-auto flex items-center justify-between pt-4 text-[12.5px]">
-                  <span className="text-ink-500">
-                    {locked ? `Unlocks ${fmtDate(item.start, "MMM d")}` : item.attempts ? `${item.attempts} attempt${item.attempts > 1 ? "s" : ""}` : `${item.question_count} questions`}
-                  </span>
-                  <span className={clsx("inline-flex items-center gap-1 font-medium", locked ? "text-ink-500" : "text-accent-strong")}>
-                    {locked ? "Preview" : item.status === "completed" ? "Results" : "Start"} <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-              <Link
-                to={`/assessments/${item.week}?track=optional`}
-                aria-label={`Week ${item.week} optional ${STACK_LABEL[data.optional_stack]} quiz`}
-                className="group flex items-center justify-between gap-2 border-t border-dashed border-sand-200 px-5 py-2.5 text-[12px] text-ink-600 transition hover:bg-sand-50"
-              >
-                <span className="flex min-w-0 items-center gap-1.5">
-                  <Layers className="size-3.5 shrink-0 text-ink-400" />
-                  <span className="truncate">Optional · {STACK_LABEL[data.optional_stack]}</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-1 font-medium text-ink-700">
-                  {optional.status === "completed" ? `Best ${Math.round(optional.best_score ?? 0)}%` : optional.status === "locked" ? "Locked" : `${optional.question_count} questions`}
-                  {optional.interview_set.total > 0 && ` · ${optional.interview_set.solved}/${optional.interview_set.total} solved`}
-                  <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-              </div>
-            </FadeIn>
-          );
-        })}
-      </div>
+                    <h3 className="my-2 text-sm font-semibold">{item.theme}</h3>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <Link to={path} className="rounded-xl bg-accent-soft p-2.5 text-accent-strong">
+                        <span className="block font-semibold">{locked ? "Preview quiz" : item.status === "completed" ? "Quiz results" : "Start quiz"} →</span>
+                        {item.best_score == null ? `${item.question_count} questions` : `Best ${Math.round(item.best_score)}%`}
+                      </Link>
+                      <Link to={path+"?set=interview"} className="rounded-xl bg-sand-100 p-2.5 text-ink-700">
+                        <span className="block font-semibold">Interview set →</span>
+                        {item.interview_set.solved}/{item.interview_set.total} solved
+                      </Link>
+                    </div>
+                    <details className="text-xs text-ink-600">
+                      <summary className="py-3 font-medium">Topics & optional {STACK_LABEL[data.optional_stack]}</summary>
+                      <p>{item.attempts} attempts · {item.question_count} questions</p>
+                      <div className="my-2 flex flex-wrap gap-1">
+                        {item.topics.map(topic => <Badge key={topic.id} dot={trackColor(topic.track,meta?.tracks)}>{topic.name}</Badge>)}
+                      </div>
+                      {!!item.weak_topics.length && <p className="text-brick">Weak topics · {item.weak_topics.join(", ")}</p>}
+                      <div className="flex flex-wrap gap-2">
+                        <Link className="py-3 font-medium text-accent-strong" to={path+"?track=optional"} aria-label={`Week ${item.week} optional ${STACK_LABEL[data.optional_stack]} quiz`}>
+                          Optional quiz · {optional.status === "locked" ? "Locked" : optional.best_score == null ? `${optional.question_count} questions` : `Best ${Math.round(optional.best_score)}%`} →
+                        </Link>
+                        <Link className="py-3 font-medium text-accent-strong" to={path+"?track=optional&set=interview"}>
+                          Optional set · {optional.interview_set.solved}/{optional.interview_set.total} solved →
+                        </Link>
+                      </div>
+                    </details>
+                  </section>
+                );
+              })}
+            </div>
+          </MonthBlock>
+        );
+      })}
     </div>
   );
 }
